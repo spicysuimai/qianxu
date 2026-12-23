@@ -54,6 +54,8 @@
     "build:web": "npm run build:cloud && node scripts/build-campus.mjs --web-cloud && node scripts/remote/assemble.mjs --pages",
     "preview:web": "node scripts/remote/preview.mjs",
     "test:web": "node scripts/remote/check-db.mjs && node scripts/remote/check-course.mjs",
+    "test:web:identity": "node scripts/remote/check-identity.mjs",
+    "test:web:gate": "node scripts/remote/check-gate-ui.mjs",
     "test:web:browser": "node scripts/remote/check-web.mjs"
   },
   "dependencies": {

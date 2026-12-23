@@ -146,7 +146,7 @@ async function run() {
     for (const t of ['rooms', 'ops', 'mine', 'trails']) assert.equal(count('qx_daily_' + t), 0)
     const requestId = randomUUID()
     const pair = await Promise.all([create({ requestId }), create({ requestId }), create({ requestId })])
-    const { id, close, settle } = pair[0].value
+    const { id, close } = pair[0].value
     assert.equal(pair.filter((r) => !r.replayed).length, 1)
     assert(pair.every((r) => r.value.id === id))
     assert.equal(count('qx_daily_rooms'), 1)
@@ -256,7 +256,7 @@ async function run() {
     assert.deepEqual(stranger, { rows: [], next: null })
     assert(!JSON.stringify(await daily.mine(db(), next, {}, clock)).includes(promoted.pass))
     assert(!JSON.stringify(await proof(id)).includes('local-private'))
-    now = settle
+    now = (await state(id)).settle
     assert.equal((await state(id)).phase, 'closed')
     console.log('5/6 • one promotion, exactly one redemption and actor-only visibility')
     const follow = { close: now + 600000, prev: id }

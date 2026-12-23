@@ -44,7 +44,7 @@ export function prepareWeb(dir) {
       '填好名额和时间，发到群里就能报名。截止后按约定轮次开奖。',
       '设置名额，分享链接或二维码。报名截止后，用预先约定的公开随机数开奖。',
     ],
-    ['平台登记', '按浏览器登记'],
+    ['平台登记', '自由报名或一人一码'],
     ['重要名额由独立机构登记，至少 3 位见证人签认。', '尚未接入登记机构。可整理申请或查看见证演练。'],
     ['收到同学的分享卡？', '浏览器身份尚未建立'],
     [
@@ -55,22 +55,25 @@ export function prepareWeb(dir) {
     ['从分享卡复制活动编号。查公开结果无需登录。', '粘贴活动编号，即可核对公开结果。'],
     ['查看见证公示', '了解独立见证'],
     ['找回我的票根', '未能读取浏览器身份'],
-    ['用报名时的微信账号登录，查看日常抽签记录。', '请在报名时使用的浏览器中打开，并允许本站保存数据。'],
+    [
+      '用报名时的微信账号登录，查看日常抽签记录。',
+      '请允许本站保存数据。已有个人恢复码，可在「我的身份与换机」中找回记录。',
+    ],
     ['微信登录', '重试'],
     ['查找见证活动与凭条', '了解见证流程'],
     ['这里还没有相关的日常抽签', '在此浏览器发起或报名后，活动会显示在这里。'],
     ['账号与显示', '身份与显示'],
     [
       /<button class="line-link" @tap="signed \? logout\(\) : signin\(\)">[\s\S]*?<\/button>/,
-      '<view class="web-identity"><text class="item-title">当前使用匿名浏览器身份</text><text class="sub daily-lead">同一浏览器身份每场一票。更换设备、浏览器，清除网站数据或关闭无痕窗口后，无法找回原票和活动管理权。</text></view>',
+      '<view class="web-identity"><text class="item-title">当前使用匿名身份</text><text class="sub daily-lead">请在私人设备备份个人恢复码。换设备或清除网站数据后，可凭恢复码找回活动和票根。</text></view>',
     ],
     [
       '使用账号区分报名人，不读取通讯录或群成员。日常活动的分享卡和编号均可转发，知晓编号的人可以查看活动及匿名结果。请勿在活动描述中填写敏感信息。',
-      '持有链接或编号即可查看活动及匿名结果。网页版无法核实真实身份，换用浏览器可能重复报名。请勿填写个人隐私信息。',
+      '持有链接或编号即可查看活动及匿名结果。自由报名按浏览器身份去重，无法核实本人。一人一码由发起人核对资格并私下分发。',
     ],
     [
       '<text v-if="issue" class="alert">{{ issue }}</text>\n    </view>\n    <view class="mobile-nav nav"',
-      '<text v-if="signed && !prefs.project && prefs.tab !== 1" class="hint web-footnote">凭当前浏览器识别身份。换设备、换浏览器或清除网站数据后，无法找回原来的票根和管理权。</text>\n      <text v-if="issue" class="alert">{{ issue }}</text>\n    </view>\n    <view class="mobile-nav nav"',
+      '<text v-if="signed && !prefs.project && prefs.tab !== 1" class="caption web-footnote">换机前请备份个人恢复码，切勿发给他人。</text>\n      <text v-if="issue" class="alert">{{ issue }}</text>\n    </view>\n    <view class="mobile-nav nav"',
     ],
     ['import { campusLogout, sessionToken }', 'import { sessionToken }'],
     [/async function logout\(\)[\s\S]*?\nfunction enter\(/, 'function enter('],
@@ -131,31 +134,30 @@ export function prepareWeb(dir) {
     ],
     [
       '任何拿到分享卡的人都能转发。日常场仅按微信登录账号去重，资格和名单由平台管理，不含独立见证。',
-      '链接可以转发。同一浏览器身份每场一票，无法核实是否同一人。更换浏览器或清除网站数据后，无法找回管理权。',
+      '链接可以转发。可用个人恢复码找回身份。资格码需单独发放，不含在链接中。',
     ],
     [
       '日常场由平台负责登记，未经过独立见证。发布后规则锁定，发起人不能报名、指定中签者或重抽。',
-      '平台按浏览器身份登记，未经独立见证。发布后规则锁定，发起人不能以当前身份报名、指定中签者或重抽。',
+      '本场由平台登记，未经独立见证。发布后规则锁定，发起人不能以当前身份报名、指定中签者或重抽。',
     ],
     ['账号已变化，请重新核对活动。', '浏览器身份已变化，请重新核对活动。'],
   ])
   patch('event', [
-    ['报名成功，关闭微信后仍会按时处理。', '报名成功。请用此浏览器回来查签，关闭网页不影响开奖。'],
+    ['报名成功，关闭微信后仍会按时处理。', '报名成功。请用此浏览器回来查签，或凭个人恢复码换机。'],
     ['把活动分享给同学。发起人不参与本场抽签。', '点「分享活动」，让同学扫码或打开链接报名。'],
     ['已报名？微信登录找回票根', '重试读取浏览器身份'],
     ['登录查看我的签', '重试读取身份'],
-    ['每个微信登录账号仅一票。', '同一浏览器身份每场一票，无法核实真实身份。'],
+    [
+      '每个微信登录账号仅一票。',
+      "{{ event.gate ? '资格由发起人核对，每码绑定一个身份。' : '同一浏览器身份每场一票，无法核实真实身份。' }}",
+    ],
     [
       '一个账号只领一张票。报名截止前可撤回或恢复，再次报名沿用原票。',
-      '同一浏览器身份每场一票。截止前撤回再报名可恢复原票。请保留此浏览器的网站数据，换设备、换浏览器或退出无痕模式后无法找回票根。',
+      '每个身份仅一票。截止前可撤回，再次报名沿用原票。换设备前请备份个人恢复码。',
     ],
     [
       '          : 17500',
       "          : e.phase === 'open' || e.phase === 'sealed' || e.phase === 'drawn' ? 6000 : 30000",
-    ],
-    [
-      '<view v-if="notice" class="alert">',
-      '<view v-if="event.phase === \'open\'" class="web-ticker row spread gap wraprow"><text class="sub">距报名截止</text><text class="mono">{{ timeLeft(event.close, now) }}</text></view>\n        <view v-if="notice" class="alert">',
     ],
     [
       '<text class="hint">分享只含活动入口。持有编号的人都可以转发，分享卡不包含你的票根和核销码。</text>',
@@ -163,7 +165,7 @@ export function prepareWeb(dir) {
     ],
     [
       'function again() {',
-      "const codes = new Map<string, string>()\nfunction qrInvite(id: string) {\n  if (!/^D[A-F0-9]{16}$/.test(id)) return ''\n  if (!codes.has(id)) codes.set(id, (window as any).qxQR(id))\n  return codes.get(id) || ''\n}\nfunction timeLeft(close: number, now: number) {\n  const left = Math.ceil((close - now) / 1000)\n  if (left <= 0) return '名单封存中'\n  const pad = (v: number) => String(v).padStart(2, '0')\n  return (left >= 86400 ? Math.floor(left / 86400) + ' 天 ' : '') + [Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60].map(pad).join(':')\n}\nfunction again() {",
+      "const codes = new Map<string, string>()\nfunction qrInvite(id: string) {\n  if (!/^D[A-F0-9]{16}$/.test(id)) return ''\n  if (!codes.has(id)) codes.set(id, (window as any).qxQR(id))\n  return codes.get(id) || ''\n}\nfunction again() {",
     ],
   ])
   patch('verify', [['转发分享卡只会打开活动。', '转发公开链接只会打开活动。']])
@@ -179,7 +181,7 @@ const webStyle = `
   border-radius: 14px;
   background: var(--mint);
 }
-.web-footnote {margin: 14px 3px 0}
+.web-footnote {margin: 0 3px 12px}
 .web-invite {
   display:flex; flex-direction:column; align-items:center;
   margin: 13px auto 0; padding: 14px;
@@ -197,11 +199,6 @@ const webStyle = `
   color:var(--teal); user-select:text; -webkit-user-select:text;
   margin-top:8px
 }
-.web-ticker {
-  color:var(--teal); background:var(--mint); border-radius:15px;
-  padding: 12px var(--pad); margin: 14px 0;
-}
-.web-ticker .mono {font-size:1.08em; font-weight:700; letter-spacing:.045em}
 .screen .sheet[aria-label="邀请与分享"] .sheet-scroll {
   max-height:79vh;
   max-height:79dvh;

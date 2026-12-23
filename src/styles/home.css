@@ -19,7 +19,7 @@
   padding: var(--pad);
 }
 .ticket-main {
-  padding-bottom: 20px;
+  padding-bottom: var(--pad);
 }
 .facts {
   font-size: 0.94em;
@@ -33,23 +33,23 @@
   color: #79958a;
 }
 .feature .btn {
-  padding: 13px 17px;
+  padding: var(--inset) var(--stack);
   white-space: nowrap;
   font-weight: 650;
   font-size: 0.96em;
 }
 .ticket-foot {
-  gap: 8px;
+  gap: var(--gap);
   flex-wrap: wrap;
-  padding-top: 18px;
-  padding-bottom: 20px;
+  padding-top: var(--stack);
+  padding-bottom: var(--pad);
 }
 .activity,
 .mini-proof,
 .id-card {
-  gap: 14px;
+  gap: var(--space);
   width: 100%;
-  padding: 13px 0;
+  padding: var(--inset) 0;
   text-align: left;
 }
 .activity .sub,

@@ -14,7 +14,12 @@
       </button>
       <text v-if="title" class="bar-title">{{ title }}</text>
       <view v-else class="nav wide-nav"
-        ><button v-for="(v, i) in tabs" :key="i" :class="prefs.tab === i ? 'selected' : ''" @tap="select(i)">
+        ><button
+          v-for="(v, i) in tabs"
+          :key="v[0]"
+          :class="prefs.tab === i ? 'selected' : ''"
+          @tap="select(i)"
+        >
           <QIcon :name="v[1]" :color="prefs.tab === i ? '#075d56' : '#51635f'" />{{ v[0] }}
         </button></view
       >

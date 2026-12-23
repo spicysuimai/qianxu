@@ -1,6 +1,6 @@
 import { computed, reactive, ref } from 'vue'
 import type { Draw, User, Identity, Snapshot, Notice } from './types'
-import { onShow, onHide, onUnload } from '@dcloudio/uni-app'
+import { onShow, onHide, onUnload, onPullDownRefresh } from '@dcloudio/uni-app'
 // #ifdef MP-WEIXIN
 declare const wx: {
   env: { USER_DATA_PATH: string }
@@ -172,6 +172,15 @@ export function useRefresh(refresh: () => Promise<void>, interval = 18000) {
   function stop() {
     clearInterval(timer)
   }
+  // pages.json enables the native gesture only for home, ticket and verification.
+  // Always end the indicator, including a failed fetch or a cancelled navigation.
+  onPullDownRefresh(async () => {
+    try {
+      if (!busy.value) await update()
+    } finally {
+      uni.stopPullDownRefresh()
+    }
+  })
   onShow(() => {
     stop()
     void update()

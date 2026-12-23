@@ -11,6 +11,9 @@ const must = (ok, msg) => {
 }
 const match = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 export function replay(e, prior) {
+  must(e && typeof e === 'object' && !Array.isArray(e), '公开材料格式错误')
+  const v2 = e.protocol === 'daily-v2'
+  const digest = (value) => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value)
   const expected = [
     'kind',
     'certified',
@@ -35,14 +38,18 @@ export function replay(e, prior) {
     'roster',
     'seal',
   ]
+  if (v2) {
+    expected.push('gate', 'plannedSettle', 'seedCommit', 'rosterHash', 'sealedAt')
+    if (e.beacon) expected.push('seed', 'drawnAt')
+  }
   if (e.beacon) expected.push('beacon', 'order', 'orderHash', 'changes', 'holders', 'waiting')
   must(
     match(Object.keys(e).sort(), expected.sort()) &&
-      e.protocol === 'daily-v1' &&
+      (v2 || e.protocol === 'daily-v1') &&
       e.kind === 'daily' &&
       e.certified === false &&
       e.chain === chainHash,
-    '材料不是日常抽签 v1'
+    '日常抽签协议或公开字段不匹配'
   )
   must(
     /^D[A-F0-9]{16}$/.test(e.id) &&
@@ -51,23 +58,43 @@ export function replay(e, prior) {
     '编号错误'
   )
   const round = 1 + Math.ceil((e.close + 120000 - 1692803367000) / 3000)
+  const planned = v2 ? e.plannedSettle : e.settle
   must(
-    [e.open, e.close, e.target, e.settle, e.updated].every((t) => Number.isSafeInteger(t) && t > 0) &&
+    [e.open, e.close, e.target, e.settle, planned, e.updated].every(
+      (t) => Number.isSafeInteger(t) && t > 0
+    ) &&
       e.open <= e.updated &&
       e.updated < e.close &&
       e.close - e.open >= 30000 &&
       round === e.round &&
       e.target === 1692803367000 + 3000 * (round - 1) &&
-      [5, 30, 60, 1440, 4320].includes((e.settle - e.target) / 60000),
+      [5, 30, 60, 1440, 4320].includes((planned - e.target) / 60000),
     '时点或预定轮次不符'
   )
   must(
     Number.isInteger(e.seats) && e.seats > 0 && e.seats <= 300 && ['equal', 'care'].includes(e.mode),
     '名额或规则错误'
   )
+  if (v2) {
+    must(Number.isInteger(e.gate) && (e.gate === 0 || (e.gate >= e.seats && e.gate <= 300)), '资格份数不符')
+    must(digest(e.seedCommit), '种子承诺格式错误')
+    must(Number.isSafeInteger(e.sealedAt) && e.sealedAt >= e.close, '封存时点不符')
+    if (e.beacon) {
+      must(
+        Number.isSafeInteger(e.drawnAt) &&
+          e.drawnAt >= Math.max(e.target, e.sealedAt) &&
+          e.settle === e.drawnAt + (planned - e.target),
+        '实际开奖或递补时长不符'
+      )
+      must(
+        digest(e.seed) && hash(['qx/daily/seed/2', e.id, e.seed]) === e.seedCommit,
+        '种子原文与事前承诺不符'
+      )
+    } else must(e.settle === planned, '开奖前计划递补时间不符')
+  }
   must(
     hash([
-      'qx/daily/rules/1',
+      v2 ? 'qx/daily/rules/2' : 'qx/daily/rules/1',
       e.id,
       e.series,
       e.prev,
@@ -82,15 +109,16 @@ export function replay(e, prior) {
       e.open,
       e.close,
       e.target,
-      e.settle,
+      planned,
       chainHash,
       round,
+      ...(v2 ? [e.gate, e.seedCommit] : []),
     ]) === e.rules,
     '规则摘要不符'
   )
   must(
     Array.isArray(e.roster) &&
-      e.roster.length <= 300 &&
+      e.roster.length <= (v2 && e.gate ? e.gate : 300) &&
       e.roster.every(
         (r, i) =>
           Array.isArray(r) &&
@@ -98,6 +126,7 @@ export function replay(e, prior) {
           /^QX-\d{3}$/.test(r[0]) &&
           r[0] > 'QX-000' &&
           r[0] <= 'QX-300' &&
+          (!v2 || !e.gate || Number(r[0].slice(3)) <= e.gate) &&
           (!i || e.roster[i - 1][0] < r[0]) &&
           (e.mode === 'equal'
             ? r[1] === 'E'
@@ -105,10 +134,19 @@ export function replay(e, prior) {
       ),
     '名单、顺序或档位不符'
   )
-  must(hash(['qx/daily/list/1', e.rules, e.updated, e.roster]) === e.seal, '名单摘要不符')
+  if (v2) {
+    must(hash(['qx/daily/list/2', e.id, e.updated, e.roster]) === e.rosterHash, '名单摘要不符')
+    must(hash(['qx/daily/seal/2', e.rules, e.seedCommit, e.rosterHash]) === e.seal, '截止封存承诺不符')
+  } else must(hash(['qx/daily/list/1', e.rules, e.updated, e.roster]) === e.seal, '名单摘要不符')
   if (prior) {
     const check = replay(prior)
-    must(e.id === prior.id && e.seal === check.seal, '与自存名单不同')
+    must(
+      e.id === prior.id &&
+        e.protocol === prior.protocol &&
+        e.seal === check.seal &&
+        (!v2 || e.sealedAt === prior.sealedAt),
+      '与自存名单不同'
+    )
     if (prior.beacon)
       must(
         e.beacon &&
@@ -119,6 +157,7 @@ export function replay(e, prior) {
   }
   const result = {
     kind: 'daily',
+    protocol: e.protocol,
     certified: false,
     id: e.id,
     rules: e.rules,
@@ -127,6 +166,18 @@ export function replay(e, prior) {
     round,
     scope: '只复核材料内的一致性。平台负责资格、名单和权益变更，未经独立见证。',
   }
+  if (v2) {
+    Object.assign(result, {
+      gate: e.gate,
+      seedCommit: e.seedCommit,
+      rosterHash: e.rosterHash,
+      sealedAt: e.sealedAt,
+      sealedBeforeTarget: e.sealedAt < e.target,
+      plannedSettle: planned,
+      periodMs: planned - e.target,
+      ...(e.beacon ? { seed: e.seed, drawnAt: e.drawnAt, settle: e.settle, revealVerified: true } : {}),
+    })
+  }
   if (!e.beacon) return { ...result, status: '名单已核对，材料中尚无开奖结果' }
   const { version, ...file } = e.beacon
   must(
@@ -134,20 +185,23 @@ export function replay(e, prior) {
     '信标版本不符'
   )
   const { Z } = verifyQuicknet(round, file)
-  const key = hash(['qx/daily/key/1', e.rules, e.seal, Z])
+  const key = v2
+    ? hash(['qx/daily/key/2', e.rules, e.seal, e.seed, Z])
+    : hash(['qx/daily/key/1', e.rules, e.seal, Z])
   const { order } = allocate({
     tickets: e.roster.map(([ticketId, tier]) => ({ ticketId, tier })),
     mode: e.mode,
     seats: e.seats,
     key,
   })
-  must(
-    match(e.order, order) && hash(['qx/daily/order/1', e.seal, key, order]) === e.orderHash,
-    '中签或候补顺序不符'
-  )
+  const orderHash = v2
+    ? hash(['qx/daily/order/2', e.seal, e.beacon.signature, order, e.sealedAt, e.drawnAt, e.settle])
+    : hash(['qx/daily/order/1', e.seal, key, order])
+  must(match(e.order, order) && orderHash === e.orderHash, '中签或候补顺序不符')
   const holders = order.slice(0, e.seats),
     waiting = order.slice(e.seats)
-  let last = e.target
+  must(Array.isArray(e.changes) && e.changes.length <= e.roster.length, '权益变更记录异常')
+  let last = v2 ? e.drawnAt : e.target
   for (const line of e.changes) {
     must(
       match(Object.keys(line).sort(), ['action', 'at', 'promoted', 'ticketId']) &&

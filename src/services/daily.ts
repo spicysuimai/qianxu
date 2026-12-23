@@ -5,6 +5,7 @@ export type Stage = 'open' | 'sealed' | 'drawn' | 'closed' | 'cancelled'
 export type Choice = 'equal' | 'care'
 export type Action = 'join' | 'withdraw' | 'release' | 'leave' | 'cancel' | 'redeem'
 export type Form = {
+  gate?: number
   title: string
   location: string
   note: string
@@ -30,6 +31,14 @@ type Ticket = {
   pass: string
 }
 export type Room = {
+  gate?: number
+  authorized?: boolean
+  protocol: 'daily-v1' | 'daily-v2'
+  plannedSettle: number
+  sealedAt: number
+  seedCommit: string
+  rosterHash: string
+  seed?: string
   kind: 'daily'
   certified: false
   id: string

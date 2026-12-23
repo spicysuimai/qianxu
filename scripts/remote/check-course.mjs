@@ -23,6 +23,10 @@ async function create(title) {
   const options = { title, seats: 10, mode: 'equal', cover: 'sea', period: 5, close, requestId: randomUUID() }
   const { value } = await daily.create(db, { uid: 'host' }, options, clock)
   assert.equal(value.round, signed.round)
+  assert.equal(value.protocol, 'daily-v2')
+  assert.match(value.seedCommit, /^[a-f0-9]{64}$/)
+  assert.equal(value.seed, undefined)
+  assert.equal(value.seal, '')
   return value.id
 }
 const act = (id, i, action = 'join', revision = 0) =>
@@ -35,6 +39,7 @@ try {
   const small = await create('五人十席')
   // 三次报名使用独立请求编号，排除单纯请求重试去重。
   const first = (await act(main, 1)).value.my
+  const initial = await room(main)
   await assert.rejects(act(main, 1), { kind: 'STALE' })
   await assert.rejects(act(main, 1, 'join', first.revision), { kind: 'STALE' })
   assert.equal((await room(main)).issued, 1)
@@ -50,6 +55,12 @@ try {
   await assert.rejects(act(main, 1, 'withdraw', first.revision), { kind: 'CLOSED' })
   const saved = await proof(main)
   assert.equal(saved.beacon, undefined)
+  assert.equal(saved.seedCommit, initial.seedCommit)
+  assert.equal(saved.seed, undefined)
+  assert.equal(saved.sealedAt, close)
+  assert.match(saved.rosterHash, /^[a-f0-9]{64}$/)
+  assert.match(saved.seal, /^[a-f0-9]{64}$/)
+  assert.equal(replay(saved).order, undefined)
   assert.equal(saved.roster.filter(([id]) => id === first.ticket).length, 1)
   assert.ok(!saved.roster.some(([id]) => id === extra.ticket))
   now = close + 1
@@ -70,15 +81,22 @@ try {
   const published = await proof(main)
   const verified = replay(published, saved)
   assert.equal(verified.priorCompared, true)
+  assert.equal(verified.revealVerified, true)
+  assert.equal(verified.sealedBeforeTarget, true)
+  assert.equal(published.seed, result.seed)
+  assert.equal(published.seal, saved.seal)
+  assert.match(result.seed, /^[a-f0-9]{64}$/)
   for (const key of ['order', 'holders', 'waiting']) assert.deepEqual(verified[key], result[key])
   console.log('2/6  仅用封存名单与公告独立复算，全部名次一致，Quicknet 轮次', verified.round)
 
   const altered = structuredClone(published)
   altered.roster.at(-1)[0] = extra.ticket
   assert.throws(() => replay(altered, saved), /名单摘要不符/)
-  const wrongSeed = { ...published.beacon, randomness: '0'.repeat(64) }
-  assert.throws(() => replay({ ...published, beacon: wrongSeed }, saved), /随机值与签名字节不符/)
-  console.log('3/6  替换名单、伪造信标随机值均未通过核对')
+  const wrongSeed = (published.seed[0] === '0' ? '1' : '0') + published.seed.slice(1)
+  assert.throws(() => replay({ ...published, seed: wrongSeed }, saved), /种子原文与事前承诺不符/)
+  const wrongBeacon = { ...published.beacon, randomness: '0'.repeat(64) }
+  assert.throws(() => replay({ ...published, beacon: wrongBeacon }, saved), /随机值与签名字节不符/)
+  console.log('3/6  替换名单、改动种子原文、伪造信标随机值均未通过核对')
   console.log('4/6  同一身份三次报名，仅一票入池')
 
   const all = replay(await proof(small))

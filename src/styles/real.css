@@ -2,14 +2,14 @@
   max-width: 680px;
 }
 .qx-real .real-live {
-  margin: 16px 0 0;
+  margin: var(--stack) 0 0;
 }
 .qx-real .activity {
-  padding: 16px 0;
+  padding: var(--stack) 0;
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--inset);
   text-align: left;
   flex-wrap: wrap;
 }
@@ -29,16 +29,16 @@
 }
 .qx-real .real-lead,
 .daily-lead {
-  margin-top: 12px;
+  margin-top: var(--inset);
 }
 .qx-real .real-tabs {
-  margin: 10px 0 16px;
+  margin: var(--gap) 0 var(--stack);
 }
 .qx-real .real-tabs button {
   min-width: 0;
 }
 .qx-real .real-line {
-  padding: 14px 0;
+  padding: var(--space) 0;
   border-bottom: 1px solid var(--line);
   line-height: 1.55;
   flex-wrap: wrap;
@@ -48,8 +48,44 @@
 }
 .qx-real .real-line.own {
   background: var(--mint);
-  padding: 12px;
-  border-radius: 10px;
+  padding: var(--inset);
+  border-radius: var(--gap);
+}
+.qx-real .draw-clock {
+  padding: var(--inset) var(--stack);
+  background: var(--mint);
+  border-radius: var(--inset);
+  margin-top: var(--inset);
+}
+.qx-real .draw-clock .mono,
+.qx-real .receipt-hash .mono {
+  display: block;
+  color: var(--teal);
+  font-weight: 700;
+  word-break: break-all;
+}
+.qx-real .draw-clock .mono {
+  font-size: 1.08em;
+  letter-spacing: 0.04em;
+}
+.qx-real .receipt-hash .mono {
+  font-size: 0.92em;
+}
+.qx-real .result-summary {
+  margin-top: var(--gap);
+}
+.qx-real .result-summary .caption {
+  padding: 4px var(--gap);
+  background: var(--ivory);
+  border-radius: var(--inset);
+}
+.qx-real .order-window.is-long {
+  height: min(60vh, 820rpx, 480px);
+}
+.qx-real .search .link {
+  flex-shrink: 0;
+  justify-content: center;
+  min-width: var(--control);
 }
 .qx-real .room-name {
   margin: 9px 0 4px;
@@ -66,22 +102,22 @@
   word-break: break-all;
 }
 .qx-real .small-copy {
-  min-height: 44px;
+  min-height: var(--control);
   font-size: 0.82em;
 }
 .qx-real .real-form > .box + .box {
-  margin-top: 14px;
+  margin-top: var(--space);
 }
 .qx-real .real-form > .box:first-child {
   margin-top: 15px;
 }
 .qx-real .real-form .field,
 .qx-real .field-line {
-  margin-top: 14px;
+  margin-top: var(--space);
 }
 .qx-real .real-stepper {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--space);
   overflow: hidden;
 }
 .qx-real .real-stepper input {
@@ -89,7 +125,7 @@
   text-align: center;
   font-size: 1.15em;
   width: 3em;
-  min-height: 44px;
+  min-height: var(--control);
 }
 .qx-real .real-presets {
   padding: 12px 0;
@@ -121,10 +157,10 @@
   background: var(--mint);
 }
 .qx-real .soft-area {
-  padding: 14px 16px;
-  margin: 16px 0;
+  padding: var(--space) var(--stack);
+  margin: var(--stack) 0;
   background: var(--mint);
-  border-radius: 13px;
+  border-radius: var(--inset);
 }
 .qx-real .soft-area .sub {
   color: var(--teal);
@@ -135,7 +171,7 @@
 }
 .qx-real .live-cover {
   position: relative;
-  min-height: 155px;
+  min-height: var(--card-min);
   color: #fff;
   display: flex;
   align-items: flex-end;
@@ -161,7 +197,7 @@
 }
 .qx-real .dock-inner {
   max-width: 680px;
-  gap: 12px;
+  gap: var(--inset);
 }
 .qx-real .dock-inner > .link {
   min-width: 50px;

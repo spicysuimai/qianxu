@@ -77,20 +77,55 @@ button[disabled] {
   --red: #aa3823;
   --serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
   --numeral: 'SFMono-Regular', Consolas, 'Courier New', monospace;
-  --gutter: 20px;
-  --pad: 22px;
+  /* 750rpx grid. Leave the keyboard, safe areas and one-pixel dividers in physical CSS units. */
+  --gutter: 38rpx;
+  --pad: 42rpx;
+  --gap: 20rpx;
+  --space: 28rpx;
+  --stack: 34rpx;
+  --radius: 38rpx;
+  --inset: 26rpx;
+  --thumb: 108rpx;
+  --mark: 66rpx;
+  --control: max(44px, 86rpx);
+  --button: max(48px, 100rpx);
+  --bar: 130rpx;
+  --bottom: 212rpx;
+  --card-min: 300rpx;
+  --nav-height: max(48px, 98rpx);
   --cap: max(env(safe-area-inset-top), var(--safe));
   --edge: env(safe-area-inset-bottom);
   --shade: 0 1px 2px rgba(24, 48, 39, 0.04), 0 7px 22px rgba(24, 48, 39, 0.055);
   min-height: 100vh;
   font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  font-size: calc(16px * var(--scale));
+  font-size: calc(clamp(16px, 31rpx, 17px) * var(--scale));
   line-height: 1.56;
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   color: var(--ink);
-  padding-bottom: calc(105px + var(--edge));
+  padding-bottom: calc(var(--bottom) + var(--edge));
+}
+/* A tablet, projector or desktop must not stretch phone controls across the full window. */
+@media (min-width: 480px) {
+  .screen {
+    --gutter: 20px;
+    --pad: 22px;
+    --gap: 10px;
+    --space: 14px;
+    --stack: 18px;
+    --radius: 20px;
+    --inset: 14px;
+    --thumb: 56px;
+    --mark: 34px;
+    --control: 44px;
+    --button: 52px;
+    --bar: 68px;
+    --bottom: 105px;
+    --card-min: 155px;
+    --nav-height: 51px;
+    font-size: calc(16px * var(--scale));
+  }
 }
 .row,
 .line-link,
@@ -111,7 +146,7 @@ button[disabled] {
   justify-content: space-between;
 }
 .gap {
-  gap: 10px;
+  gap: var(--gap);
 }
 .wraprow,
 .facts {
@@ -182,7 +217,7 @@ button[disabled] {
   line-height: 1.65;
 }
 .hint {
-  margin-top: 14px;
+  margin-top: var(--space);
 }
 .body,
 .copy {
@@ -214,11 +249,11 @@ button[disabled] {
 }
 .line-link {
   width: 100%;
-  gap: 12px;
+  gap: var(--gap);
   text-align: left;
   font-weight: 550;
-  padding: 16px 0;
-  min-height: 56px;
+  padding: var(--space) 0;
+  min-height: var(--button);
 }
 .line-link + .line-link,
 .activity + .activity {
@@ -230,11 +265,12 @@ button[disabled] {
 }
 .alert {
   background: #ffede4;
-  border-radius: 14px;
-  padding: 14px 16px;
+  border-radius: var(--inset);
+  padding: var(--space) 1em;
   font-size: 0.93em;
   color: var(--red);
-  margin: 14px 0;
+  margin: var(--space) 0;
+  overflow-wrap: anywhere;
 }
 .chip,
 .state-tag,
@@ -268,9 +304,9 @@ button[disabled] {
 .btn {
   background: var(--teal);
   color: white;
-  padding: 14px 20px;
-  border-radius: 14px;
-  min-height: 52px;
+  padding: var(--space) var(--gutter);
+  border-radius: var(--inset);
+  min-height: var(--button);
   font-weight: 650;
   font-size: 1em;
   gap: 9px;
@@ -309,8 +345,8 @@ button[disabled] {
   color: var(--red);
 }
 .circle {
-  width: 44px;
-  min-height: 44px;
+  width: var(--control);
+  min-height: var(--control);
   border-radius: 50%;
   position: relative;
   flex: none;
@@ -319,7 +355,7 @@ button[disabled] {
 .ticket {
   display: block;
   border: 1px solid rgba(22, 61, 43, 0.09);
-  border-radius: 20px;
+  border-radius: var(--radius);
   background: var(--paper);
   text-align: left;
   box-shadow: var(--shade);
@@ -331,7 +367,7 @@ button[disabled] {
 }
 .box + .box,
 .stack + .stack {
-  margin-top: 18px;
+  margin-top: var(--stack);
 }
 .wrap,
 .bar-inner,
@@ -351,8 +387,8 @@ button[disabled] {
   z-index: 2;
 }
 .bar-inner {
-  min-height: 68px;
-  gap: 10px;
+  min-height: var(--bar);
+  gap: var(--gap);
   position: relative;
 }
 .bar-title {
@@ -374,9 +410,9 @@ button[disabled] {
   gap: 10px;
 }
 .brand image {
-  border-radius: 10px;
-  width: 34px;
-  height: 34px;
+  border-radius: var(--gap);
+  width: var(--mark);
+  height: var(--mark);
 }
 .demo {
   background: transparent;
@@ -418,7 +454,7 @@ button[disabled] {
   flex-direction: column;
   font-size: 0.78em;
   gap: 2px;
-  min-height: 51px;
+  min-height: var(--nav-height);
 }
 .mobile-nav .selected .ico {
   animation: ink 0.25s ease-out;
@@ -427,12 +463,12 @@ button[disabled] {
   display: none;
 }
 .heading {
-  min-height: 52px;
-  margin: 8px 0 14px;
+  min-height: var(--button);
+  margin: 0.5em 0 var(--space);
 }
 .group-head {
-  margin: 17px 0 5px;
-  min-height: 44px;
+  margin: var(--stack) 0 0.3em;
+  min-height: var(--control);
   gap: 9px;
 }
 .heading,
@@ -462,10 +498,10 @@ button[disabled] {
   background: #a23c27;
 }
 .tile {
-  height: 56px;
-  width: 56px;
+  height: var(--thumb);
+  width: var(--thumb);
   flex: none;
-  border-radius: 13px;
+  border-radius: var(--inset);
   overflow: hidden;
   position: relative;
 }
@@ -557,10 +593,10 @@ button[disabled] {
 .search {
   background: #f1f3ee;
   border: 1px solid #e1e5dc;
-  padding: 0 14px;
-  gap: 10px;
-  min-height: 52px;
-  border-radius: 14px;
+  padding: 0 var(--space);
+  gap: var(--gap);
+  min-height: var(--button);
+  border-radius: var(--inset);
   text-align: left;
 }
 .search input {
@@ -573,9 +609,9 @@ button[disabled] {
   display: flex;
   gap: 5px;
   padding: 4px;
-  border-radius: 14px;
+  border-radius: var(--inset);
   background: #ecede7;
-  margin: 20px 0 10px;
+  margin: var(--stack) 0 var(--gap);
   flex-wrap: wrap;
 }
 .tabs button {
@@ -586,7 +622,7 @@ button[disabled] {
   border-radius: 11px;
   font-size: 0.895em;
   padding: 0 7px;
-  min-height: 44px;
+  min-height: var(--control);
 }
 .empty {
   padding: 42px 20px;
@@ -622,7 +658,7 @@ button[disabled] {
   box-shadow: 0px -8px 90px #132f3224;
 }
 .sheet-head {
-  padding: 14px var(--pad) 10px;
+  padding: var(--space) var(--pad) var(--gap);
   flex: none;
 }
 .sheet-head .circle {
@@ -660,11 +696,11 @@ button[disabled] {
   outline-offset: -3px;
 }
 .sheet-body {
-  padding: 4px var(--pad) 23px;
+  padding: 4px var(--pad) var(--pad);
 }
 .sheet-foot {
   flex: none;
-  padding: 13px var(--pad) 18px;
+  padding: var(--space) var(--pad) var(--stack);
   border-top: 1px solid var(--line);
 }
 .sheet-foot .btn {
@@ -675,17 +711,18 @@ button[disabled] {
   animation: show 0.3s 0.3s both;
 }
 .skeleton view {
-  height: 75px;
-  border-radius: 14px;
-  margin-top: 12px;
+  height: 4.68em;
+  border-radius: var(--inset);
+  margin-top: var(--gap);
   background: #eceee6;
   animation: blink 1.5s ease-in-out infinite;
 }
 .skeleton view:first-child {
-  height: 235px;
+  height: 14.5em;
 }
 .fade {
-  animation: rise 0.32s cubic-bezier(0.16, 0.76, 0.28, 1) both;
+  /* Release the transform when the entrance completes so child sheets anchor to the viewport. */
+  animation: rise 0.32s cubic-bezier(0.16, 0.76, 0.28, 1) backwards;
 }
 .feature .plate .fit {
   animation: contact-print 0.68s cubic-bezier(0.21, 0.76, 0.2, 1);
@@ -865,12 +902,9 @@ button[disabled] {
 }
 @media (max-width: 359px) {
   .screen {
-    --gutter: 15px;
-    --pad: 16px;
-  }
-  .tile {
-    width: 49px;
-    height: 49px;
+    --gutter: 32rpx;
+    --pad: 34rpx;
+    --thumb: 104rpx;
   }
   .plate-letter .italic {
     font-size: 23px;

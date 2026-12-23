@@ -86,12 +86,17 @@ async function load(db, id) {
   const row = await one(db, 'rooms', roomID(id))
   ensure(row, '未找到活动，请核对分享卡或编号。', 'NOT_FOUND')
   const e = JSON.parse(row.data)
-  ensure(e.id === id && e.protocol === 'daily-v1', '活动存档异常，已停止办理。', 'CONFLICT')
+  ensure(
+    e.id === id && ['daily-v1', 'daily-v2'].includes(e.protocol),
+    '活动存档异常，已停止办理。',
+    'CONFLICT'
+  )
   ensure(
     e.rules === digestRules(e) &&
       e.updated >= e.open &&
       e.updated < e.close &&
-      e.seal === hash(['qx/daily/list/1', e.rules, e.updated, e.roster]) &&
+      (!modern(e) || validCommitment(e)) &&
+      e.seal === sealOf(e) &&
       JSON.stringify(e.roster) === JSON.stringify(roster(e)),
     '名单或规则冲突，已停止办理。请保留之前的凭证。',
     'CONFLICT'
@@ -104,9 +109,50 @@ const full = (e) => ['closed', 'drawn'].includes(e.phase)
 const ticketOf = (e, a) => (a ? e.tickets.find((t) => t.actor === a) : undefined)
 const toActor = (e, a) => (e.owner === a ? 'host' : ticketOf(e, a) ? 'player' : 'visitor')
 const entered = (e, a) => e.owner === a || !!ticketOf(e, a)
+const modern = (e) => e.protocol === 'daily-v2'
+const seedDigest = (e) => hash(['qx/daily/seed/2', e.id, e.seed])
+const rosterDigest = (e) => hash(['qx/daily/list/2', e.id, e.updated, e.roster])
+const sealOf = (e) =>
+  modern(e)
+    ? hash(['qx/daily/seal/2', e.rules, e.seedCommit, e.rosterHash])
+    : hash(['qx/daily/list/1', e.rules, e.updated, e.roster])
+// Neither the time a request wakes the room nor the timing of a retry
+// contributes any entropy. They are recorded separately for audit.
+const resultDigest = (e) =>
+  hash(['qx/daily/order/2', e.seal, e.beacon.signature, e.order, e.sealedAt, e.drawnAt, e.settle])
+function validCommitment(e) {
+  if (
+    typeof e.seed !== 'string' ||
+    !/^[a-f0-9]{64}$/.test(e.seed) ||
+    e.seedCommit !== seedDigest(e) ||
+    e.rosterHash !== rosterDigest(e) ||
+    !Number.isInteger(e.gate) ||
+    e.gate < 0 ||
+    e.gate > 300 ||
+    (e.gate && (e.gate < e.seats || e.tickets.length > e.gate)) ||
+    !Number.isSafeInteger(e.plannedSettle) ||
+    ![5, 30, 60, 1440, 4320].includes((e.plannedSettle - e.target) / 60000) ||
+    e.target !== targetAt(e.close + 120000) ||
+    e.round !== roundFor(e.target)
+  )
+    return false
+  if (e.phase === 'sealed' || full(e)) {
+    if (!Number.isSafeInteger(e.sealedAt) || e.sealedAt < e.close) return false
+  } else if (e.sealedAt) return false
+  if (!full(e)) return !e.drawnAt && !e.beacon && e.settle === e.plannedSettle
+  return Boolean(
+    e.beacon &&
+      e.beacon.round === e.round &&
+      Number.isSafeInteger(e.drawnAt) &&
+      e.drawnAt >= Math.max(e.sealedAt, e.target) &&
+      Number.isSafeInteger(e.settle) &&
+      e.settle === e.drawnAt + (e.plannedSettle - e.target) &&
+      e.orderHash === resultDigest(e)
+  )
+}
 const digestRules = (e) =>
   hash([
-    'qx/daily/rules/1',
+    modern(e) ? 'qx/daily/rules/2' : 'qx/daily/rules/1',
     e.id,
     e.series,
     e.prev,
@@ -121,9 +167,10 @@ const digestRules = (e) =>
     e.open,
     e.close,
     e.target,
-    e.settle,
+    modern(e) ? e.plannedSettle : e.settle,
     quick.chainHash,
     e.round,
+    ...(modern(e) ? [e.gate, e.seedCommit] : []),
   ])
 // The snapshot changes on every accepted entry. It cannot be edited by the host.
 // Publication and clock custody remain subject to the platform in this mode.
@@ -134,7 +181,8 @@ function roster(e) {
 function checkpoint(e, at) {
   e.updated = at
   e.roster = roster(e)
-  e.seal = hash(['qx/daily/list/1', e.rules, at, e.roster])
+  if (modern(e)) e.rosterHash = rosterDigest(e)
+  e.seal = sealOf(e)
 }
 const inputs = (e) => ({
   mode: e.mode,
@@ -148,13 +196,16 @@ const setPhase = (e, name, at) => {
 }
 function progress(e, now) {
   if (e.phase === 'open' && now >= e.close) {
+    if (modern(e)) e.sealedAt = now
     setPhase(e, 'sealed', e.target)
   }
   if (e.phase === 'drawn' && now >= e.settle) setPhase(e, 'closed', NEVER)
 }
 function confirmBeacon(e, value) {
   const z = verifyBeaconFile(value, e.round)
-  const key = hash(['qx/daily/key/1', e.rules, e.seal, z])
+  const key = modern(e)
+    ? hash(['qx/daily/key/2', e.rules, e.seal, e.seed, z])
+    : hash(['qx/daily/key/1', e.rules, e.seal, z])
   const { order } = allocate({ ...inputs(e), key })
   return { key, order }
 }
@@ -163,7 +214,11 @@ function complete(e, beacon, at, draw) {
   e.beacon = beacon
   e.order = draw.order
   e.drawnAt = at
-  e.orderHash = hash(['qx/daily/order/1', e.seal, draw.key, e.order])
+  if (modern(e)) {
+    ensure(at >= e.sealedAt, '服务时间异常，请稍后重试。', 'RETRYABLE')
+    e.settle = at + (e.plannedSettle - e.target)
+    e.orderHash = resultDigest(e)
+  } else e.orderHash = hash(['qx/daily/order/1', e.seal, draw.key, e.order])
   e.holders = e.order.slice(0, e.seats)
   e.waiting = e.order.slice(e.seats)
   for (const t of active(e)) {
@@ -254,7 +309,8 @@ async function advance(db, id, clock = Date.now, fetch = fetchRound) {
       e.seal === current.seal &&
         e.rules === current.rules &&
         e.rules === digestRules(e) &&
-        e.seal === hash(['qx/daily/list/1', e.rules, e.updated, e.roster]),
+        e.seal === sealOf(e) &&
+        (!modern(e) || e.sealedAt === current.sealedAt),
       '已固定的抽签条件发生冲突。',
       'CONFLICT'
     )
@@ -364,7 +420,19 @@ async function operation(db, session, action, data, fn, clock) {
   return { value: view(r.e, a, clock()), at: r.at, replayed: r.replayed }
 }
 async function create(db, session, p, clock = Date.now) {
-  fields(p, ['title', 'location', 'note', 'cover', 'seats', 'mode', 'close', 'period', 'prev', 'requestId'])
+  fields(p, [
+    'title',
+    'location',
+    'note',
+    'cover',
+    'seats',
+    'mode',
+    'close',
+    'period',
+    'prev',
+    'gate',
+    'requestId',
+  ])
   const title = text(p.title, 48, 1),
     location = text(p.location || '', 70),
     note = text(p.note || '', 180)
@@ -372,6 +440,11 @@ async function create(db, session, p, clock = Date.now) {
   ensure(['sea', 'fern', 'print'].includes(cover) && ['equal', 'care'].includes(mode))
   ensure(Number.isInteger(seats) && seats >= 1 && seats <= 300, '名额须为 1 至 300 之间的整数。')
   ensure([5, 30, 60, 1440, 4320].includes(period), '请选择递补时长。')
+  const requestedGate = p.gate === undefined ? 0 : p.gate
+  ensure(
+    Number.isInteger(requestedGate) && requestedGate >= 0 && requestedGate <= 300,
+    '资格码份数须为 0 到 300 的整数。'
+  )
   const prev = p.prev ? roomID(p.prev) : ''
   return operation(
     db,
@@ -381,6 +454,7 @@ async function create(db, session, p, clock = Date.now) {
     async (tx, a) => {
       const id = 'D' + compact(8)
       let series = id
+      let gate = requestedGate
       if (prev) {
         const last = await load(tx, prev)
         ensure(last.owner === a, '仅原发起人可以接续本系列。', 'FORBIDDEN')
@@ -391,10 +465,14 @@ async function create(db, session, p, clock = Date.now) {
           'CONFLICT'
         )
         series = last.series
+        gate = last.gate || 0
+        ensure(p.gate === undefined || requestedGate === gate, '接续场须沿用原系列的资格设置。', 'CONFLICT')
         last.next = id
         last.version++
         await store(tx, last)
       }
+      ensure(!gate || session?.web === true, '本端尚未启用资格码。', 'FORBIDDEN')
+      ensure(!gate || gate >= seats, '资格码份数不能少于中签名额。')
       const at = clock()
       ensure(
         Number.isSafeInteger(close) && close - at >= 30000 && close - at <= DAY * 90,
@@ -402,7 +480,9 @@ async function create(db, session, p, clock = Date.now) {
       )
       const target = targetAt(close + 120000)
       const e = {
-        protocol: 'daily-v1',
+        protocol: 'daily-v2',
+        gate,
+        seed: compact(32).toLowerCase(),
         id,
         series,
         prev,
@@ -418,6 +498,7 @@ async function create(db, session, p, clock = Date.now) {
         close,
         target,
         round: roundFor(target),
+        plannedSettle: target + period * 60000,
         settle: target + period * 60000,
         phase: 'open',
         due: close,
@@ -429,6 +510,7 @@ async function create(db, session, p, clock = Date.now) {
         changes: [],
         reason: '',
       }
+      e.seedCommit = seedDigest(e)
       e.rules = digestRules(e)
       checkpoint(e, at)
       await add(tx, 'rooms', { _id: id, ...payload(e) })
@@ -455,6 +537,7 @@ async function act(db, session, p, clock = Date.now) {
       if (action === 'join' && !t) {
         ensure(e.owner !== a, '发起人不能参与自己的抽签。', 'FORBIDDEN')
         ensure(e.phase === 'open' && clock() < e.close, '报名已截止。', 'CLOSED')
+        ensure(!e.gate || (session?.web === true && e.tickets.length < e.gate), '资格份数已用完。', 'FULL')
         ensure(e.tickets.length < 300, '本场 300 个票号已经发完。', 'FULL')
         ensure(revision === 0, '请刷新后重新确认。', 'STALE')
         const b = await basis(tx, e, a)
@@ -503,7 +586,12 @@ async function act(db, session, p, clock = Date.now) {
           t.receipt = hash(['qx/daily/receipt/1', e.rules, t.id, action, t.revision + 1, at, compact(16)])
           checkpoint(e, at)
         } else {
-          ensure(e.phase === 'drawn' && at < e.settle, '尚未开奖或递补已截止。', 'CLOSED')
+          ensure(e.phase === 'drawn' && at >= e.drawnAt && at < e.settle, '尚未开奖或递补已截止。', 'CLOSED')
+          ensure(
+            !e.changes.length || at >= e.changes[e.changes.length - 1].at,
+            '服务时间异常，请稍后重试。',
+            'RETRYABLE'
+          )
           ensure(!t.used, '已核销的名额不能放弃。', 'USED')
           const pool = action === 'release' ? e.holders : e.waiting
           const i = pool.indexOf(t.id)
@@ -560,6 +648,9 @@ function view(e, a, now, summary = false) {
   const basic = {
     id: e.id,
     kind: 'daily',
+    protocol: e.protocol,
+    gate: e.gate || 0,
+    plannedSettle: modern(e) ? e.plannedSettle : e.settle,
     certified: false,
     title: e.title,
     cover: e.cover,
@@ -595,6 +686,10 @@ function view(e, a, now, summary = false) {
             .sort((u, v) => v.at - u.at)
         : [],
     rules: e.rules,
+    seedCommit: modern(e) ? e.seedCommit : '',
+    rosterHash: modern(e) && frozen ? e.rosterHash : '',
+    sealedAt: modern(e) && frozen ? e.sealedAt : 0,
+    ...(modern(e) && full(e) ? { seed: e.seed } : {}),
     seal: frozen ? e.seal : '',
     updated: e.updated,
     drawnAt: e.drawnAt || 0,
@@ -635,6 +730,16 @@ function publicBundle(e) {
     certified: false,
     chain: quick.chainHash,
     ...Object.fromEntries(keys.map((k) => [k, e[k]])),
+  }
+  if (modern(e)) {
+    Object.assign(proof, {
+      gate: e.gate,
+      plannedSettle: e.plannedSettle,
+      seedCommit: e.seedCommit,
+      rosterHash: e.rosterHash,
+      sealedAt: e.sealedAt,
+    })
+    if (full(e)) Object.assign(proof, { seed: e.seed, drawnAt: e.drawnAt })
   }
   if (full(e))
     Object.assign(proof, {

@@ -37,7 +37,7 @@ function validate(meta, id, values) {
   if (meta.table === rooms) {
     requireValue(time(values.due) && typeof values.data === 'string' && values.data.length <= 700000)
     const event = JSON.parse(values.data)
-    requireValue(event.id === id && event.due === values.due && event.protocol === 'daily-v1')
+    requireValue(event.id === id && event.due === values.due && ['daily-v1','daily-v2'].includes(event.protocol))
     return
   }
   requireValue(matches(roomId, values.room))

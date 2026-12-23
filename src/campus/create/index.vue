@@ -106,6 +106,22 @@
             />
             <text class="hint">收到链接或编号的人都能查看以上信息。请勿填写个人联系方式。</text>
           </view>
+          <view v-if="webGate && !live" class="box pad">
+            <view class="row spread gap">
+              <text class="item-title">报名资格</text>
+              <text v-if="prev" class="caption">沿用系列设置</text>
+            </view>
+            <view class="tabs real-tabs">
+              <button :disabled="!!prev" :class="{on:!restricted}" @tap="restricted = false">自由报名</button>
+              <button :disabled="!!prev" :class="{on:restricted}" @tap="restricted = true">一人一码</button>
+            </view>
+            <view v-if="restricted">
+              <text class="sub">参加人数上限</text>
+              <input class="field" v-model="gateSize" :disabled="!!prev" type="number" maxlength="3" aria-label="资格码份数" placeholder="填写可报名人数，最多 300 人" />
+              <text class="hint">发布后按名单私下发码。每个码仅绑定一个身份，同一系列沿用原码。换设备需使用身份恢复码。</text>
+            </view>
+            <text v-else class="hint">拿到链接即可参加。同一浏览器身份每场一票，不能识别换设备重复报名。</text>
+          </view>
           <view class="box pad">
             <text class="item-title">报名截止 · 北京时间</text>
             <view class="row wraprow gap real-presets"
@@ -210,7 +226,8 @@
       <text class="hint">截止　{{ stamp(close, 'sec') }}</text>
       <view v-if="!live"
         ><text class="hint">开奖　{{ stamp(plan.target, 'sec') }} · 第 {{ plan.round }} 轮</text>
-        <text class="hint">停止递补　{{ stamp(plan.target + period * 60000, 'sec') }}</text>
+        <text class="hint">递补窗口　实际开奖后 {{ periodLabel }}</text>
+        <text v-if="webGate" class="hint">{{ restricted ? '一人一码 · ' + gateSize + ' 份资格' : '自由报名 · 按浏览器身份去重' }}</text>
         <text class="hint"
           >任何拿到分享卡的人都能转发。日常场仅按微信登录账号去重，资格和名单由平台管理，不含独立见证。</text
         >
@@ -260,6 +277,9 @@ import { campusCall, sessionToken, type PublicRow } from '../../services/campus'
 import type { Cover } from '../../services/types'
 const art: Cover[] = ['fern', 'sea', 'print'],
   modes: Choice[] = ['equal', 'care']
+const webGate = typeof window !== 'undefined' && !!(window as any).qxIdentity
+const restricted = ref(false)
+const gateSize = ref('30')
 const periods = [
   { name: '5 分钟', n: 5 },
   { name: '15 分钟', n: 15 },
@@ -287,6 +307,7 @@ const title = ref(''),
   issue = ref(''),
   sending = ref(false),
   review = ref(false)
+const periodLabel = computed(()=>spans.find(s=>s.n===period.value)?.name || period.value+' 分钟')
 const plan = computed(() => stageTarget(close.value))
 const loading = ref(false),
   live = ref(false),
@@ -386,6 +407,8 @@ const { err, slow, update } = useRefresh(async () => {
       note.value = last.note
       mode.value = last.mode
       seats.value = String(last.seats)
+      restricted.value = !!last.gate
+      gateSize.value = String(last.gate || 30)
       cover.value = last.cover
     }
     if (!initialized) await recover()
@@ -399,6 +422,8 @@ function preview() {
   if (!title.value.trim()) issue.value = '请填写活动名称。'
   else if (!/^[1-9][0-9]{0,2}$/.test(seats.value) || Number(seats.value) > 300)
     issue.value = '请输入 1 到 300 之间的名额。'
+  else if (!live.value && webGate && restricted.value && (!/^[1-9][0-9]{0,2}$/.test(gateSize.value) || Number(gateSize.value)>300 || Number(gateSize.value)<Number(seats.value)))
+    issue.value = '资格码份数不得少于名额，最多 300 份。'
   else if (close.value < Date.now() + 30000 || close.value > Date.now() + 90 * 86400000)
     issue.value = '请将截止时间设在 30 秒到 90 天之间。'
   else if (live.value && (!location.value.trim() || !note.value.trim()))
@@ -407,6 +432,7 @@ function preview() {
 }
 function form(): Form {
   return {
+    ...(webGate && restricted.value && !live.value ? {gate:Number(gateSize.value)}:{}),
     title: title.value.trim(),
     location: location.value.trim(),
     note: note.value.trim(),

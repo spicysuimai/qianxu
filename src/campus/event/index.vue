@@ -17,7 +17,8 @@
             <text class="h1 serif room-name">{{ event.title }}</text>
             <view class="facts"
               ><text>{{ event.seats }} 个名额</text><text>{{ event.count }} 人报名</text
-              ><text>{{ modeText(event.mode) }}</text></view
+              ><text>{{ modeText(event.mode) }}</text
+              ><text v-if="event.gate">凭资格码报名</text></view
             >
             <view v-if="event.location" class="row gap hint real-place"
               ><QIcon name="map-pin" :size="16" /><text class="grow">{{ event.location }}</text></view
@@ -25,7 +26,7 @@
             <text v-if="event.note" class="hint">{{ event.note }}</text>
           </view>
           <view class="tear" />
-          <view class="ticket-foot">
+          <view class="ticket-foot" aria-live="polite">
             <view v-if="prefs.project"
               ><text class="sub">{{ privacyPause() }}</text
               ><button class="link" @tap="changeProjection(false)">关闭投屏</button></view
@@ -89,8 +90,19 @@
                 stamp(event.phase === 'open' ? event.close : event.target, 'sec')
               }}</text>
               <button v-if="!signed" class="link" @tap="sign">已报名？微信登录找回票根</button>
+              <text v-if="event.phase === 'open' && event.issued >= 300" class="hint">本场票号已发完。</text>
+              <text v-else-if="needsCode" class="hint"
+                >请用发起人单独发给你的资格码验证，验证后即可报名。</text
+              >
+              <text v-else-if="event.gate && event.authorized && event.phase === 'open'" class="hint teal"
+                >资格已验证，请点下方「我要报名」领取票号。</text
+              >
             </view>
           </view>
+        </view>
+        <Gate v-if="event.gate && !prefs.project" :room="event" @change="update()" />
+        <view v-if="event.phase === 'open'" class="draw-clock row spread gap wraprow">
+          <text class="sub">距报名截止</text><text class="mono">{{ timeLeft(event.close, now) }}</text>
         </view>
         <view v-if="notice" class="alert">{{ notice }}</view>
         <view v-if="event.phase === 'sealed'" class="box pad daily-lead">
@@ -100,6 +112,9 @@
               ? '距预定开奖约 ' + Math.ceil((event.target - now) / 1000) + ' 秒。'
               : '只接受发布时约定的这一轮。取证延迟时继续等待。'
           }}</text>
+          <text v-if="event.protocol === 'daily-v2' && event.seal" class="hint"
+            >请在开奖前保存封存材料。开奖后可对照名单和种子，独立复核完整顺序。</text
+          >
           <button class="link" @tap="nav('verify', event.id)">核对并保存名单<QIcon name="download" /></button>
         </view>
         <view v-if="drawn || event.phase === 'sealed'" class="box pad daily-lead">
@@ -108,6 +123,11 @@
             ><button class="link" @tap="nav('verify', event.id)">
               验签与导出<QIcon name="arrow-right" /></button
           ></view>
+          <view v-if="drawn" class="result-summary row gap wraprow">
+            <text class="caption">{{ event.holders.length }} 人持席</text>
+            <text class="caption">{{ event.waiting.length }} 人候补</text>
+            <text v-if="event.changes.length" class="caption">{{ event.changes.length }} 次变更</text>
+          </view>
           <view v-if="drawn" class="tabs real-tabs"
             ><button
               v-for="(tab, i) in viewTabs"
@@ -125,27 +145,46 @@
                 v-model="query"
                 aria-label="查找票号"
                 placeholder="输入票号，如 012"
-              /><button v-if="!prefs.project && event.my" class="link" @tap="focus">我的票</button></view
+              /><button v-if="query" class="link" aria-label="清空票号搜索" @tap="query = ''">
+                <QIcon name="x" :size="16" />
+              </button>
+              <button
+                v-if="!prefs.project && event.my && event.my.status !== 'withdrawn'"
+                class="link"
+                @tap="focus"
+              >
+                我的票
+              </button></view
             >
             <text v-if="!event.count" class="hint">无人报名，没有分配名额。</text>
             <text v-else-if="!visible.length" class="hint">此列表中没有匹配的票号。</text>
-            <view
-              v-for="item in visible.slice(0, limit)"
-              :key="item.id"
-              class="real-line row spread gap"
-              :class="{ own: !prefs.project && event.my?.ticket === item.id }"
+            <scroll-view
+              v-else
+              :key="listKey"
+              class="order-window"
+              :class="{ 'is-long': visible.length > 8 }"
+              :scroll-y="visible.length > 8"
+              :lower-threshold="64"
+              @scrolltolower="loadRows"
             >
-              <text class="caption">{{ item.place }}</text
-              ><text class="mono grow">{{ item.id }}</text>
-              <text class="caption">{{ item.text }}</text>
-            </view>
-            <button class="link wide" v-if="limit < visible.length" @tap="limit += 30">
+              <view
+                v-for="item in visible.slice(0, limit)"
+                :key="item.id"
+                class="real-line row spread gap"
+                :class="{ own: !prefs.project && event.my?.ticket === item.id }"
+              >
+                <text class="caption">{{ item.place }}</text
+                ><text class="mono grow">{{ item.id }}</text>
+                <text class="caption">{{ item.text }}</text>
+              </view>
+            </scroll-view>
+            <button class="link wide" v-if="limit < visible.length" @tap="loadRows">
               再看 {{ Math.min(30, visible.length - limit) }} 张
             </button>
           </view>
           <view v-else>
             <text class="hint" v-if="!event.changes.length">暂时没有放弃或递补记录。</text>
-            <view v-for="(item, i) in event.changes" :key="i" class="real-line">
+            <view v-for="item in event.changes" :key="item.ticketId" class="real-line">
               <text class="item-title"
                 >{{ item.ticketId }} {{ item.action === 'release' ? '放弃名额' : '退出候补' }}</text
               >
@@ -161,6 +200,30 @@
             }}</text
           >
         </view>
+        <view v-if="records.length" class="box pad daily-lead">
+          <view class="row spread gap wraprow">
+            <text class="h2">公开存证</text>
+            <text class="caption">{{
+              event.seed ? '种子已揭示' : event.seal ? '名单已锁定' : '种子已承诺'
+            }}</text>
+          </view>
+          <text class="hint" v-if="event.sealedAt">封存于 {{ stamp(event.sealedAt, 'sec') }} · 北京时间</text>
+          <text class="hint" v-else>报名截止后公布名单和封存承诺，开奖时公开种子原文。</text>
+          <button
+            v-for="record in records"
+            :key="record.title"
+            class="line-link receipt-hash"
+            :aria-label="'复制完整' + record.title"
+            @tap="copy(record.value)"
+          >
+            <view class="grow">
+              <text class="caption">{{ record.title }}</text>
+              <text class="mono">{{ short(record.value) }}</text>
+            </view>
+            <QIcon name="copy" :size="17" />
+          </button>
+          <text class="caption">点任意一行复制完整值。</text>
+        </view>
         <view class="box pad daily-lead">
           <view class="row spread gap wraprow"
             ><text class="h2">抽签安排</text><text class="caption">北京时间</text></view
@@ -171,9 +234,21 @@
           <view class="real-line row spread gap"
             ><text>预定开奖</text><text>{{ stamp(event.target, 'sec') }}</text></view
           >
-          <view class="real-line row spread gap"
-            ><text>停止递补</text><text>{{ stamp(event.settle, 'sec') }}</text></view
+          <view v-if="drawn && event.drawnAt" class="real-line row spread gap">
+            <text>实际开奖</text><text>{{ stamp(event.drawnAt, 'sec') }}</text>
+          </view>
+          <view v-if="event.phase !== 'cancelled'" class="real-line row spread gap">
+            <text>{{ drawn || event.protocol !== 'daily-v2' ? '停止递补' : '递补时长' }}</text>
+            <text>{{ drawn || event.protocol !== 'daily-v2' ? stamp(event.settle, 'sec') : graceText }}</text>
+          </view>
+          <text
+            class="hint"
+            v-if="
+              event.protocol === 'daily-v2' && event.phase === 'drawn' && event.settle > event.plannedSettle
+            "
           >
+            递补时长从实际开奖起计算，等候信标不占用递补时间。
+          </text>
           <text class="hint"
             >日常抽签 · 平台登记，未经独立见证。每个微信登录账号仅一票。已发 {{ event.issued }} / 300
             个票号，撤回保留原号。</text
@@ -216,21 +291,27 @@
         >
           登录查看我的签
         </button>
+        <text v-else-if="needsCode" class="caption grow">请先在上方验证资格码</text>
         <button v-else-if="!main" class="btn grow" @tap="sheet = 'share'">
           <QIcon name="share-2" color="#fff" />分享活动
         </button>
         <button
-          v-if="!prefs.project && !main && (event.my?.pass || (!signed && event.phase !== 'open'))"
+          v-if="
+            !prefs.project && !main && (needsCode || event.my?.pass || (!signed && event.phase !== 'open'))
+          "
           class="link"
           @tap="sheet = 'share'"
         >
           分享
         </button>
-        <button class="circle" aria-label="刷新活动" @tap="update"><QIcon name="refresh-cw" /></button>
+        <button class="circle" aria-label="刷新活动" :disabled="busy || working" @tap="update">
+          <QIcon name="refresh-cw" />
+        </button>
       </view>
     </view>
     <Sheet v-if="sheet === 'share' && event" title="邀请与分享" @close="dismiss">
       <text class="item-title">{{ event.title }}</text>
+      <text v-if="event.gate" class="hint teal">资格码请单独发放，邀请中不含资格码。</text>
       <text class="hint">分享只含活动入口。持有编号的人都可以转发，分享卡不包含你的票根和核销码。</text>
       <!-- #ifdef MP-WEIXIN -->
       <button class="btn wide daily-lead" open-type="share">分享给微信好友或群聊</button>
@@ -305,6 +386,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { onLoad, onShow, onHide, onUnload, onShareAppMessage } from '@dcloudio/uni-app'
+import Gate from '../../campus/Gate.vue'
 import QIcon from '../../components/Icon.vue'
 import Sheet from '../../components/Sheet.vue'
 import Bar from '../../components/Bar.vue'
@@ -323,7 +405,7 @@ import {
   nav,
   prefs,
 } from '../../services/state'
-import { pct, stamp, tierName } from '../../services/format'
+import { pct, short, stamp, tierName } from '../../services/format'
 import {
   room,
   label,
@@ -395,14 +477,50 @@ let id = '',
   clock: ReturnType<typeof setInterval> | undefined
 const host = computed(() => !prefs.project && event.value?.role === 'host')
 const drawn = computed(() => event.value?.phase === 'drawn' || event.value?.phase === 'closed')
+const needsCode = computed(() => {
+  const r = event.value
+  return (
+    !prefs.project && !!r?.gate && r.phase === 'open' && now.value < r.close && !host.value && !r.authorized
+  )
+})
+const graceText = computed(() => {
+  const r = event.value
+  if (!r) return ''
+  const minutes = Math.round((r.plannedSettle - r.target) / 60000)
+  if (!(minutes > 0)) return '从实际开奖起计算'
+  const duration =
+    minutes % 1440 === 0
+      ? minutes / 1440 + ' 天'
+      : minutes % 60 === 0
+        ? minutes / 60 + ' 小时'
+        : minutes + ' 分钟'
+  return '实际开奖起 ' + duration
+})
+const records = computed(() => {
+  const r = event.value
+  if (!r || r.protocol !== 'daily-v2' || r.phase === 'cancelled') return []
+  return [
+    { title: '种子承诺', value: r.seedCommit },
+    { title: '名单指纹', value: r.rosterHash },
+    { title: '封存承诺', value: r.seal },
+    { title: '种子原文', value: drawn.value ? r.seed || '' : '' },
+  ].filter((row) => !!row.value)
+})
+function timeLeft(close: number, time: number) {
+  const seconds = Math.ceil((close - time) / 1000)
+  if (seconds <= 0) return '名单封存中'
+  const units = [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60]
+  const days = seconds >= 86400 ? Math.floor(seconds / 86400) + ' 天 ' : ''
+  return days + units.map((n) => String(n).padStart(2, '0')).join(':')
+}
 const passCode = computed(() => event.value?.my?.pass?.match(/.{1,4}/g)?.join(' ') || '')
 const main = computed<Action | undefined>(() => {
   const e = event.value
-  if (!e || prefs.project) return
+  if (!e || prefs.project || needsCode.value) return
   if (host.value) return drawn.value && e.holders.length > e.checked.length ? 'redeem' : undefined
   if (
     e.phase === 'open' &&
-    e.now < e.close &&
+    now.value < e.close &&
     (!e.my || e.my.status === 'withdrawn') &&
     (e.my || e.issued < 300)
   )
@@ -412,8 +530,9 @@ const secondary = computed<Action | undefined>(() => {
   const e = event.value,
     t = e?.my
   if (!e || prefs.project || err.value) return
-  if (e.phase === 'open') return host.value ? 'cancel' : t?.status === 'joined' ? 'withdraw' : undefined
-  if (e.phase === 'drawn' && t && !t.used)
+  if (e.phase === 'open' && now.value < e.close)
+    return host.value ? 'cancel' : t?.status === 'joined' ? 'withdraw' : undefined
+  if (e.phase === 'drawn' && now.value < e.settle && t && !t.used)
     return t.pass ? 'release' : t.status === 'waiting' ? 'leave' : undefined
 })
 const visible = computed(() => {
@@ -440,6 +559,10 @@ const visible = computed(() => {
     }))
     .filter((t) => t.id.includes(query.value.trim().toUpperCase()))
 })
+const listKey = computed(() => [event.value?.phase, panel.value, query.value].join('/'))
+function loadRows() {
+  if (limit.value < visible.value.length) limit.value += 30
+}
 function changePanel(i: number) {
   panel.value = i
   limit.value = 30
@@ -475,6 +598,7 @@ onLoad((opts) => {
 })
 onShareAppMessage(() => roomShare(event.value))
 async function refresh() {
+  if (working.value) return
   const n = ++generation
   if (owner !== sessionToken()) {
     event.value = undefined
@@ -536,7 +660,7 @@ async function sign() {
   }
 }
 async function begin(action: Action) {
-  if (working.value || prefs.project) return
+  if (working.value || prefs.project || (action === 'join' && needsCode.value)) return
   notice.value = ''
   if (!sessionToken()) {
     await sign()

@@ -1,9 +1,9 @@
 .quick-entry {
   width: 100%;
-  margin: 22px 0 18px;
-  padding: 14px 16px;
-  gap: 14px;
-  border-radius: 18px;
+  margin: var(--pad) 0 var(--stack);
+  padding: var(--space) var(--stack);
+  gap: var(--space);
+  border-radius: var(--radius);
   border: 1px solid #d1ded6;
   background: linear-gradient(105deg, #e7efe8, #f5f3e7);
   color: #133c39;
@@ -15,10 +15,10 @@
 .quick-entry .q-icon {
   position: relative;
   overflow: hidden;
-  width: 53px;
-  height: 53px;
+  width: var(--thumb);
+  height: var(--thumb);
   flex: none;
-  border-radius: 15px;
+  border-radius: var(--space);
   background: #113a44;
   box-shadow: 0 3px 9px #163a3b21;
 }

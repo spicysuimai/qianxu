@@ -1,4 +1,5 @@
 import {build} from 'esbuild'
+import {mobileVerifier} from '../build-daily-mobile.mjs'
 import {readFileSync,writeFileSync,copyFileSync,mkdirSync,existsSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -20,10 +21,14 @@ const html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta 
 const notices=['vue','@vue/runtime-dom','@vue/runtime-core','@vue/shared','@vue/reactivity','vue-router','vue-i18n','@dcloudio/uni-h5','@dcloudio/uni-app','@dcloudio/uni-components','@dcloudio/uni-cloud','@noble/curves','@noble/hashes','qrcode-terminal'].map(dep=>{
 const file=['LICENSE','license.md','LICENSE.txt'].map(name=>'node_modules/'+dep+'/'+name).find(name=>existsSync(join(root,name)))
 return file?dep+'\n'+read(file):dep}).join('\n\n')+'\n\n'+read('src/static/LUCIDE-LICENSE.txt')+'\nQR Code for JavaScript, copyright 2009 Kazuhiko Arase (MIT).\n'
-const assets={app,css,html,notices,rev,evidence:read('docs/双模式/见证复核.html'),logo:readFileSync(join(root,'src/static/mark.png')).toString('base64')}
+const checkSource=(await mobileVerifier()).replace('export function proofReader','function proofReader')
+const checkPage=read(web+'independent.html').replace('/*VERIFIER*/',()=>checkSource.replace(/<\\?\/script/gi,'<\\/script')).replace('/*CHECK*/',()=>read(web+'independent.js'))
+assert(checkPage.includes('function proofReader(')&&!checkPage.includes('export function proofReader('))
+const assets={checkPage,app,css,html,notices,rev,evidence:read('docs/双模式/见证复核.html'),logo:readFileSync(join(root,'src/static/mark.png')).toString('base64')}
 const modules=webEngineSources()
 modules.set('db.mjs',read(web+'db.mjs'))
 modules.set('worker.mjs',read(web+'worker.mjs'))
+modules.set('admission.mjs',read(web+'admission.mjs'))
 modules.set('assets.mjs',Object.entries(assets).map(([k,v])=>'export const '+k+'='+JSON.stringify(v)).join(';\n'))
 const paths=new Map([...modules].map(([name,v])=>[resolve(root,name),v]))
 const output=await build({
@@ -43,18 +48,20 @@ assert(!code.includes('fixtureCloud')&&!code.includes('CloudDouble')&&!code.incl
 const target=join(root,'cloud-web')
 mkdirSync(join(target,'drizzle'),{recursive:true})
 mkdirSync(join(target,'worker'),{recursive:true})
-for(const sql of ['0001_draw.sql','0002_limits.sql'])copyFileSync(join(root,web+sql),join(target,'drizzle',sql))
+for(const sql of ['0001_draw.sql','0002_limits.sql','0003_admission.sql'])copyFileSync(join(root,web+sql),join(target,'drizzle',sql))
 writeFileSync(join(target,'worker/index.js'),code)
 console.log('H5',rev,'Worker',Buffer.byteLength(code),'gzip',gzipSync(code).length)
 
 if(process.argv.includes('--pages')) {
   const dir=join(root,'dist','github-pages')
   mkdirSync(join(dir,'witness'),{recursive:true})
+  mkdirSync(join(dir,'verify'),{recursive:true})
+  writeFileSync(join(root,'dist','签序-独立复算台.html'),checkPage)
   const page=html.replaceAll('href="/','href="./').replaceAll('src="/','src="./')
     .replace('<head>','<head><meta name="referrer" content="no-referrer">')
   for(const [file,data] of Object.entries({
     'index.html':page, ['app-'+rev+'.js']:app, ['app-'+rev+'.css']:css, 'notices.txt':notices,
-    'favicon.ico':Buffer.from(assets.logo,'base64'), 'witness/index.html':assets.evidence, '.nojekyll':''
+    'favicon.ico':Buffer.from(assets.logo,'base64'), 'witness/index.html':assets.evidence,'verify/index.html':checkPage, '.nojekyll':''
   })) writeFileSync(join(dir,file),data)
   console.log('Pages assets',rev)
 }

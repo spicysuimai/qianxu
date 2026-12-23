@@ -1,0 +1,22 @@
+name: Advance due draws
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/draw-pulse.yml']
+permissions: {}
+concurrency:
+  group: qianxu-draw-pulse
+  cancel-in-progress: false
+jobs:
+  pulse:
+    if: github.repository == 'spicysuimai/qianxu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Process due commitments, beacon rounds and waitlists
+        run: |
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 10 --max-time 50 --retry 1 -X POST 'https://qianxu-draw.satinyfjord.chatgpt.site/api/pulse'
+          curl --fail --silent --show-error --proto '=https' --max-time 15 'https://qianxu-draw.satinyfjord.chatgpt.site/api/status' | jq -e '.online and (.timer.finished > (now * 1000 - 180000))'

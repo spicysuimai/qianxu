@@ -6,7 +6,7 @@
  */
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as wait } from 'node:timers/promises'
@@ -137,6 +137,7 @@ async function exportPublic(page, stage) {
     assert(doc.kind === 'daily' && !doc.certified && doc.id === id && doc.title === title)
     assert(doc.roster.length === 3 && doc.seats === 1 && doc.mode === 'equal')
     assert(doc.close - doc.open >= 30000 && doc.close - doc.open < 90000)
+    writeFileSync(join(out,stage+'.json'),bytes)
     return doc
   } finally {
     await dl.delete()
@@ -157,6 +158,23 @@ async function awaitStatus(page, needle, timeout, verify = false) {
     }
   }
 }
+async function independent(){
+  const sheet=await person(1366,896)
+  await sheet.goto(new URL('verify/',url).href)
+  await sheet.locator('#prior').setInputFiles(join(out,'roster.json'))
+  await sheet.locator('#result').setInputFiles(join(out,'result-0.json'))
+  await sheet.locator('#verify').click()
+  await shown(sheet,'复算通过，事前名单一致')
+  await sheet.screenshot({path:join(out,'13-independent.png'),fullPage:true})
+  for(const selector of ['#seed','#roster']){
+    const old=await sheet.locator('#reply').innerText()
+    await sheet.locator(selector).click()
+    const verdict=await sheet.locator('#reply').innerText()
+    assert(verdict.includes('已拒绝篡改副本')&&verdict!==old)
+  }
+  await sheet.screenshot({path:join(out,'14-tamper.png'),fullPage:true})
+  console.log('PASS • separate offline verification page • real files, modified seed and roster rejected')
+}
 async function checkOutcome(host, members) {
   const a = members[0]
   step = 'seal after the real registration deadline'
@@ -170,6 +188,7 @@ async function checkOutcome(host, members) {
   await shown(a, '已留存')
   const before = await exportPublic(a, 'roster')
   assert.equal(replay(before).order, undefined)
+  assert(before.protocol==='daily-v2' && before.seedCommit && !before.seed && before.seal && before.rosterHash)
   assert(before.target > Date.now())
   await screen(a, '08-saved')
   console.log('Public roster retained • waiting for Quicknet', before.round)
@@ -183,6 +202,7 @@ async function checkOutcome(host, members) {
   await shown(a, '本机留存的旧材料与本次记录相符')
   await shown(a, '签名有效')
   const draw = await exportPublic(a, 'result-0')
+  assert(draw.seed && draw.seedCommit===before.seedCommit && draw.seal===before.seal)
   const result = replay(draw, before)
   assert(result.priorCompared && result.round === before.round && result.order.length === 3)
   assert.deepEqual(result.holders, result.order.slice(0, 1))
@@ -217,6 +237,7 @@ async function checkOutcome(host, members) {
   assert.deepEqual(final.waiting, result.order.slice(2))
   assert.deepEqual(replay(after, before).order, final.order)
   await screen(host, '12-final')
+  await independent()
   console.log('PASS • signed round', result.round, '• 3 independently replayed exports • promotion', winner, '→', promoted)
 }
 

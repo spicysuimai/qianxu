@@ -4,6 +4,8 @@
       "path": "pages/home/index",
       "style": {
         "navigationBarTitleText": "签序",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark",
         "navigationStyle": "custom"
       }
     },
@@ -11,6 +13,8 @@
       "path": "pages/event/index",
       "style": {
         "navigationBarTitleText": "活动票根",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark",
         "navigationStyle": "custom"
       }
     },
@@ -25,6 +29,8 @@
       "path": "pages/verify/index",
       "style": {
         "navigationBarTitleText": "公开验签",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark",
         "navigationStyle": "custom"
       }
     },

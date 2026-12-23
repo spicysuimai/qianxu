@@ -31,10 +31,19 @@
           >
           <QIcon name="chevron-right" />
         </button>
-        <view class="row spread group-head"
-          ><text class="h2">近期活动</text
-          ><button class="link" @tap="switchTab(2)">我的签<QIcon name="chevron-right" :size="17" /></button
-        ></view>
+        <view class="row spread group-head">
+          <text class="h2 grow">近期活动</text>
+          <button
+            v-if="signed && !prefs.project"
+            class="circle"
+            aria-label="刷新近期活动"
+            :disabled="busy"
+            @tap="update"
+          >
+            <QIcon name="refresh-cw" :size="18" />
+          </button>
+          <button class="link" @tap="switchTab(2)">我的签<QIcon name="chevron-right" :size="17" /></button>
+        </view>
         <view v-if="prefs.project" class="box pad"
           ><text class="sub">{{ privacyPause() }}</text></view
         >
@@ -57,7 +66,7 @@
           <view class="search"
             ><QIcon name="hash" /><input
               v-model="number"
-              maxlength="36"
+              maxlength="320"
               aria-label="活动编号"
               placeholder="输入活动编号"
               confirm-type="search"
@@ -95,11 +104,31 @@
           <text class="sub daily-lead">用报名时的微信账号登录，查看日常抽签记录。</text>
           <button class="btn wide daily-lead" @tap="signin">微信登录</button>
         </view>
-        <view v-else class="tabs"
-          ><button v-for="(t, i) in filters" :key="t" :class="{ on: filter === i }" @tap="filter = i">
-            {{ t }}
-          </button></view
-        >
+        <view v-else>
+          <view class="row gap">
+            <view class="search grow">
+              <QIcon name="search" :size="18" />
+              <input
+                v-model="keyword"
+                maxlength="72"
+                placeholder="搜活动名称或编号"
+                aria-label="搜索我的签"
+                confirm-type="search"
+              />
+              <button v-if="keyword" class="link" aria-label="清空搜索" @tap="keyword = ''">
+                <QIcon name="x" :size="18" />
+              </button>
+            </view>
+            <button class="circle" aria-label="刷新我的签" :disabled="busy" @tap="update">
+              <QIcon name="refresh-cw" :size="19" />
+            </button>
+          </view>
+          <view class="tabs">
+            <button v-for="(t, i) in filters" :key="t" :class="{ on: filter === i }" @tap="filter = i">
+              {{ t }}
+            </button>
+          </view>
+        </view>
       </view>
       <Snapshot :error="err" :slow="slow" :loading="init && signed && !prefs.project" @retry="update" />
       <view v-if="signed && !prefs.project && !init">
@@ -112,18 +141,22 @@
           >
             <Plate :cover="r.cover" tile /><view class="grow"
               ><text class="item-title">{{ r.title }}</text>
-              <text class="caption"
-                >日常 · {{ r.role === 'host' ? '我发起的' : r.my?.ticket }} · {{ stamp(r.target) }} 开奖</text
-              ></view
+              <text class="caption">
+                {{ r.gate ? '资格码' : '日常' }} · {{ r.role === 'host' ? '我发起的' : r.my?.ticket }}
+              </text>
+              <text class="caption">{{ schedule(r) }}</text></view
             >
             <text class="state-tag">{{ label(r) }}</text>
           </button>
         </view>
         <view v-else-if="!err" class="box pad"
-          ><text class="sub">{{ next ? '本页暂无匹配的日常抽签' : '这里还没有相关的日常抽签' }}</text></view
+          ><text class="sub">{{ emptyMessage }}</text></view
         >
-        <button v-if="next && prefs.tab !== 0" class="link wide" @tap="more">加载更早的活动</button>
+        <button v-if="next && prefs.tab !== 0" class="link wide" :disabled="busy" @tap="more">
+          加载更早的活动
+        </button>
       </view>
+      <Identity v-if="!prefs.project && prefs.tab !== 1" />
       <view v-if="prefs.tab === 2 && !prefs.project" class="box pad">
         <text class="h2">独立见证</text>
         <text class="hint">独立登记处签发的查签凭条仅保存在当前设备。保管好本人回执。</text>
@@ -154,8 +187,8 @@
       <input
         class="field"
         v-model="number"
-        placeholder="粘贴完整活动编号"
-        maxlength="36"
+        placeholder="粘贴活动编号或邀请链接"
+        maxlength="320"
         aria-label="完整活动编号"
         @confirm="locate(false)"
       />
@@ -195,6 +228,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { onLoad, onHide, onShareAppMessage } from '@dcloudio/uni-app'
+import Identity from '../../campus/Identity.vue'
 import Bar from '../../components/Bar.vue'
 import Snapshot from '../../components/Snapshot.vue'
 import Sheet from '../../components/Sheet.vue'
@@ -224,6 +258,7 @@ const init = ref(true),
   signed = ref(false),
   sheet = ref(''),
   number = ref(''),
+  keyword = ref(''),
   issue = ref(''),
   rows = ref<Room[]>([]),
   filter = ref(0),
@@ -243,15 +278,32 @@ onHide(() => {
   passes.value = []
   init.value = true
   sheet.value = ''
+  keyword.value = ''
   issue.value = ''
 })
-const shown = computed(() =>
-  prefs.tab === 0
-    ? rows.value.slice(0, 3)
-    : prefs.tab !== 2 || filter.value === 0
-      ? rows.value
-      : rows.value.filter((r) => r.role === (filter.value === 1 ? 'player' : 'host'))
-)
+const shown = computed(() => {
+  if (prefs.tab === 0) return rows.value.slice(0, 3)
+  if (prefs.tab !== 2) return rows.value
+  const term = keyword.value.trim().toLowerCase()
+  return rows.value.filter(
+    (r) =>
+      (!filter.value || r.role === (filter.value === 1 ? 'player' : 'host')) &&
+      (!term || r.title.toLowerCase().includes(term) || r.id.toLowerCase().includes(term))
+  )
+})
+const emptyMessage = computed(() => {
+  if (prefs.tab === 2 && (filter.value || keyword.value.trim()))
+    return next.value
+      ? '已加载的活动里没有匹配项，可以继续加载更早的活动。'
+      : '没有匹配的活动，试试更换关键词或筛选条件。'
+  return '这里还没有相关的日常抽签'
+})
+function schedule(r: Room) {
+  if (r.phase === 'cancelled') return '已取消'
+  if (r.phase === 'open') return stamp(r.close) + ' 截止'
+  if (r.phase === 'sealed') return stamp(r.target) + ' 预定开奖'
+  return stamp(r.drawnAt) + ' 开奖'
+}
 async function refresh() {
   const id = ++gen,
     token = sessionToken()
@@ -295,7 +347,7 @@ async function refresh() {
     }
   }
 }
-const { slow, err, update } = useRefresh(refresh, 35000)
+const { slow, err, busy, update } = useRefresh(refresh, 35000)
 function switchTab(i: number) {
   prefs.tab = i
   issue.value = ''
@@ -303,7 +355,7 @@ function switchTab(i: number) {
   void update()
 }
 function more() {
-  if (next.value) {
+  if (next.value && !busy.value) {
     pages++
     void update()
   }
@@ -338,7 +390,9 @@ function enter(_verify: boolean) {
 }
 function locate(check: boolean) {
   try {
-    reach(number.value, check)
+    // Accept a pasted invitation as a convenience, but never navigate to its origin.
+    const pasted = number.value.trim().match(/#\/pages\/event\/index\?id=(D[A-F0-9]{16})$/i)
+    reach(pasted?.[1] || number.value, check)
     sheet.value = ''
     issue.value = ''
   } catch (e) {
@@ -349,6 +403,8 @@ function openList() {
   nav('create', '', '?kind=live')
 }
 function changeProjection(value: boolean) {
+  keyword.value = ''
+  number.value = ''
   setting('project', value)
   void update()
 }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>签序 · 独立复算台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193732;background:linear-gradient(140deg,#e6eee7,transparent 55%),#f6f4ec;font:16px/1.62 "PingFang SC","Microsoft Yahei",sans-serif;min-height:100vh}
+main{width:min(100% - 36px,830px);margin:auto;padding:26px 0 56px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cbdcd4;padding:0 0 15px;margin-bottom:24px}header strong{font:700 22px SimSun,serif}small,.note,footer{color:#506d63;font-size:14px}
+h1,h2,p{margin:0}h1{font:700 clamp(30px,4vw,42px)/1.4 SimSun,serif}h2{font-size:19px}p{margin-top:6px}
+section,.hero{border:1px solid #dbe6de;border-radius:20px;padding:clamp(18px,4vw,30px);background:#fffefa;margin-top:18px;box-shadow:0 10px 24px #27453808}
+.hero{background:#064b45;color:white;position:relative;overflow:hidden;isolation:isolate;padding-block:36px}
+.hero:before{content:"";position:absolute;width:300px;height:300px;right:-68px;top:-103px;border-radius:100%;background:repeating-radial-gradient(circle at center,transparent 0 8px,#80d4bd27 9px 10px);z-index:-1}
+.hero p{color:#d6f0e9;max-width:33em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:17px 0}
+label{display:block;background:#f1f5ef;border-radius:14px;padding:18px;min-width:0;border:1px solid #d2e1d8}
+label:hover,label:focus-within{border-color:#136e60}label b{display:block;margin-bottom:3px}
+input{display:block;width:100%;margin:10px 0 0;font-size:14px;color:#234f44}
+input::file-selector-button,button{cursor:pointer;font:inherit;border-radius:10px;border:1px solid #bad4ca;background:#fff;color:#09594c;font-weight:600;padding:10px 15px;min-height:44px}
+button:hover,input::file-selector-button:hover{background:#e8f2ec}button.primary{color:#fff;background:#00645a;border-color:#00594f;padding:11px 26px}
+button.primary:hover{background:#084d46}button:disabled{opacity:.6;cursor:default}#status{font-weight:700;color:#006153}#status.bad{color:#9c3528}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.4em 1em;margin-bottom:0}dt{color:#63756b}dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#trial{border-top:1px dashed #c3d6cb;padding-top:16px;margin-top:18px}#reply{color:#98431b;font-weight:600;overflow-wrap:anywhere}
+footer{margin:22px 6px}a{color:#00645a;text-underline-offset:3px}.row.start{justify-content:flex-start;margin-top:12px}#message{overflow-wrap:anywhere}
+@media(max-width:600px){.grid{grid-template-columns:1fr}body{font-size:15px}header small{font-size:12px}main{padding-top:17px}.hero{padding-block:24px}dl{grid-template-columns:1fr;gap:1px}dd{margin-bottom:8px}}
+</style></head>
+<body><main>
+<header><strong>签序　/　独立复算台</strong><small>本机运行　·　文件不上传</small></header>
+<div class="hero"><h1>用你留存的名单，核对开奖。</h1><p>选择从活动导出的 JSON 文件。此页内置复算算法和信标公钥，载入后可以断网使用。</p></div>
+<section><h2>选取公开材料</h2>
+<div class="grid">
+<label><b>01　开奖前的封存名单</b><small>可选。用于对照事前承诺。</small><input id="prior" type="file" accept=".json,application/json"></label>
+<label><b>02　开奖后的公开结果</b><small>必选。包含匿名排名和递补记录。</small><input id="result" type="file" accept=".json,application/json"></label>
+</div>
+<div class="row"><button class="primary" id="verify">在本机复算</button><button id="clear">清除材料</button></div>
+</section>
+<section id="out" hidden aria-live="polite">
+<h2 id="status"></h2><p id="message"></p><dl id="details"></dl>
+<div id="trial" hidden><h2>看看篡改会怎样</h2><p class="note">只改动内存中的副本，不会改写原文件和线上数据。</p>
+<div class="row start"><button id="roster">改动名单再验证</button><button id="seed">改动种子再验证</button></div>
+<p id="reply" role="status"></p></div>
+</section>
+<footer>验证范围包括名单、种子承诺（新版）、约定信标签名、原始顺序和所附变更。单凭文件无法证明资格真实、名单完整或公告发布的时间。<br><a id="download" href="./index.html" download="签序-独立复算台.html">保存单文件离线版</a>　·　<a href="https://github.com/spicysuimai/qianxu/tree/main/tools/daily" rel="noreferrer">查看复算源码</a></footer>
+</main>
+<script>/*VERIFIER*/</script><script>/*CHECK*/</script></body></html>
