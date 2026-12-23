@@ -1,6 +1,6 @@
 # 签序 · 公平抽签
 
-**[打开在线抽签](https://spicysuimai.github.io/qianxu/)**　·　[六项验收](scripts/remote/check-course.mjs)　·　[独立复算](tools/daily/verify.mjs)　·　[分配算法](domain/allocation.mjs)　·　[实验记录](experiments/dmmf-flow)　·　[AI 使用记录](AI_LOG.md)
+**[打开在线抽签](https://spicysuimai.github.io/qianxu/)**　·　[首页二维码](docs/web/qr.png)　·　[六项验收](scripts/remote/check-course.mjs)　·　[独立复算](tools/daily/verify.mjs)　·　[分配算法](domain/allocation.mjs)　·　[实验记录](experiments/dmmf-flow)　·　[AI 使用记录](AI_LOG.md)
 
 在电脑上发起活动，同学用手机扫码报名。每个人都会收到自己的签号，截止后可以保存当时的名单，开奖后可以用公开数据重新计算排名。
 
@@ -17,7 +17,9 @@
 | --- | --- | --- |
 | <img src="docs/web/ticket.png" width="246" alt="参加活动后获取匿名票号"> | <img src="docs/web/check.png" width="246" alt="比对封存名单并复算"> | <img src="docs/web/promoted.png" width="246" alt="按原候补顺序递补"> |
 
-以上来自公开 H5 的测试场，参与者使用独立浏览器会话和移动视口。
+以上来自公开 H5 的测试场，参与者使用独立浏览器会话和移动视口。扫码打开[首页](https://spicysuimai.github.io/qianxu/)可以新建活动。要参加指定活动，请向发起人索取该场的二维码。
+
+<a href="https://spicysuimai.github.io/qianxu/"><img src="docs/web/qr.png" width="164" alt="手机扫码打开签序首页"></a>
 
 ## 能核验什么
 
@@ -41,7 +43,7 @@ npm run test:web
 npm test
 ```
 
-- `build:web` 编译 uni-app H5 与服务端，在 `dist/github-pages` 输出公开网站，在 `cloud-web/worker/index.js` 生成 Worker，按顺序生成 `cloud-web/drizzle/` 中的两份 SQL 迁移。独立部署时使用空的 D1 数据库并绑定为 `DB`，应用迁移后由同一个 Worker 提供页面和 API。GitHub Pages 上的页面使用独立的云端 API 和 D1。自建静态站时需同时更新 [前端 API 地址](scripts/remote/browser.mjs) 和 [服务端允许的来源](scripts/remote/worker.mjs)。
+- `build:web` 编译 uni-app H5 与服务端，在 `dist/github-pages` 输出公开网站，在 `cloud-web/worker/index.js` 生成 Worker，按顺序生成 `cloud-web/drizzle/` 中的两份 SQL 迁移。独立部署时使用空的 D1 数据库并绑定为 `DB`，应用迁移后由同一个 Worker 提供页面和 API。GitHub Pages 上的页面需要连接 `qianxu-draw.satinyfjord.chatgpt.site` 的公开 API，云端用 D1 保存活动数据。自建静态站时需同时更新 [前端 API 地址](scripts/remote/browser.mjs) 和 [服务端允许的来源](scripts/remote/worker.mjs)。
 - `test:web` 用内存 SQLite 模拟 D1，以已保存的真实信标签名核验并发报名、重复请求和六项验收场景。此测试不会向线上写数据。
 - 开发者调试可运行 `npm run preview:web`，另开终端运行 `npm run test:web:browser`。需要 Edge 或 Chromium，路径可用 `BROWSER` 指定。加 `-- --online` 会等待真实信标，约需三分钟。
 - 微信小程序另用 `npm run build:product` 生成未绑定工程。正式接入要求独立微信 AppID 和 uniCloud 空间，见 [接入说明](uniCloud-aliyun/README.md)。在线 H5 可直接使用。

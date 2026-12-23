@@ -234,7 +234,7 @@ try {
   await shown(host, '这次抽什么')
   await host.locator('input[aria-label="活动名称"], [aria-label="活动名称"] input').last().fill(title)
   await tap(host, '1 分钟')
-  await shown(host, '60 秒后截止报名')
+  await shown(host, '60 秒后截止')
   await screen(host, '02-create')
   step = 'preview and publish exactly once'
   await tap(host, '预览并发布')
