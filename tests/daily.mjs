@@ -355,7 +355,7 @@ test('DAILY 08 | public seed commitment, offline verification and hidden pre-dra
 })
 
 test('DAILY 09 | late wake-up after planned settlement gives the complete period exactly once', async () => {
-  const { open, act, people, set, get, proof } = group()
+  const { open, act, people, set, get, proof, db, host, clock } = group()
   const { value: e } = await open({ period: 5, seats: 1 })
   for (const u of people.slice(0, 3)) await act(e.id, u)
   const woke = target + 6 * 3600000
@@ -366,6 +366,8 @@ test('DAILY 09 | late wake-up after planned settlement gives the complete period
   assert.equal(result.settle, woke + 300000)
   assert.equal(result.plannedSettle, target + 300000)
   assert.equal(result.drawnAt, woke)
+  assert.equal((await daily.mine(db, host, {}, clock)).rows[0].drawnAt, woke)
+  assert.equal((await daily.mine(db, people[0], {}, clock)).rows[0].drawnAt, woke)
   assert.equal(result.sealedAt, woke)
   assert.equal(replay(drawn).sealedBeforeTarget, false)
   assert.equal(result.round, e.round)

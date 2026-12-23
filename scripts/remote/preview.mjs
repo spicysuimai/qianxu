@@ -8,6 +8,7 @@ import worker from '../../cloud-web/worker/index.js'
 export const binding=new SqliteD1()
 binding.sql.exec(readFileSync(new URL('0002_limits.sql',import.meta.url),'utf8'))
 binding.sql.exec(readFileSync(new URL('0003_admission.sql',import.meta.url),'utf8'))
+binding.sql.exec(readFileSync(new URL('0004_auth.sql',import.meta.url),'utf8'))
 const prepare=binding.prepare.bind(binding)
 binding.prepare=(query)=>{ const q=prepare(query);return {...q,first:()=>q.bind().first()} }
 const handle=(request)=>worker.fetch(request,{DB:binding},{waitUntil:task=>task.catch(()=>{})})

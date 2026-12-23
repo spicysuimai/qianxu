@@ -26,6 +26,7 @@ const checkPage=read(web+'independent.html').replace('/*VERIFIER*/',()=>checkSou
 assert(checkPage.includes('function proofReader(')&&!checkPage.includes('export function proofReader('))
 const assets={checkPage,app,css,html,notices,rev,evidence:read('docs/双模式/见证复核.html'),logo:readFileSync(join(root,'src/static/mark.png')).toString('base64')}
 const modules=webEngineSources()
+modules.set('auth.mjs',read(web+'auth.mjs'))
 modules.set('db.mjs',read(web+'db.mjs'))
 modules.set('worker.mjs',read(web+'worker.mjs'))
 modules.set('admission.mjs',read(web+'admission.mjs'))
@@ -48,7 +49,7 @@ assert(!code.includes('fixtureCloud')&&!code.includes('CloudDouble')&&!code.incl
 const target=join(root,'cloud-web')
 mkdirSync(join(target,'drizzle'),{recursive:true})
 mkdirSync(join(target,'worker'),{recursive:true})
-for(const sql of ['0001_draw.sql','0002_limits.sql','0003_admission.sql'])copyFileSync(join(root,web+sql),join(target,'drizzle',sql))
+for(const sql of ['0001_draw.sql','0002_limits.sql','0003_admission.sql','0004_auth.sql'])copyFileSync(join(root,web+sql),join(target,'drizzle',sql))
 writeFileSync(join(target,'worker/index.js'),code)
 console.log('H5',rev,'Worker',Buffer.byteLength(code),'gzip',gzipSync(code).length)
 

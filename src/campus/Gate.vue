@@ -25,7 +25,7 @@
     </view>
     <view v-else-if="!room.authorized && room.phase === 'open'">
       <text class="sub"
-        >请向发起人领取专属资格码，每码只绑定一个身份。已在其他设备绑定，请用个人恢复码换机。</text
+        >请向发起人领取专属资格码，每码只绑定一个身份。已在其他设备绑定，请登录原账号或恢复原游客身份。</text
       >
       <input
         class="field"
@@ -41,9 +41,9 @@
       <Identity />
     </view>
     <text v-else-if="room.authorized" class="hint">{{
-      room.my ? '同一身份只保留一张票。换设备可用个人恢复码找回。' : '资格已确认，点击报名后才会获得票号。'
+      room.my ? '同一身份只保留一张票。' : '资格已确认，点击报名后才会获得票号。'
     }}</text>
-    <text v-else class="hint">本系列仅接受持码报名。换设备前请备份个人身份。</text>
+    <text v-else class="hint">本系列仅接受持码报名。请使用原报名身份查签。</text>
     <text v-if="error && !open" class="alert">{{ error }}</text>
   </view>
 </template>
@@ -57,7 +57,7 @@ import Identity from './Identity.vue'
 type Item = { serial: number; code: string; used: boolean }
 const props = defineProps<{ room: Room }>()
 const emit = defineEmits(['change'])
-const enabled = typeof window !== 'undefined' && !!(window as any).qxIdentity
+const enabled = typeof window !== 'undefined' && !!((window as any).qxIdentity || (window as any).qxAuth)
 const code = ref(''),
   error = ref(''),
   busy = ref(false),

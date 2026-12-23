@@ -662,6 +662,7 @@ function view(e, a, now, summary = false) {
     close: e.close,
     target: e.target,
     settle: e.settle,
+    drawnAt: e.drawnAt || 0,
     now,
     my,
   }
@@ -692,7 +693,6 @@ function view(e, a, now, summary = false) {
     ...(modern(e) && full(e) ? { seed: e.seed } : {}),
     seal: frozen ? e.seal : '',
     updated: e.updated,
-    drawnAt: e.drawnAt || 0,
     orderHash: e.orderHash || '',
     roster: frozen ? e.roster.map(([id, tier]) => ({ id, tier, probability: rates[id] })) : [],
     order: e.order,

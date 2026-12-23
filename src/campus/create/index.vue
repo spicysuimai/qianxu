@@ -118,9 +118,9 @@
             <view v-if="restricted">
               <text class="sub">参加人数上限</text>
               <input class="field" v-model="gateSize" :disabled="!!prev" type="number" maxlength="3" aria-label="资格码份数" placeholder="填写可报名人数，最多 300 人" />
-              <text class="hint">发布后按名单私下发码。每个码仅绑定一个身份，同一系列沿用原码。换设备需使用身份恢复码。</text>
+              <text class="hint">发布后按名单私下发码。每个码仅绑定一个身份，同一系列沿用原码。换设备请登录原账号或恢复原游客身份。</text>
             </view>
-            <text v-else class="hint">拿到链接即可参加。同一浏览器身份每场一票，不能识别换设备重复报名。</text>
+            <text v-else class="hint">拿到链接即可参加。同一账号或游客身份每场一票，无法阻止换身份重复报名。</text>
           </view>
           <view class="box pad">
             <text class="item-title">报名截止 · 北京时间</text>
@@ -227,7 +227,7 @@
       <view v-if="!live"
         ><text class="hint">开奖　{{ stamp(plan.target, 'sec') }} · 第 {{ plan.round }} 轮</text>
         <text class="hint">递补窗口　实际开奖后 {{ periodLabel }}</text>
-        <text v-if="webGate" class="hint">{{ restricted ? '一人一码 · ' + gateSize + ' 份资格' : '自由报名 · 按浏览器身份去重' }}</text>
+        <text v-if="webGate" class="hint">{{ restricted ? '一人一码 · ' + gateSize + ' 份资格' : '自由报名 · 按账号或游客身份去重' }}</text>
         <text class="hint"
           >任何拿到分享卡的人都能转发。日常场仅按微信登录账号去重，资格和名单由平台管理，不含独立见证。</text
         >
@@ -277,7 +277,7 @@ import { campusCall, sessionToken, type PublicRow } from '../../services/campus'
 import type { Cover } from '../../services/types'
 const art: Cover[] = ['fern', 'sea', 'print'],
   modes: Choice[] = ['equal', 'care']
-const webGate = typeof window !== 'undefined' && !!(window as any).qxIdentity
+const webGate = typeof window !== 'undefined' && !!((window as any).qxIdentity || (window as any).qxAuth)
 const restricted = ref(false)
 const gateSize = ref('30')
 const periods = [

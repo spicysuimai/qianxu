@@ -27,11 +27,102 @@ function blocked() {
 }
 try {
   const secret = identity()
+  const sessionKey = 'qx:account:v1'
+  let current
+  try {
+    current = JSON.parse(localStorage.getItem(sessionKey))
+  } catch {}
+  if (
+    !current ||
+    !valid(current.token) ||
+    !/^[a-z0-9_]{4,24}$/.test(current.username) ||
+    !Number.isSafeInteger(current.expires) ||
+    current.expires <= Date.now()
+  ) {
+    localStorage.removeItem(sessionKey)
+    current = null
+  }
+  const unchanged = () =>
+    localStorage.getItem(key) === secret &&
+    localStorage.getItem(sessionKey) === (current ? JSON.stringify(current) : null)
+  const headers = () => ({
+    'Content-Type': 'application/json',
+    'X-Qianxu-Device': secret,
+    ...(current ? { Authorization: 'Bearer ' + current.token } : {}),
+  })
+  function invalidate() {
+    if (unchanged()) localStorage.removeItem(sessionKey)
+    location.reload()
+  }
+  async function auth(method, user = '', password = '') {
+    if (!unchanged()) throw Error('身份已切换，请刷新重试。')
+    const username = user.trim().toLowerCase()
+    const args = []
+    if (method !== 'logout') {
+      if (current) throw Error('请先退出当前账号。')
+      if (!/^[a-z0-9_]{4,24}$/.test(username)) throw Error('用户名须为 4–24 位英文字母、数字或下划线。')
+      if (password.length < 10 || password.length > 64) throw Error('密码长度应为 10–64 位。')
+      const enc = new TextEncoder()
+      const pw = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits'])
+      const bytes = await crypto.subtle.deriveBits(
+        {
+          name: 'PBKDF2',
+          salt: enc.encode('qx-browser-login/v1/' + username),
+          iterations: 600000,
+          hash: 'SHA-256',
+        },
+        pw,
+        256
+      )
+      const credential = Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('')
+      args.push({ username, credential })
+    }
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 20000)
+    let result
+    try {
+      const res = await fetch(api, {
+        method: 'POST',
+        credentials: 'omit',
+        redirect: 'error',
+        cache: 'no-store',
+        headers: headers(),
+        body: JSON.stringify({ name: 'qx-auth', method, args }),
+        signal: ctrl.signal,
+      })
+      result = await res.json()
+    } catch {
+      if (method === 'logout') return invalidate()
+      throw Error('暂时无法确认，请检查网络后再试。若刚注册，可尝试直接登录。')
+    } finally {
+      clearTimeout(timer)
+    }
+    if (!unchanged()) throw Error('身份已变更，请刷新。')
+    if (method === 'logout') return invalidate()
+    if (result.errCode !== 0) throw Error(result.errMsg || '登录服务暂时不可用，请稍后再试。')
+    if (!valid(result.token) || result.username !== username || !Number.isSafeInteger(result.expires))
+      throw Error('未能确认登录，请重试。')
+    localStorage.setItem(
+      sessionKey,
+      JSON.stringify({ username, token: result.token, expires: result.expires })
+    )
+    location.reload()
+  }
+  window.qxAuth = Object.freeze({
+    name: current?.username || '',
+    register: (u, p) => auth('register', u, p),
+    login: (u, p) => auth('login', u, p),
+    logout: () => auth('logout'),
+  })
   // The app uses this marker only to detect profile changes. The device capability
   // never appears in a shared path, QR code, exported record or error.
-  localStorage.setItem('qx_web_active', 'browser-' + secret.slice(0, 10))
+  localStorage.setItem(
+    'qx_web_active',
+    current ? 'account-' + current.username : 'browser-' + secret.slice(0, 10)
+  )
   addEventListener('storage', (event) => {
-    if ((event.key === null || event.key === key) && localStorage.getItem(key) !== secret) location.reload()
+    if ((event.key === null || event.key === key || event.key === sessionKey) && !unchanged())
+      location.reload()
   })
   // Only an explicit user action in the private identity panel reveals a backup.
   // Transfer credentials are never placed on the clipboard automatically or sent via URL.
@@ -56,19 +147,20 @@ try {
     localStorage.setItem(key, next)
     location.reload()
   }
-  window.qxIdentity = {
-    marker: () => fingerprint(secret),
-    backup: () => encode(secret),
-    restore: async (text) => {
-      const token = text.toLowerCase().replace(/[\s-]/g, '')
-      const id = token.slice(3, 67)
-      if (!/^qx1[a-f0-9]{74}$/.test(token) || token.slice(67) !== (await fingerprint(id)))
-        throw Error('恢复码不完整或校验失败，请从原设备重新复制。')
-      replace(id)
-    },
-    previous: () => valid(localStorage.getItem(previous)),
-    undo: () => replace(localStorage.getItem(previous)),
-  }
+  if (!current)
+    window.qxIdentity = {
+      marker: () => fingerprint(secret),
+      backup: () => encode(secret),
+      restore: async (text) => {
+        const token = text.toLowerCase().replace(/[\s-]/g, '')
+        const id = token.slice(3, 67)
+        if (!/^qx1[a-f0-9]{74}$/.test(token) || token.slice(67) !== (await fingerprint(id)))
+          throw Error('恢复码不完整或校验失败，请从原设备重新复制。')
+        replace(id)
+      },
+      previous: () => valid(localStorage.getItem(previous)),
+      undo: () => replace(localStorage.getItem(previous)),
+    }
   window.webCloud = {
     importObject(name) {
       return new Proxy(
@@ -77,7 +169,7 @@ try {
           get(_, method) {
             if (typeof method !== 'string' || method === 'then') return undefined
             return async (...args) => {
-              if (localStorage.getItem(key) !== secret) throw Error('身份已变更，请刷新页面')
+              if (!unchanged()) throw Error('身份已变更，请刷新页面')
               const controller = new AbortController()
               const timer = setTimeout(() => controller.abort(), 25000)
               try {
@@ -86,13 +178,14 @@ try {
                   credentials: 'omit',
                   redirect: 'error',
                   cache: 'no-store',
-                  headers: { 'Content-Type': 'application/json', 'X-Qianxu-Device': secret },
+                  headers: headers(),
                   body: JSON.stringify({ name, method, args }),
                   signal: controller.signal,
                 })
                 const r = await response.json()
-                if (localStorage.getItem(key) !== secret) throw Error('身份已变更，请刷新页面')
+                if (!unchanged()) throw Error('身份已变更，请刷新页面')
                 if (!r || !Object.hasOwn(r, 'errCode')) throw Error('服务暂不可用')
+                if (current && r.errCode === 'SESSION_EXPIRED') invalidate()
                 return r
               } finally {
                 clearTimeout(timer)

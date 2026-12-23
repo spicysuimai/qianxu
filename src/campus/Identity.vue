@@ -1,5 +1,5 @@
 <template>
-  <view v-if="api" class="identity-strip">
+  <view v-if="api && !member" class="identity-strip">
     <button class="link small-copy" @tap="openPanel">
       <QIcon name="shield-check" :size="17" />
       <text>我的身份与换机</text>
@@ -7,11 +7,9 @@
     </button>
     <Sheet v-if="active" title="我的身份与换机" @close="close">
       <view class="identity-pad">
-        <text class="caption">本机身份标识 · 不能用于登录</text>
+        <text class="caption">本机游客身份标识 · 不能用于登录</text>
         <text class="h2 mono">{{ marker }}</text>
-        <text class="hint"
-          >当前浏览器自动保管个人身份，凭此找回发起的活动和我的票根。清除网站数据前请备份。</text
-        >
+        <text class="hint">仅用于找回游客的活动和票根，和签序账号相互独立。清除网站数据前请备份。</text>
         <view class="soft-area">
           <text class="item-title">备份当前身份</text>
           <text class="sub">恢复码等同于账号钥匙。请在私人设备上操作，勿投屏、发群或交给发起人。</text>
@@ -58,6 +56,7 @@ type Identity = {
   undo: () => void
 }
 const api: Identity | undefined = typeof window !== 'undefined' ? (window as any).qxIdentity : undefined
+const member = typeof window !== 'undefined' && !!(window as any).qxAuth?.name
 const active = ref(false),
   marker = ref(''),
   backup = ref(''),

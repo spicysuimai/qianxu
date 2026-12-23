@@ -1,3 +1,4 @@
+import { authenticate, authAction, expired } from './auth.mjs'
 import daily from './service.mjs'
 import { DrawDB } from './db.mjs'
 import { enrolled, admission } from './admission.mjs'
@@ -57,7 +58,7 @@ async function readBody(request) {
     throw Error()
   return data
 }
-async function allowed(binding, uid, action) {
+async function allowed(binding, uid, action, limit = action === 'create' ? 8 : 50) {
   const bucket = Math.floor(Date.now() / 60000)
   const id = await digest('qx-cloud-limit/v1/' + uid + '/' + action)
   const row = await binding
@@ -66,10 +67,10 @@ async function allowed(binding, uid, action) {
     )
     .bind(id, bucket)
     .first()
-  return row && row.qty <= (action === 'create' ? 8 : 50)
+  return row && row.qty <= limit
 }
 // Only our published H5 origin may call the API across origins. Authentication
-// is the per-browser capability, never a forwarded cookie or user-supplied uid.
+// uses guest capabilities or validated sessions. Never accept a user-supplied uid.
 const pagesOrigin = 'https://spicysuimai.github.io'
 async function webRequest(request, env, ctx, url) {
   const fromPages = request.headers.get('Origin') === pagesOrigin
@@ -79,7 +80,7 @@ async function webRequest(request, env, ctx, url) {
     'Access-Control-Allow-Origin': pagesOrigin,
     Vary: 'Origin',
     'Access-Control-Allow-Methods': 'POST',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Qianxu-Device',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Qianxu-Device, Authorization',
     'Access-Control-Max-Age': '3600',
   }
   if (request.method === 'OPTIONS') {
@@ -114,6 +115,14 @@ async function rpc(request, env, ctx, url) {
   }
   const { name, method, args } = data
   const param = args[0]
+  const authorization = request.headers.get('Authorization')
+  const session = authorization ? await authenticate(env.DB, authorization) : null
+  if (authorization !== null && !session && !(name === 'qx-auth' && method === 'logout'))
+    return json(expired())
+  if (name === 'qx-auth')
+    return json(
+      await authAction(env.DB, session, method, param, allowed, request.headers.get('cf-connecting-ip'), key)
+    )
   if (name === 'qx-campus')
     return method === 'listPublic'
       ? json({ errCode: 0, rows: [], next: null })
@@ -124,8 +133,8 @@ async function rpc(request, env, ctx, url) {
   )
     return invalid()
   const db = new DrawDB(env.DB)
-  // Anonymous device capability only. Never accept uid, actor, host, clock, seed or winner fields.
-  const who = { web: true, uid: await digest('qx-site-device/v1/' + key) }
+  // Never accept uid, actor, host, clock, seed or winner fields.
+  const who = { web: true, uid: session?.uid ?? (await digest('qx-site-device/v1/' + key)) }
   if (
     ['create', 'act', 'listCodes', 'claimCode'].includes(method) &&
     !(await allowed(env.DB, who.uid, method))
