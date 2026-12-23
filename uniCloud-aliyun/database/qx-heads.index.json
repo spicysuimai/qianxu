@@ -1,0 +1,18 @@
+[
+  {
+    "IndexName": "qx_final_at",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        {
+          "Name": "final",
+          "Direction": "1"
+        },
+        {
+          "Name": "at",
+          "Direction": "1"
+        }
+      ],
+      "MgoIsUnique": false
+    }
+  }
+]

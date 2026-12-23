@@ -1,0 +1,87 @@
+[
+ {"title":"签厅与活动发布","dir":".local/native-product","note":"从签厅选择活动，也可以发起一场摄影夜谈。","items":[
+ ["01-home.png","签厅首页"],
+ ["01-all.png","全部活动与搜索"],
+ ["01-pending.png","待开奖筛选"],
+ ["02-create.png","填写活动与选择海岸票面"],
+ ["03-rules.png","席位数与抽签方式"],
+ ["03-times.png","报名与开奖时间"],
+ ["04-preview.png","发布前预览"],
+ ["04-preview-details.png","预览时间表与规则"],
+ ["05-published.png","发起人查看已发布活动"],
+ ["05-share.png","分享活动与复制编号"]
+ ]},
+ {"title":"报名与恢复","dir":".local/native-product","note":"演示场次 EA04A8。第 30 位同学报名后，撤回并恢复同一张 QX-030。","items":[
+ ["06-event.png","同学查看活动详情"],
+ ["07-confirm.png","确认本人报名"],
+ ["08-joined.png","报名成功与个人票根"],
+ ["08-receipt.png","登记回执入口与活动安排"],
+ ["09-withdraw.png","撤回报名二次确认"],
+ ["09-rejoin.png","恢复原票报名入口"],
+ ["09-restored.png","恢复后仍为原票"],
+ ["01-after.png","报名后返回签厅"]
+ ]},
+ {"title":"个人中心与通知","dir":".local/native-product","note":"按时间查看报名、撤回、再次受理、中签和放弃记录。","items":[
+ ["10-mine.png","我的签与参与记录"],
+ ["11-notices.png","报名撤回及恢复通知"],
+ ["18-mine.png","放弃席位后的个人中心"],
+ ["18-notices.png","中签与放弃席位通知"]
+ ]},
+ {"title":"名单核对与封存","dir":".local/native-product","note":"截止时核对票号。名单封存后，30 张票各有三分之一的首轮机会。误关弹窗的旧画面只用于展示修复过程。","items":[
+ ["12-review.png","截止后名单复核"],
+ ["13-roster.png","截止名单与定位入口"],
+ ["13-before.png","修复前点击定位误关弹窗"],
+ ["14-sealed.png","封存后的首轮机会"],
+ ["14-roster.png","封存名单与匿名票号"],
+ ["14-found.png","修复后定位到本人票号"]
+ ]},
+ {"title":"开奖与候补递补","dir":".local/native-product","note":"QX-030 排第 6，主动放弃后，原始第 11 名 QX-001 递补。","items":[
+ ["15-ticket.png","中签结果与位置刻度"],
+ ["15-order.png","完整原始顺位与本人高亮"],
+ ["15-cutoff.png","第十名与第一候补"],
+ ["15-actions.png","放弃本人席位入口"],
+ ["16-confirm.png","放弃席位二次确认"],
+ ["16-released.png","已放弃的个人票根"],
+ ["16-log.png","递补记录与操作时间"],
+ ["16-order.png","放弃与递补后的完整顺位"]
+ ]},
+ {"title":"验签与公平实验室","dir":".local/native-product","note":"前两张为摄影夜谈的模拟验签。公平实验室另用 100 人争 1 席的仿真样本。","items":[
+ ["17-verify.png","核对三十个原始位置"],
+ ["17-replay.png","逐票回放第一候补"],
+ ["20-lab.png","实验室常驻者对照"],
+ ["20-newcomers.png","实验室新人首场对照"]
+ ]},
+ {"title":"隐私投屏与大字模式","dir":".local/native-product","note":"展示投屏时隐藏私人信息、调整字号和公开活动结果的效果。","items":[
+ ["18-settings.png","演示身份与显示设置"],
+ ["18-private.png","开启投屏隐私"],
+ ["19-project.png","隐藏个人票根与回执"],
+ ["19-font.png","选择百分之一百五十字号"],
+ ["19-large.png","大字版我的签"],
+ ["19-large-home.png","大字版签厅"],
+ ["19-public.png","公开活动结果与剩余候补"]
+ ]},
+ {"title":"公开见证补充截图","dir":".local/native-hd","note":"另一场 Quicknet 第 35040337 轮的同机演练。这里是 QX-020 放弃、QX-023 递补，和摄影夜谈分场呈现。","items":[
+ ["quick.png","公开见证与预定轮次"],
+ ["witness.png","模拟签收与时间线"],
+ ["promoted.png","逐票查询递补状态"],
+ ["replay.png","离线复算材料入口"]
+ ]},
+ {"title":"图标与票面原画","dir":"src/static","note":"小程序使用的应用图标、验签印章、海报和三款票面。长图和方形缩略图均为项目原图。","items":[
+ ["mark.png","签序应用图标"],
+ ["stamp.png","验签印章"],
+ ["beacon.jpg","灯塔与海面"],
+ ["sea.jpg","海岸票面"],
+ ["sea-tile.jpg","海岸缩略图"],
+ ["fern.jpg","蓝晒票面"],
+ ["fern-tile.jpg","蓝晒缩略图"],
+ ["print.jpg","木刻票面"],
+ ["print-tile.jpg","木刻缩略图"]
+ ]},
+ {"title":"校内模板配图","dir":".local/course-style","note":"校园配图来自厦门大学金融系发布的 2022 厦大 PPT 模板包《厦大蓝》，校标取自同包《木棉花》。用于本次校内课程汇报。","items":[
+ ["logos/2_image2.png","厦门大学校徽及中英文校名"],
+ ["blue/image1.jpeg","校园与城市天际线"],
+ ["blue/image2.jpeg","校园建筑塔楼"],
+ ["blue/image4.jpeg","校园建筑正面与草坪"],
+ ["blue/image21.jpeg","校园建筑与广场"]
+ ]}
+]

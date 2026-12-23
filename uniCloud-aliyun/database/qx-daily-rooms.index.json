@@ -1,0 +1,14 @@
+[
+  {
+    "IndexName": "qx_daily_rooms",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        {
+          "Name": "due",
+          "Direction": "1"
+        }
+      ],
+      "MgoIsUnique": false
+    }
+  }
+]

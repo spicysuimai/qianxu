@@ -1,0 +1,34 @@
+[
+  {
+    "IndexName": "qx_actor_requestId",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        {
+          "Name": "actor",
+          "Direction": "1"
+        },
+        {
+          "Name": "requestId",
+          "Direction": "1"
+        }
+      ],
+      "MgoIsUnique": true
+    }
+  },
+  {
+    "IndexName": "qx_actor__id",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        {
+          "Name": "actor",
+          "Direction": "1"
+        },
+        {
+          "Name": "_id",
+          "Direction": "1"
+        }
+      ],
+      "MgoIsUnique": false
+    }
+  }
+]

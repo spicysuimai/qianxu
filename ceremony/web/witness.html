@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>签序 · 独立见证台</title>
+    <link rel="icon" href="/mark.png" />
+    <link rel="stylesheet" href="/site.css" />
+    <script defer src="/witness.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="logo"><img src="/mark.png" alt="" /><b>签序</b><i></i><span>独立见证台</span></div>
+        <div class="row">
+          <span class="flag" id="protection">仅此设备</span
+          ><button id="lock" class="plain" hidden>锁定</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="progress" aria-label="见证步骤">
+        <span class="now">01　本人持钥</span><span>02　核对原件</span><span>03　见证签认</span
+        ><span>04　交付凭证</span>
+      </div>
+      <div class="notice" role="alert" id="error" hidden></div>
+      <section class="pair" id="begin">
+        <article class="cover">
+          <div class="poster">
+            <div class="foil"><i>Witness</i><small>INDEPENDENT RECORD　/　02</small></div>
+            <div class="rosette"><b>签</b></div>
+            <div class="posterBase"><span>QIANXU</span><span>03 / 04</span></div>
+          </div>
+          <div class="pad">
+            <h2>一位见证人，一把密钥</h2>
+            <p>四位见证人各自核对同一份名单。三位签认并按时公示后，名单和未来轮次不可替换。</p>
+          </div>
+          <div class="tear"></div>
+          <div class="pad smallnote">
+            <div class="line"><span>私钥存放位置</span><strong>本机加密保管</strong></div>
+            <div class="line"><span>允许对外分享</span><strong>公钥卡与见证签名</strong></div>
+          </div>
+        </article>
+        <div class="section">
+          <div class="kicker">密钥管理</div>
+          <h1 id="greeting">正在检查本机记录</h1>
+          <p id="intro">请使用由你独立保管的设备，核对程序来源和指纹。</p>
+          <form id="init" hidden>
+            <fieldset>
+              <legend>使用环境</legend>
+              <div class="modes">
+                <label><input type="radio" name="env" value="demo" checked />实网联调</label
+                ><label><input type="radio" name="env" value="live" />外部正式场</label>
+              </div>
+            </fieldset>
+            <div class="grid2">
+              <label
+                >预定角色<select name="role">
+                  <option value="w1">01　见证人</option>
+                  <option value="w2">02　见证人</option>
+                  <option value="w3">03　见证人</option>
+                  <option value="w4">04　见证人</option>
+                </select></label
+              >
+              <label
+                >机构分配的保管代号<input
+                  name="holder"
+                  pattern="[a-z0-9\-]{1,64}"
+                  placeholder="如 witness-east"
+                  required
+                  maxlength="64"
+                  autocomplete="off"
+              /></label>
+            </div>
+            <label
+              >本机口令<input
+                name="password"
+                type="password"
+                placeholder="至少 12 位，请独立保管"
+                required
+                minlength="12"
+                maxlength="256"
+                autocomplete="new-password"
+            /></label>
+            <label
+              >再次输入口令<input
+                name="confirm"
+                type="password"
+                required
+                autocomplete="new-password"
+                maxlength="256"
+            /></label>
+            <p class="hint">
+              一个保管目录只生成一把签名密钥。遗忘口令将无法代为恢复，请勿将私钥文件交给开发者。
+            </p>
+            <button class="primary">生成密钥与公钥卡　→</button>
+          </form>
+          <form id="unlock" hidden>
+            <label
+              >本机口令<input
+                name="password"
+                type="password"
+                required
+                maxlength="256"
+                autocomplete="current-password"
+            /></label>
+            <button class="primary">解锁见证簿　→</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="import" class="pair swap" hidden>
+        <div class="section">
+          <div class="kicker">独立取证</div>
+          <h1>导入待签材料</h1>
+          <p>从独立机构取得活动编号、配置指纹和指定给你的加密包。请用站外渠道核对，勿从待验包直接照抄。</p>
+          <form id="load">
+            <label
+              >资源编号<input
+                required
+                name="rid"
+                maxlength="64"
+                autocomplete="off"
+                placeholder="独立登记方提供的完整编号"
+            /></label>
+            <label
+              >受信配置指纹 T<input
+                required
+                name="fingerprint"
+                minlength="64"
+                maxlength="64"
+                pattern="[0-9a-f]{64}"
+                class="mono"
+                autocomplete="off"
+                placeholder="64 位小写十六进制"
+            /></label>
+            <div id="live-files" hidden>
+              <label>外部机构核准公钥<input name="authorityKey" maxlength="64" class="mono" /></label>
+              <label>事前核准文件<input type="file" accept=".json" name="approval" /></label>
+            </div>
+            <label class="drop" id="drop"
+              ><strong>打开专属加密包</strong><span>拖入 JSON 或点击选择 · 上限 5 MiB</span>
+              <input type="file" name="packet" accept=".json" required
+            /></label>
+            <button class="primary">核对签名与逐票依据　→</button>
+          </form>
+        </div>
+        <aside>
+          <div class="card">
+            <div class="line">
+              <span class="kicker">本机公钥卡</span><span class="stamp" id="role"></span>
+            </div>
+            <h2 id="holder"></h2>
+            <p id="environment"></p>
+            <strong>签名公钥</strong>
+            <div class="code" id="key"></div>
+            <button id="card" class="secondary">保存公钥卡</button>
+            <p class="hint">只把这份卡交给登记机构。见证簿和口令均由本人留存。</p>
+          </div>
+          <details class="card">
+            <summary>开奖后提供托管原文</summary>
+            <p>只有本机已签认的场次，在原轮信标签名通过验证后，才允许导出对应的揭示文件。</p>
+            <form id="escrow">
+              <label>原始资源编号<input name="rid" required /></label>
+              <label>原轮信标文件<input name="beacon" type="file" accept=".json" required /></label>
+              <button class="secondary">核对原轮并导出</button>
+            </form>
+          </details>
+        </aside>
+      </section>
+
+      <section id="review" hidden>
+        <div class="line">
+          <div>
+            <div class="kicker">核验原件</div>
+            <h1 id="title"></h1>
+          </div>
+          <button class="plain" id="retry">退回重选</button>
+        </div>
+        <p id="subtitle"></p>
+        <div id="facts" class="metrics"></div>
+        <div class="pair swap audit">
+          <div>
+            <article class="card">
+              <div class="line">
+                <h2>逐票核对</h2>
+                <span class="ok">已按历史重算</span>
+              </div>
+              <p id="rebuild"></p>
+              <div class="table-box">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>匿名票号</th>
+                      <th>档位</th>
+                      <th>精确机会</th>
+                      <th>中签概率</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tickets"></tbody>
+                </table>
+              </div>
+            </article>
+            <details class="card" open>
+              <summary>原始承诺与时间</summary>
+              <div id="digests"></div>
+            </details>
+          </div>
+          <div class="card self">
+            <div class="kicker">持钥人确认</div>
+            <h2>你将签认这份名单</h2>
+            <p id="until"></p>
+            <form id="sign">
+              <div id="checklist"></div>
+              <label
+                >封存承诺 C 的末八位<input
+                  name="suffix"
+                  required
+                  class="mono"
+                  maxlength="8"
+                  minlength="8"
+                  autocomplete="off"
+              /></label>
+              <button class="primary" id="sign-button">锁定本稿并签认</button>
+              <p class="hint">签认前将直接查询预置公告簿。如果时点、签认窗口或独立留档不符，签认将停止。</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="complete" hidden>
+        <article class="cover finish">
+          <div class="pad">
+            <span class="sealcheck">✓</span>
+            <h1>本稿已签认</h1>
+            <p id="signed"></p>
+            <div id="signature" class="code"></div>
+            <div class="actions">
+              <button id="download" class="secondary">保存签认文件</button
+              ><button class="primary" id="send">提交至预置公告簿</button>
+            </div>
+            <div id="send-result" aria-live="polite"></div>
+          </div>
+          <div class="tear"></div>
+          <div class="pad"><button class="plain" id="done">回到见证台　→</button></div>
+        </article>
+      </section>
+      <footer>
+        <span>签序　/　见证工具 0.2.0</span>
+        <details>
+          <summary>核对独立工具指纹</summary>
+          <div class="code" id="tool"></div>
+        </details>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "签序",
+  "appid": "",
+  "description": "可复核的校园活动抽签票",
+  "versionName": "0.2.0",
+  "versionCode": "20",
+  "transformPx": false,
+  "vueVersion": "3",
+  "uniStatistics": {
+    "enable": false
+  },
+  "h5": {
+    "title": "签序",
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "mp-weixin": {
+    "appid": "touristappid",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "optimization": {
+      "subPackages": true
+    }
+  }
+}

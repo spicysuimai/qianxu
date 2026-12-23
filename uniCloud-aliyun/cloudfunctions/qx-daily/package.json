@@ -1,0 +1,22 @@
+{
+  "name": "qx-daily",
+  "version": "0.3.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "index.obj.js",
+  "dependencies": {
+    "uni-id-common": "file:../../../uni_modules/uni-id-common/uniCloud/cloudfunctions/common/uni-id-common"
+  },
+  "cloudfunction-config": {
+    "runtime": "Nodejs18",
+    "timeout": 60,
+    "memorySize": 512,
+    "triggers": [
+      {
+        "name": "qxDailyDraw",
+        "type": "timer",
+        "config": "0 * * * * * *"
+      }
+    ]
+  }
+}

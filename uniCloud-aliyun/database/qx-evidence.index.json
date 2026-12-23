@@ -1,0 +1,18 @@
+[
+  {
+    "IndexName": "qx_rid_revision",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        {
+          "Name": "rid",
+          "Direction": "1"
+        },
+        {
+          "Name": "revision",
+          "Direction": "1"
+        }
+      ],
+      "MgoIsUnique": true
+    }
+  }
+]

@@ -1,0 +1,276 @@
+.qx-real .wrap.narrow {
+  max-width: 680px;
+}
+.qx-real .real-live {
+  margin: 16px 0 0;
+}
+.qx-real .activity {
+  padding: 16px 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  flex-wrap: wrap;
+}
+.qx-real .activity .grow {
+  min-width: 110px;
+}
+.qx-real .activity .item-title {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.qx-real .feature .btn {
+  margin-left: auto;
+}
+.qx-real .ticket-main .feature-title {
+  font-size: 1.63em;
+  line-height: 1.4;
+}
+.qx-real .real-lead,
+.daily-lead {
+  margin-top: 12px;
+}
+.qx-real .real-tabs {
+  margin: 10px 0 16px;
+}
+.qx-real .real-tabs button {
+  min-width: 0;
+}
+.qx-real .real-line {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.55;
+  flex-wrap: wrap;
+}
+.qx-real .real-line:last-child {
+  border-bottom: 0;
+}
+.qx-real .real-line.own {
+  background: var(--mint);
+  padding: 12px;
+  border-radius: 10px;
+}
+.qx-real .room-name {
+  margin: 9px 0 4px;
+  overflow-wrap: anywhere;
+}
+.qx-real .real-number,
+.real-slips .real-number {
+  display: block;
+  font-size: 1.72em;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--teal);
+  word-break: break-all;
+}
+.qx-real .small-copy {
+  min-height: 44px;
+  font-size: 0.82em;
+}
+.qx-real .real-form > .box + .box {
+  margin-top: 14px;
+}
+.qx-real .real-form > .box:first-child {
+  margin-top: 15px;
+}
+.qx-real .real-form .field,
+.qx-real .field-line {
+  margin-top: 14px;
+}
+.qx-real .real-stepper {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.qx-real .real-stepper input {
+  font-weight: 750;
+  text-align: center;
+  font-size: 1.15em;
+  width: 3em;
+  min-height: 44px;
+}
+.qx-real .real-presets {
+  padding: 12px 0;
+  gap: 8px;
+}
+.qx-real .real-presets .chip {
+  font-size: 0.86em;
+  flex: 1 0 auto;
+  padding: 8px 12px;
+}
+.qx-real .real-presets button {
+  justify-content: center;
+  white-space: normal;
+}
+.qx-real .real-papers {
+  margin-top: 8px;
+  justify-content: space-between;
+}
+.qx-real .real-papers button {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  padding: 8px 0;
+}
+.qx-real .real-papers .picked {
+  border-color: var(--teal);
+  background: var(--mint);
+}
+.qx-real .soft-area {
+  padding: 14px 16px;
+  margin: 16px 0;
+  background: var(--mint);
+  border-radius: 13px;
+}
+.qx-real .soft-area .sub {
+  color: var(--teal);
+  font-weight: 650;
+}
+.qx-real .real-bottom {
+  margin-top: 18px;
+}
+.qx-real .live-cover {
+  position: relative;
+  min-height: 155px;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+}
+.qx-real .live-type {
+  padding: 27px var(--pad);
+  position: relative;
+  width: 100%;
+  background: linear-gradient(0deg, rgba(0, 21, 32, 0.82), transparent);
+}
+.qx-real .live-type .eyebrow {
+  color: #d9f4ef;
+  margin-bottom: 6px;
+}
+.qx-real .wide {
+  width: 100%;
+}
+.qx-real .ticket-foot .real-stub {
+  animation: real-enter 0.28s ease-out;
+}
+.qx-real.reduce .ticket-foot .real-stub {
+  animation: none;
+}
+.qx-real .dock-inner {
+  max-width: 680px;
+  gap: 12px;
+}
+.qx-real .dock-inner > .link {
+  min-width: 50px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.real-slips {
+  margin: 0 auto 16px;
+}
+@keyframes real-enter {
+  from {
+    opacity: 0.3;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-real .ticket-foot .real-stub {
+    animation: none;
+  }
+}
+@media (max-width: 359px) {
+  .qx-real .real-presets .chip {
+    font-size: 0.81em;
+    padding: 6px 9px;
+  }
+  .qx-real .ticket-foot .btn {
+    padding: 12px 14px;
+  }
+  .qx-real .dock-inner {
+    gap: 6px;
+  }
+}
+.qx-real.large .tabs,
+.qx-real.large .facts {
+  flex-wrap: wrap;
+}
+.qx-real.large .tabs button {
+  min-width: 3.6em;
+  font-size: 0.84em;
+}
+.qx-real.large .real-papers {
+  flex-wrap: wrap;
+}
+.qx-real.large .dock-inner {
+  flex-wrap: wrap;
+  font-size: 0.8em;
+}
+.qx-real.large .real-number {
+  font-size: 1.24em;
+}
+.qx-real.large .real-tabs,
+.qx-real.large .heading {
+  row-gap: 8px;
+}
+.qx-real.large .bar-title {
+  font-size: 0.88em;
+}
+.qx-real.large .bar .demo {
+  font-size: 0.65em;
+}
+.qx-real.large .quick-entry {
+  flex-wrap: wrap;
+}
+.qx-real.large .quick-entry > .grow {
+  min-width: 120px;
+}
+.qx-real.large .feature .btn {
+  font-size: 0.85em;
+}
+.qx-real.large .feature .grow {
+  min-width: 135px;
+}
+.qx-real.large .small-copy {
+  font-size: 0.62em;
+  max-width: 100%;
+}
+.qx-real.extra .real-papers button {
+  min-width: 76px;
+}
+.qx-real.extra .brand {
+  font-size: 1.05em;
+}
+.qx-real.extra .ticket-main .feature-title {
+  font-size: 1.15em;
+}
+.qx-real.extra .bar-title {
+  position: static;
+  transform: none;
+  max-width: 100%;
+  order: 3;
+  width: 100%;
+  text-align: left;
+}
+.qx-real.extra .h1 {
+  font-size: 1.2em;
+}
+
+.qx-real .real-place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.qx-real .real-presets .chip {
+  flex: 1 0 40%;
+}
+.qx-real .real-presets {
+  width: 100%;
+}

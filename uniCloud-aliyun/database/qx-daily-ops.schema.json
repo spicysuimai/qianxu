@@ -1,0 +1,34 @@
+{
+  "bsonType": "object",
+  "required": [
+    "fingerprint",
+    "room",
+    "at"
+  ],
+  "permission": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false,
+    "count": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "fingerprint": {
+      "bsonType": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "room": {
+      "bsonType": "string",
+      "pattern": "^D[A-F0-9]{16}$"
+    },
+    "at": {
+      "bsonType": "long",
+      "minimum": 0,
+      "maximum": 8640000000000000
+    }
+  }
+}

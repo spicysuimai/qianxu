@@ -1,0 +1,33 @@
+{
+  "bsonType": "object",
+  "required": [
+    "misses",
+    "room",
+    "history"
+  ],
+  "permission": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false,
+    "count": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "misses": {
+      "bsonType": "int",
+      "minimum": 0
+    },
+    "room": {
+      "bsonType": "string",
+      "pattern": "^D[A-F0-9]{16}$"
+    },
+    "history": {
+      "bsonType": "string",
+      "maxLength": 12000
+    }
+  }
+}

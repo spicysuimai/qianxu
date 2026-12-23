@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>签序 · 离线复核台</title>
+    <link rel="icon" href="/mark.png" />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/page.css" />
+    <script defer src="/page.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="logo"><img src="/mark.png" alt="" /><b>签序</b><i></i><span>离线复核台</span></div>
+        <span class="flag">仅在本机处理</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="pair" id="start">
+        <section>
+          <span class="kicker">独立取证　/　协议 V2</span>
+          <h1>带着自己的凭证，<br />还原每一张签。</h1>
+          <p>在公布结果前，保存受信配置和完整签收。取得原轮信标后，就能在这里断网复算原始顺位。</p>
+          <div class="cover">
+            <div class="poster">
+              <div class="foil"><small>QUICKNET　/　公开样本</small><i id="round">签序</i></div>
+              <div class="rosette" aria-hidden="true"><b>验</b></div>
+              <div class="posterBase"><b>原轮信标 · 本机见证联调</b><b>30 人 / 10 席</b></div>
+            </div>
+            <div class="tear"></div>
+            <div class="pad smallnote">
+              <div class="line">
+                <h3>蓝晒工作坊</h3>
+                <span>QX-017</span>
+              </div>
+              <p class="hint">
+                先用三份材料重建顺位，再核对完整包中的种子、原序和递补。两次结果可以直接对照。
+              </p>
+              <div class="actions">
+                <button class="secondary" id="minimal">仅用三份材料</button
+                ><button class="plain" id="sample">复核完整样本 →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <form id="check" class="card">
+          <h2>导入我的材料</h2>
+          <p class="hint">
+            这里选择公开材料，分文件请保留原名。本人回执请在下方独立区域选择。严禁输入口令或私钥。
+          </p>
+          <label for="files" class="drop" id="drop"
+            >选择或拖放 JSON 文件
+            <span>整包或 trust、receipt、beacon 等原件</span>
+            <input type="file" id="files" multiple required accept=".json,application/json"
+          /></label>
+          <p id="selected" class="hint"></p>
+          <label
+            >查询票号 <small>　可选</small
+            ><input
+              type="text"
+              id="ticket"
+              autocomplete="off"
+              placeholder="例如 QX-017"
+              maxlength="6"
+              spellcheck="false"
+          /></label>
+          <details>
+            <summary>与我之前保存的副本比对</summary>
+            <p class="hint">选择开奖前自存的完整签收，或此前的整包。核对已经公示的记录有没有被替换或回退。</p>
+            <label>留存副本<input type="file" id="prior" accept=".json,application/json" /></label>
+          </details>
+          <details>
+            <summary>本人回执与匿名受理记录</summary>
+            <p class="hint">
+              仅在自己控制的离线电脑使用。本人回执包含私人历史，核对结果不会写入导出文件。不要导入口令、密钥或见证包。
+            </p>
+            <label>本人受理回执（可选）<input type="file" id="own" accept=".json,application/json" /></label>
+            <label
+              >公告簿 projection.json（可选）<input type="file" id="journal" accept=".json,application/json"
+            /></label>
+            <label
+              >追加签认 supplements.json（可选）<input
+                type="file"
+                id="additional"
+                accept=".json,application/json"
+            /></label>
+          </details>
+          <details>
+            <summary>另行核对事前信任来源</summary>
+            <p class="hint">正式核对需要四份来自独立渠道的信息。材料本身不能证明保管人相互独立。</p>
+            <label>唯一活动编号<input id="rid" autocomplete="off" maxlength="64" /></label>
+            <label
+              >配置指纹 T<input
+                id="fingerprint"
+                autocomplete="off"
+                maxlength="64"
+                placeholder="64 位小写十六进制"
+            /></label>
+            <label>机构公钥<input id="authorityKey" autocomplete="off" maxlength="64" /></label>
+            <label>事前核准文件<input id="approval" type="file" accept=".json,application/json" /></label>
+          </details>
+          <button type="submit" id="inspect" class="primary">在本机复算</button>
+          <p id="error" class="notice" role="alert" hidden></p>
+        </form>
+      </div>
+      <section id="report" hidden>
+        <div class="line">
+          <button class="plain" id="again">← 重新选取材料</button
+          ><button class="secondary" id="export">保存逐步复算记录</button>
+        </div>
+        <div id="verdict" class="card" aria-live="polite" tabindex="-1">
+          <div class="line"><span id="type" class="kicker"></span><span id="code" class="stamp"></span></div>
+          <h1 id="summary"></h1>
+          <p id="scope"></p>
+          <div class="mono" id="address"></div>
+          <p class="hint" id="comparison"></p>
+          <p class="hint" id="secondary"></p>
+          <p class="notice" id="self" hidden></p>
+        </div>
+        <div class="pair swap">
+          <section>
+            <section class="card" id="traceCard" hidden>
+              <div class="line">
+                <h2>按票查签</h2>
+                <span id="total" class="caption"></span>
+              </div>
+              <label class="hint" for="find">选择一张票，查看首轮和所附进度</label
+              ><select id="find"></select>
+              <div id="trace"></div>
+              <details>
+                <summary>查看全部原始顺序</summary>
+                <ol id="order"></ol>
+              </details>
+            </section>
+            <div class="card">
+              <h2>逐项核对</h2>
+              <div id="steps"></div>
+            </div>
+          </section>
+          <div class="card">
+            <h2>证据指纹</h2>
+            <p class="hint">点选完整值与手中的留档逐一比对。各项只显示计算到的步骤。</p>
+            <div id="digests"></div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span>签序　/　离线工具　0.2.0</span>
+        <details>
+          <summary>本机复算工具指纹</summary>
+          <div class="code" id="manifest"></div>
+        </details>
+      </footer>
+    </main>
+  </body>
+</html>

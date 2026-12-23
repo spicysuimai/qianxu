@@ -1,0 +1,18 @@
+[
+  {
+    "IndexName": "qx_rid_at",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        {
+          "Name": "rid",
+          "Direction": "1"
+        },
+        {
+          "Name": "at",
+          "Direction": "1"
+        }
+      ],
+      "MgoIsUnique": false
+    }
+  }
+]

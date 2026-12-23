@@ -1,0 +1,48 @@
+{
+  "bsonType": "object",
+  "required": [
+    "pin",
+    "revision",
+    "nextAt",
+    "status"
+  ],
+  "permission": {
+    "read": false,
+    "count": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string",
+      "minLength": 29,
+      "maxLength": 29,
+      "pattern": "^live-[a-f0-9]{24}$"
+    },
+    "pin": {
+      "bsonType": "string",
+      "minLength": 1,
+      "maxLength": 32768
+    },
+    "revision": {
+      "bsonType": "int",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "nextAt": {
+      "bsonType": "long",
+      "minimum": 0,
+      "maximum": 8640000000000000
+    },
+    "status": {
+      "bsonType": "string",
+      "enum": [
+        "NEW",
+        "RETRYABLE",
+        "INTEGRITY_HOLD",
+        "READY"
+      ]
+    }
+  }
+}

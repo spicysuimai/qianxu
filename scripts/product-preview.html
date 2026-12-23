@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>签序 · 双屏试用</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9eee7;color:#143234;font:15px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif}
+button,select,a{font:inherit;color:inherit;cursor:pointer}
+button,select{border:1px solid #c4d3c9;border-radius:12px;padding:10px 14px;background:#fafaf6;font-weight:600;transition:background .18s,border-color .18s}
+button:hover,select:hover{background:#fff;border-color:#45877c}
+header{background:#103b3e;color:#f3f6ee;padding:14px 0}
+.strip{margin:auto;width:min(calc(100% - 52px),1280px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:23px;letter-spacing:.08em;font-family:"Songti SC",SimSun,serif;font-weight:bold;display:flex;align-items:center;gap:14px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #88c6af;border-radius:10px;transform:rotate(-7deg)}
+.mark svg{width:24px;height:24px}
+.badge{border-radius:13px;font:normal 13px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:0;color:#c4e5d6;padding:3px 10px;background:#235153}
+header nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 20px}header a{font-weight:600;color:#effbf4;text-decoration:none;font-size:14px}
+main{width:min(calc(100% - 52px),1280px);margin:28px auto 40px;display:grid;grid-template-columns:minmax(245px,300px) repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,38px);align-items:start}
+aside{padding:24px 0}
+h1{font:700 clamp(26px,2.8vw,38px)/1.35 "Songti SC",SimSun,serif;margin:0 0 16px;letter-spacing:.035em}
+p{color:#466360;line-height:1.72;margin:12px 0}
+.tiny{font-size:13px;color:#45605d}
+.actions{margin-top:24px;display:grid;gap:10px}
+.actions button,.actions a{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left}
+.actions span{font:20px/1 Georgia,serif}
+.primary{background:#095f55;color:#fff;border-color:#095f55}
+.primary:hover{background:#084e47}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ba8052;outline-offset:2px}
+button:disabled{cursor:progress;opacity:.65}
+h2{font-size:16px;display:flex;align-items:center;gap:8px;margin:0}
+.panel{min-width:0}
+.role{display:flex;align-items:center;justify-content:space-between;height:48px;margin-bottom:8px;gap:4px}
+.role b{font:700 12px/1.8 Consolas,monospace;letter-spacing:.05em;color:#4b7267}
+.role select,.role button{padding:6px 12px;font-size:13px;border-radius:10px;background:#e9f0e9}
+.panel iframe{display:block;border:1px solid #ccd9d0;box-shadow:0 15px 34px -18px #0e48474a;width:100%;height:clamp(605px,calc(100dvh - 172px),884px);border-radius:26px;background:#f7f5ef}
+#hint{display:block;margin-top:18px;padding:13px 15px;color:#285950;background:#f9f9f2;border:1px solid #d1dfd1;border-radius:14px;line-height:1.7;font-size:14px}
+.rule{margin:22px 0 0;padding-top:12px;border-top:1px dashed #b1c7bd}
+.eyebrow{font:700 12px/1.4 Consolas,monospace;letter-spacing:.13em;color:#40736a;margin-bottom:13px}
+#tabs{display:none}
+@media(max-width:1120px){main{grid-template-columns:1fr 1fr;gap:14px 22px;width:min(94%,920px);margin-top:20px}aside{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;padding:0}.intro .eyebrow,.rule{display:none}h1{font-size:27px;margin:0}.intro br{display:none}.intro p{margin:8px 0;font-size:14px}.actions{margin:0;grid-template-columns:1fr 1fr;align-content:start;gap:8px}.actions button{font-size:14px}.panel iframe{height:740px}#hint{grid-column:1/-1;margin:0;padding:9px 14px}}
+@media(max-width:750px){main,.strip{width:calc(100% - 28px)}main{display:block;margin-top:12px}aside{display:block}header{padding:10px 0}.brand{font-size:20px;gap:8px}.mark{width:27px;height:27px}.badge{font-size:12px}.intro h1,.intro p{display:none}.actions{margin:0 0 10px;gap:6px}.actions button{font-size:13px;padding:9px 10px}.actions span{font-size:16px}#hint{font-size:13px}.role{height:36px;margin-bottom:6px}#tabs{display:flex;gap:8px;margin:12px 0 5px}#tabs button{flex:1;font-size:14px;padding:8px}#tabs button[aria-selected=true]{background:#134c48;color:white}.panel iframe{border-radius:17px;height:max(570px,calc(100dvh - 102px))}body[data-active="left"] .right,body[data-active="right"] .left{display:none}header nav{gap:8px}header a{font-size:13px}.role b{display:none}}
+@media(max-width:450px){.mark{display:none}header nav{gap:5px;flex-direction:column}header a{font-size:12px}.brand{gap:5px}.badge{padding:3px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-active="left">
+<header><div class="strip"><div class="brand"><span class="mark"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h20v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6Z"/><path d="M16 6v16" stroke-dasharray="3 3"/></svg></span>签序 <span class="badge">本机试用 · 测试账号</span></div><nav><a href="/witness" target="_blank" rel="noopener">见证复核 ↗</a><a href="/界面预览.html" target="_blank" rel="noopener">微信原图 ↗</a></nav></div></header>
+<main>
+<aside>
+<div class="intro"><div class="eyebrow">QIANXU　/　0.3.0</div>
+<h1>发起一场抽签<br>邀请同学报名</h1>
+<p>在发起人页面发布活动，报名者会自动收到同一场邀请。切换同学可以分别领票、查看候补和核对结果。</p></div>
+<div class="actions">
+<button class="primary" id="exercise">试抽 1 个名额<span>↗</span></button>
+<button id="sample">查看递补示例<span>↗</span></button>
+<button id="live">打开独立见证<span>↗</span></button>
+<button id="home">回到签厅<span>↺</span></button>
+</div>
+<output aria-live="polite" id="hint">试抽会先登记两位同学。你有 60 秒领取第三张票，截止约两分钟后用公网随机数开奖。只看示例无需等待。</output>
+<p class="rule tiny">这里使用浏览器和临时数据，关闭服务后数据清空。不会发送微信消息。重要名额需要外部机构核准，试用环境仅支持整理申请。请勿输入个人资料。</p>
+</aside>
+<div id="tabs" role="tablist"><button role="tab" aria-selected="true" id="hosttab">发起人</button><button role="tab" aria-selected="false" id="usertab">报名者</button></div>
+<section class="panel left"><div class="role"><h2><b>01</b> 发起人</h2><button id="reload" title="重新打开当前活动">打开当前活动</button></div>
+<iframe id="host" title="发起人的小程序视图" allow="clipboard-write"></iframe></section>
+<section class="panel right"><div class="role"><h2><b>02</b> 报名者</h2><select id="member" aria-label="选择报名者"><option value="1">同学甲</option><option value="2">同学乙</option><option value="3">同学丙</option></select></div>
+<iframe id="user" title="报名者的小程序视图" allow="clipboard-write"></iframe></section>
+</main>
+<script>
+const config=/*PREVIEW_CONFIG*/
+const $=key=>document.getElementById(key)
+let room=config.example
+let navigation=0
+const path=(number,route)=>config.origins[number]+'/?visit='+(++navigation)+'#/pages/'+route
+const invite=()=>room?'event/index?id='+room:'home/index'
+const showUser=()=>{$('user').src=path(Number($('member').value),invite())}
+const showHost=()=>{$('host').src=path(0,invite())}
+const tip=text=>{$('hint').textContent=text}
+const side=value=>{document.body.dataset.active=value;$('hosttab').setAttribute('aria-selected',value==='left');$('usertab').setAttribute('aria-selected',value==='right')}
+$('hosttab').onclick=()=>side('left')
+$('usertab').onclick=()=>side('right')
+$('member').onchange=showUser
+$('reload').onclick=showHost
+$('home').onclick=()=>{room='';showHost();showUser();side('left');tip('发起人可自定义标题、名额和时间。发布成功后，报名者会自动打开邀请。仅供本机试用。')}
+$('sample').onclick=()=>{room=config.example;$('member').value='1';showHost();showUser();side('right');tip('这一场使用已保存的真实信标。同学甲是原第 2 名，第 1 名放弃后已递补。选“验签与导出”可以重算原序。')}
+$('live').onclick=()=>{$('member').value='1';$('host').src=path(0,'create/index?kind=live');$('user').src=path(1,'create/index?kind=live');side('left');tip('本机未接入独立登记方。点“发起人如何申请独立见证？”可整理申请，点右上角“见证复核”可重放三场使用真实信标的演练。')}
+$('exercise').onclick=async()=>{
+ $('exercise').disabled=true
+ try{
+  const res=await fetch('/start',{method:'POST',headers:{'Content-Type':'application/json','X-Preview-Session':config.secret},body:'{}'})
+  const data=await res.json()
+  if(!res.ok||!/^D[A-F0-9]{16}$/.test(data.room))throw Error()
+  room=data.room
+  $('member').value='1';showHost();showUser();side('right')
+  const stamp=n=>new Date(n).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
+  tip('同学乙、丙已报名，请用同学甲领票。北京时间 '+stamp(data.close)+' 截止，预计 '+stamp(data.target)+' 开奖。重复打开保留同一场，网络延迟时等原轮。')
+ }catch{tip('试用服务没有响应。请确认服务窗口仍在运行，然后刷新。')}
+ finally{$('exercise').disabled=false}
+}
+addEventListener('message',e=>{
+ if(e.source!==$('host').contentWindow||e.origin!==config.origins[0]||!/^D[A-F0-9]{16}$/.test(e.data?.room))return
+ room=e.data.room; showUser();side('right');tip('报名者已收到刚发布的邀请。可切换三位同学分别报名，再回发起人查看。邀请只在本机传递。')
+})
+$('host').src=path(0,'home/index')
+showUser()
+</script></body></html>

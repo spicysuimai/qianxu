@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>签序 · 微信小程序实测图集</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f32;--muted:#486360;--green:#075951;--line:#d8dfd9}
+body{margin:0;color:var(--ink);background:#f6f5ef;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;font-size:16px;line-height:1.75}
+main,footer,.wrap{width:min(91%,1380px);margin:auto}
+header{padding:42px 0 46px;color:#fffdf3;background:radial-gradient(ellipse at 90% 110%,#17665d 0%,transparent 53%),#10373a}
+header .wrap{display:grid;grid-template-columns:1fr auto;align-items:center}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;line-height:1.4}
+h1{font-size:clamp(32px,4vw,52px);letter-spacing:.025em;margin:10px 0 16px}
+header p{font-size:15px;max-width:54em;color:#e4efea}
+small,.k{font-family:Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.12em;color:#b6dfd5}
+.count{border:1px solid #a1d4c571;min-width:136px;text-align:center;padding:20px;border-radius:50%;line-height:1.5;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#beede0}
+.count b{font:normal 48px Georgia,serif;color:#fffef9}
+nav{border-bottom:1px solid var(--line);background:#f6f5ef;position:sticky;z-index:2;top:0}
+nav div{display:flex;flex-wrap:wrap;gap:0 clamp(20px,4vw,54px)}
+a,button{color:var(--green);cursor:pointer;font:inherit}a{text-underline-offset:5px}
+nav a{text-decoration:none;padding:16px 0;font-weight:700}
+nav a:hover{box-shadow:inset 0 -2px var(--green)}
+section{padding:48px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:66px}
+h2{font-size:clamp(25px,3vw,34px);margin-bottom:6px}
+p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.5vw,42px);margin-top:32px}
+.five{grid-template-columns:repeat(5,1fr)}
+figure{min-width:0}
+.take{display:block;border-radius:9.5%/4.5%;overflow:hidden;box-shadow:0 14px 32px -15px #0d2a2f44,0 0 0 1px #0c464c17;transition:transform .22s}
+.take:hover{transform:translateY(-4px)}
+.take img{width:100%;height:auto;display:block}
+figcaption{padding:18px 0 0}figcaption small{float:left;line-height:32px;margin-right:9px;color:#59817b}
+h3{font-size:17px;line-height:32px}figcaption p{font-size:14px;line-height:1.75;margin-top:4px}
+footer{font-size:14px;padding:30px 0 54px;color:var(--muted)}
+dialog{border:none;color:#f9f7ec;background:#112f32;padding:0;max-width:100%;max-height:100%;width:100%;height:100%;overflow:auto}
+dialog::backdrop{background:#0d2325}
+body:has(dialog[open]){overflow:hidden}
+.photo{display:grid;justify-items:center;align-content:center;min-height:100%;gap:16px;padding:15px}
+#big{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 128px);border-radius:4.5%/2.2%}
+.controls{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.controls button,.controls a{border:1px solid #87b8af77;background:transparent;color:#fff;border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none}
+.controls button:hover,.controls a:hover{background:#1b524c}
+@media(max-width:1030px){.grid,.five{grid-template-columns:repeat(3,1fr)}.count{display:none}header .wrap{display:block}}
+@media(max-width:750px){.grid,.five{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}nav a{font-size:14px}section{padding:32px 0}header{padding:30px 0}h3{font-size:16px}figcaption small{display:none}}
+@media(max-width:339px){.grid,.five{grid-template-columns:1fr}nav div{gap:12px}}
+@media(prefers-reduced-motion:reduce){.take{transition:none}.take:hover{transform:none}}
+</style>
+</head><body>
+<header><div class="wrap"><div><div class="k">签序　/　微信小程序　 0.3.0</div><h1>从群内邀请到公开查签</h1>
+<p>日常活动通过微信邀请报名，重要名额另行登记、独立见证。以下画面来自微信开发者工具，使用隔离账号和本机服务。尚未接入正式微信登录、真实云空间与外部持钥人员。</p></div><div class="count"><b>13</b>张原图</div></div></header>
+<nav aria-label="浏览图集"><div class="wrap"><a href="#daily">邀请报名</a><a href="#result">结果与递补</a><a href="#live">独立见证</a></div></nav>
+<main>
+<section id="daily"><h2>把活动发到微信群</h2><p>蓝晒工作坊 · 周五场　/　30 人争 10 个名额。平台管理报名和名单，参与者可以另存资料自行复算。</p><div class="grid five"><!-- DAILY --></div></section>
+<section id="result"><h2>获席后还能查到原来的排名</h2><p>周六羽毛球 · 双打练习　/　3 人争 1 个名额。中签人放弃后，候补补位，无需重新抽取。</p><div class="grid"><!-- RESULT --></div></section>
+<section id="live"><h2>重要名额走独立见证</h2><p>蓝晒课 · 公开见证　/　用隔离的登记密钥演练个人凭条。正式活动要求四名独立见证人中至少三人按时签认同一份材料。</p><div class="grid"><!-- LIVE --></div></section>
+</main><footer>点击任意图片放大，方向键翻页，Esc 返回。原图和尺寸、校验值见 <a href="截图清单.json">截图清单</a>。不同活动的票号和轮次分别计算。</footer>
+<dialog id="viewer" aria-label="查看小程序截图"><div class="photo"><img id="big" alt=""><b id="which" aria-live="polite"></b><div class="controls"><button id="prev">上一张</button><button id="next">下一张</button><a id="raw" target="_blank" rel="noopener">原图</a><button id="done">关闭</button></div></div></dialog>
+<script>
+const d=document.getElementById('viewer'),links=[...document.querySelectorAll('.take')],big=document.getElementById('big')
+let i=0
+function show(k){ i=(k+links.length)%links.length;const a=links[i],label=a.nextElementSibling.querySelector('h3').textContent
+ big.src=a.href;big.alt=label;document.getElementById('raw').href=a.href;document.getElementById('which').textContent=(i+1)+' / '+links.length+'　'+label
+ if(!d.open)d.showModal()}
+links.forEach((a,k)=>a.addEventListener('click',e=>{if(!d.showModal||e.metaKey||e.ctrlKey)return;e.preventDefault();show(k)}))
+document.getElementById('prev').onclick=()=>show(i-1)
+document.getElementById('next').onclick=()=>show(i+1)
+document.getElementById('done').onclick=()=>d.close()
+d.onkeydown=e=>{if(e.key==='ArrowRight')show(i+1); if(e.key==='ArrowLeft')show(i-1)}
+</script>
+</body></html>

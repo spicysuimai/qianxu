@@ -1,0 +1,14 @@
+[
+  {
+    "IndexName": "qx_daily_trails",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        {
+          "Name": "room",
+          "Direction": "1"
+        }
+      ],
+      "MgoIsUnique": false
+    }
+  }
+]

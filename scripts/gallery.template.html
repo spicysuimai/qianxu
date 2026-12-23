@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>签序 · 一张票的去向</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#08292e;--green:#045b54;--paper:#f7f5ee;--muted:#526767;--border:#c9d6d0}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.62 "Microsoft YaHei","PingFang SC",sans-serif}
+h1,h2,h3,p{margin:0} h1,h2,.logo,.head{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-weight:bold}
+button{font:inherit;cursor:pointer;color:inherit;border:0;padding:0;background:none}
+button:focus-visible,a:focus-visible{outline:4px solid #bb5c1b;outline-offset:4px}
+.wrap{width:min(1180px,91vw);margin:auto}
+header,.hbar,nav,.controls,.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-block:23px;border-bottom:1px solid var(--border);color:var(--green)}
+.logo{font-size:31px;line-height:1;letter-spacing:.06em}
+header small{font-size:13px;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+nav{gap:22px;font-size:15px}nav a{color:var(--green);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{padding:42px 7%;background:linear-gradient(113deg,#073e40,#055650);border-radius:26px;margin:28px auto 4px;display:grid;grid-template-columns:1.2fr .85fr;align-items:center;min-height:510px;gap:30px;color:#fffdf5;overflow:hidden;position:relative;isolation:isolate}
+.hero:before{content:'';position:absolute;inset:-20% -18% -35% 48%;z-index:-1;background:repeating-radial-gradient(ellipse at center,transparent 0 16px,rgba(174,216,201,.12) 17px 18px);border-radius:50%;transform:rotate(-28deg)}
+.hero .kicker{display:flex;gap:14px;align-items:center;line-height:1.4;font-size:14px;letter-spacing:.09em;color:#fee2a1}
+.kicker:before{content:'';width:33px;height:1px;background:currentColor}
+h1{margin:25px 0 18px;font-size:clamp(38px,4.65vw,65px);line-height:1.25;letter-spacing:.015em}
+.hero p{font-size:clamp(16px,1.5vw,21px);line-height:1.85;color:#e4f0e9;max-width:25em}
+.hero .cta{margin:28px 0 17px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.primary{font-size:16px;background:#fee5ae;padding:12px 24px;border-radius:11px;color:#123f3d;font-weight:700}
+.primary:hover{background:#fff1d3}
+.hero small{display:block;font-size:13px;line-height:1.65;color:#c3dbd7;max-width:33em}
+.device{justify-self:center;border:5px solid #162d2d;border-radius:31px;overflow:hidden;box-shadow:0 20px 38px #001d2180,0 0 0 1px #60817f}
+.device img{height:clamp(400px,50vh,500px);display:block}
+.group{margin:56px auto 0;scroll-margin:20px}
+.hbar{align-items:baseline;justify-content:flex-start}
+.hbar b{font:italic 22px Georgia;color:var(--green)}
+h2{font-size:32px;letter-spacing:.02em}
+.group p{color:var(--muted);margin:6px 0 25px;max-width:55em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 21px}
+.card{background:#fffef9;border:1px solid #dddcd3;border-radius:19px;text-align:left;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 11px #344c4110;transition:box-shadow .2s}
+.card:hover{box-shadow:0 9px 24px #23443722}
+.canvas{width:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#dde8e2,#e8ebe3);height:450px;padding:20px;overflow:hidden}
+.card img{height:100%;max-width:100%;object-fit:contain;border-radius:18px;box-shadow:0 4px 8px #103b3921}
+.desktop .canvas{height:clamp(186px,20.4vw,263px);padding:13px}
+.desktop img{width:100%;height:auto;border-radius:6px;align-self:flex-start}
+.tall img{width:min(100%,255px);height:auto;align-self:flex-start;border-radius:12px}
+.info{display:block;width:100%;padding:19px 22px 22px}
+.badge{display:block;color:var(--green);letter-spacing:.02em;font-size:14px}
+.info strong{display:block;font-size:20px;margin:6px 0 9px;line-height:1.4}
+.desc{display:block;color:var(--muted);font-size:15px;line-height:1.71}
+footer{border-top:1px solid var(--border);margin-top:46px;padding:25px 0 40px;color:var(--muted);font-size:14px}
+dialog{height:100dvh;width:100vw;max-width:none;max-height:none;margin:0;padding:0;background:#0e272a;color:#fffdf5;border:0}
+dialog[open]{display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+body:has(dialog[open]){overflow:hidden}
+.bar{margin:0 auto;width:100%;padding:10px 4vw;border-bottom:1px solid #ffffff36;font-size:15px}
+.bar button,.controls button{border:1px solid #b2c5c866;padding:7px 17px;color:white;border-radius:10px;white-space:nowrap}
+.bar button:hover,.controls button:hover{background:#fff2}
+.controls button:disabled{opacity:.45;cursor:default}
+.stage{display:grid;min-height:0;grid-template-columns:1.1fr .9fr;gap:clamp(22px,5vw,96px);width:min(93vw,1460px);margin:auto;height:100%;padding-block:3vh;align-items:center}
+.stage.wide{grid-template-columns:1.8fr 1fr}
+.pic{display:flex;align-items:center;justify-content:center;height:100%;min-height:0;overflow:auto;cursor:zoom-in;border-radius:12px}
+.pic img{display:block;max-width:100%;max-height:100%;border-radius:11px}
+.pic.zoom{display:block;cursor:zoom-out}
+.pic.zoom img{margin:auto;max-height:none;width:min(100%,1000px)}
+.aside{max-height:100%;overflow:auto;scrollbar-width:thin}
+.head{font-size:clamp(28px,3vw,53px);line-height:1.35;margin-top:20px}
+#marker{color:#fee2a1;font-size:clamp(15px,1.3vw,20px)}
+#caption{font-size:clamp(17px,1.62vw,25px);margin:19px 0 33px;color:#dbe8e3;max-width:25em;line-height:1.8}
+.controls{justify-content:flex-start;gap:10px}
+.controls button:last-child{background:#ffe5ab;color:var(--ink)}
+#tip{color:#bbd1ce;font-size:13px;line-height:1.6;margin-top:18px}
+@media(max-width:860px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}header small{display:none}.hero{padding:35px 4%;gap:15px}.device img{height:379px}.desktop .canvas{height:29vw}
+ .bar{padding:9px 3vw;font-size:14px}.stage{gap:16px}.controls button{padding:7px 11px}
+}
+@media(max-width:650px){
+ header{flex-wrap:wrap;gap:10px;padding:17px 0}.logo{font-size:26px}nav{gap:15px;font-size:14px;flex-wrap:wrap}
+ .hero{display:flex;flex-direction:column;align-items:flex-start;padding:29px 7%;gap:22px;margin-top:16px;border-radius:20px}.device{align-self:center}h1{font-size:min(9.25vw,36px);margin:17px 0 12px}.hero .cta{margin:20px 0 9px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:18px}.desktop .canvas{height:65vw}.group{margin-top:35px}h2{font-size:26px}
+ .stage,.stage.wide{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:11px;padding-block:10px 15px}.aside{max-height:45dvh}.head{font-size:23px;margin-top:2px}
+ #marker{font-size:14px}#caption{font-size:15px;line-height:1.55;margin:6px 0 13px;max-width:100%}#tip{display:none}
+ .bar button{padding:6px 10px}.bar{gap:9px;font-size:13px}.controls button{font-size:15px}.pic.zoom{height:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav,dialog,.hero,.bar,button.primary{display:none!important}.wrap{width:100%;max-width:none}header small{display:block}.group{break-before:page;margin-top:10px}.group:first-child{break-before:avoid}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.canvas{height:74mm;padding:5px}.info{padding:9px}.card{break-inside:avoid}.info *{font-size:9pt;line-height:1.4}.desktop .canvas{height:45mm}header{padding:8px 0}}
+</style>
+<body>
+<div class="wrap">
+<header><div class="hbar"><div class="logo">签序</div><small>学科实践（一） / 抽签系统</small></div>
+<nav><a href="#phones">小程序</a><a href="#tools">独立工具</a><a href="#test">停机演练</a></nav></header>
+<main>
+<section class="hero"><div>
+<div class="kicker">微信小程序 · 运行截图</div>
+<h1>第 11 名，<br>怎么拿到了席位？</h1>
+<p>30 人争 10 个名额。沿着 QX-023 的票根，看看谁签收了名单，谁放弃了席位，以及每个人能怎样核对结果。</p>
+<div class="cta"><button class="primary" id="start">用 4 张图讲完　→</button></div>
+<small>2026 年 12 月 22 日实测 · 离线看图演示<br>使用真实 Quicknet 信标。各角色在同一台设备上演练，外部持钥关系尚待核实。</small>
+</div>
+<button class="device" id="feature" aria-label="查看 QX-023 递补截图"><img id="heroImg" alt="QX-023 在原始第 11 位，现已递补持席"></button>
+</section>
+<div id="list"></div>
+</main>
+<footer>签序 0.2.0　/　课堂演示　·　微信开发者工具模拟器与浏览器实测。截图中的用户和活动均为教学样例，不产生实际权益。</footer>
+</div>
+<dialog aria-labelledby="title"><div class="bar"><span id="page"></span><button id="close">关闭 ×</button></div>
+<div class="stage">
+<button class="pic" aria-label="放大或还原截图"><img id="full" alt=""></button>
+<div class="aside"><div aria-live="polite"><div id="marker"></div><div id="title" class="head"></div><p id="caption"></p></div>
+<div class="controls"><button id="prev">← 上一张</button><button id="next">下一张 →</button></div>
+<p id="tip">左右键翻页，点击图片放大，按 Esc 返回。<br>同机演练截图，人员独立性尚未核实。</p></div>
+</div></dialog>
+<script>
+const groups=/*GALLERY*/[],images=/*IMAGES*/{};
+const list=[], $=s=>document.querySelector(s),dlg=$('dialog'),pic=$('.pic'),stage=$('.stage');
+$('#heroImg').src=images.promoted;
+const make=(el,cls,label)=>{const item=document.createElement(el);if(cls)item.className=cls;if(label)item.textContent=label;return item};
+groups.forEach(([group,intro,shots],g)=>{
+ const section=make('section','group'),row=make('div','hbar'),grid=make('div','grid');
+ section.id=['phones','tools','test'][g];row.append(make('b','','0'+(g+1)),make('h2','',group));section.append(row,make('p','',intro),grid);
+ shots.forEach(([id,title,note,marker])=>{
+  const i=list.length;list.push({id,title,note,marker,g,group});
+  const card=make('button',['card','card desktop','card tall'][g]),canvas=make('span','canvas'),img=make('img'),copy=make('span','info');
+  img.src=images[id];img.alt=title;img.loading='lazy';canvas.append(img);
+  copy.append(make('span','badge',marker),make('strong','',title),make('span','desc',note));card.append(canvas,copy);
+  card.onclick=()=>openAt(i,list.length);grid.append(card);
+ });
+ $('#list').append(section)
+});
+let pos=0,count=0;
+function openAt(index,length){
+ pos=index;count=length;const {id,title,note,marker,g,group}=list[pos];
+ $('#full').src=images[id];$('#full').alt=title;$('#marker').textContent=marker;$('#title').textContent=title;$('#caption').textContent=note;
+ $('#page').textContent=group+'　/　'+(pos+1)+' / '+count;
+ pic.classList.remove('zoom');stage.classList.toggle('wide',g===1);
+ $('#prev').disabled=pos===0;$('#next').textContent=pos===count-1?'结束演示':'下一张 →';
+ if(!dlg.open)dlg.showModal();
+ $('.aside').scrollTop=0;pic.scrollTop=0;
+}
+const next=()=>pos===count-1?dlg.close():openAt(pos+1,count),prev=()=>{if(pos>0)openAt(pos-1,count)};
+$('#start').onclick=()=>openAt(0,4);$('#feature').onclick=()=>openAt(2,4);
+$('#close').onclick=()=>dlg.close();$('#next').onclick=next;$('#prev').onclick=prev;
+pic.onclick=()=>{pic.classList.toggle('zoom');pic.scrollTop=0};
+dlg.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();if(e.key==='ArrowRight'||e.key==='PageDown')next();else prev()}
+});
+</script>
+</body></html>

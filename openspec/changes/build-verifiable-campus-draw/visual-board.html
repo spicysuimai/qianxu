@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>签序 · 蓝晒工作坊 / 视觉概念稿</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f5ef;--ink:#132f32;--dim:#506760;--green:#075d56;--sea:#cbeadb;--rule:#d9ded5;--red:#b73e29;--serif:"Noto Serif SC","Songti SC",SimSun,serif;--mono:Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 8% 9%,#eef1e9,transparent 65%),linear-gradient(145deg,#e2eae6,#d6e0dd 53%,#e6e3da);color:var(--ink);font:14px/1.5 "Noto Sans SC","Microsoft YaHei",sans-serif;min-height:100vh}
+svg{display:block;flex-shrink:0}h1,h2,h3,p{margin:0}b,strong{font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;padding:0}button:focus-visible{outline:3px solid #bf5f25;outline-offset:3px}
+.wrap{width:min(1160px,96%);margin:auto;padding:28px 0}
+header,.brand,.row,.cap,.spread,.navigation,.status,.switch,footer,.joint,.phonebar,.pack,.snav,.primary,.verdict,.info,.metric,.twin,.stat{display:flex;align-items:center}
+header,.spread,.status,footer,.phonebar,.snav,.stat{justify-content:space-between}
+header{gap:18px;margin:0 4px 22px;flex-wrap:wrap}.brand{gap:15px}.brand h1{font:800 34px/1 var(--serif);letter-spacing:.07em}
+.brand small{color:var(--dim);display:block;font-size:12px;letter-spacing:.11em;margin-top:5px}
+.mark{color:var(--green)}.label{border-left:1px solid #a7b8b3;padding-left:16px;font-weight:600;font-size:16px}
+.switch{gap:4px;flex-wrap:wrap;border:1px solid #becbc4;padding:4px;border-radius:24px;background:#f8f9f56b}
+.switch button{border-radius:20px;padding:8px 16px;color:#384e49;font-weight:550;font-size:14px}.switch button[aria-pressed=true]{background:var(--green);color:white;box-shadow:0 2px 5px #17493721}
+.switch button:hover:not([aria-pressed=true]){background:#ffffffb0}
+.boards{display:grid;grid-template-columns:repeat(3,360px);justify-content:space-between;gap:14px}
+.caption{padding:0 5px 10px;display:flex;gap:10px;align-items:baseline;color:var(--dim);font-weight:570;letter-spacing:.04em}
+.num{color:#075d56;font:600 14px var(--mono)}.caption small{margin-left:auto;font-weight:400;font-size:12px}
+.page{position:relative;width:360px;height:748px;border-radius:36px;background:var(--paper);overflow:hidden;box-shadow: 0 0 0 1px #0f2e3112,0 0 0 4px #ffffff68,0 23px 41px -19px #162d3540,0 3px 6px #12332e0d}
+.status{padding:11px 23px 0;height:31px;color:#142723;font:700 14px Arial}.status span{letter-spacing:.01em}.row{gap:8px}
+.phonebar{padding:3px 16px 2px 19px;height:48px}.cap{gap:10px;justify-content:center;background:#ffffff8c;border:1px solid #d5d9d3;width:78px;height:30px;border-radius:20px}.cap b{height:16px;width:1px;background:#d1d5cc}
+.snav{height:38px;position:relative;font-size:16px;font-weight:620;padding:0 18px;gap:10px}.snav .cap{position:absolute;right:15px}.snav .pTitle{position:absolute;left:50%;transform:translateX(-50%)}
+.homebrand{font:850 26px/1.2 var(--serif);letter-spacing:2px}.main{padding:0 18px}.muted{color:var(--dim)}.tiny{font-size:12px}.sub{font-size:13px;color:var(--dim)}
+h2{font-size:23px;line-height:1.4;letter-spacing:.01em}h3{font-size:17px;line-height:1.4}
+.lead{margin:14px 2px 15px}.lead h2{font-weight:660;font-size:22px}.new{gap:3px;color:var(--green);font-size:14px;font-weight:600}
+.ticket{position:relative;border-radius:18px;box-shadow:0 8px 18px -6px #3e492e1b,0 2px 6px #1726290d;background:#fffefa;overflow:hidden}
+.art{height:151px;background:#143f86;overflow:hidden;position:relative;color:#fff}.art svg{width:100%;height:100%;object-fit:cover}
+.art .print{position:absolute;top:18px;left:18px;color:#eef5fa;letter-spacing:.1em;font:12px/1.25 var(--mono)}
+.art .print strong{font:italic 25px/1.25 Georgia;letter-spacing:.01em;display:block;margin-bottom:3px}
+.art .serial{position:absolute;left:18px;bottom:14px;font:13px var(--mono);color:#f2f6ff;letter-spacing:.08em}
+.tbody{padding:15px 18px}.tTitle{font:780 24px/1.4 var(--serif);letter-spacing:.025em}
+.pill{padding:4px 9px;border-radius:6px;font-size:12px;font-weight:620;color:var(--green);background:#ddf0e6;white-space:nowrap}
+.tfacts{margin-top:8px;font-size:14px;gap:6px;color:#334d4a}.tfacts em,.middot{font-style:normal;color:#abb6ae;margin:0 2px}
+.tear{height:1px;background:repeating-linear-gradient(90deg,#c1cfca 0 5px,transparent 5px 9px);margin:0 7px;position:relative}
+.tear:before,.tear:after{display:block;content:"";background:var(--paper);width:16px;height:16px;border-radius:50%;position:absolute;top:-8px;box-shadow:inset 0 1px 3px #5979761a}
+.tear:before{left:-15px}.tear:after{right:-15px}
+.joint{justify-content:space-between;padding:15px 18px}.joint b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.primary{justify-content:center;background:var(--green);font-size:15px;color:#fff;gap:8px;font-weight:590;min-height:46px;padding:0 15px;border-radius:13px}
+.more{margin:24px 2px 11px}.list{display:flex;align-items:center;gap:12px;padding:6px 2px}.list b{font-size:15px}.list .sub{font-size:13px;margin-top:4px}
+.thumb{width:52px;height:54px;border-radius:10px;overflow:hidden;background:#a94529;flex-shrink:0}.thumb svg{width:100%;height:100%}
+.chev{margin-left:auto;color:var(--dim)}
+.bottom{position:absolute;bottom:0;left:0;right:0;background:#fcfbf7;border-top:1px solid #dedfd8;padding:10px 22px 20px}
+.navigation{justify-content:space-around}.navItem{display:grid;justify-items:center;gap:3px;min-width:55px;font-size:12px;color:#506760}.navItem.active{color:var(--green);font-weight:700}.navItem.active svg{stroke-width:2.25}
+.page:after{content:"";position:absolute;bottom:7px;height:4px;width:106px;background:#192726;border-radius:4px;left:50%;transform:translateX(-50%)}
+.forResult{padding-top:21px}.forResult .art{height:93px}.forResult .art .print{top:14px}
+.forResult .ticket{box-shadow:0 12px 24px -11px #37372825,0 0 0 1px #505a4212}
+.forResult .tbody{padding:16px 19px}.forResult .tTitle{font-size:20px}
+.mono{font-family:var(--mono);letter-spacing:.015em}.idnum{font-size:18px;color:var(--green);font-weight:700}
+.result{padding:18px 20px;text-align:center}
+.guard{margin:6px auto 8px;color:var(--green)}.result h2{font:800 32px/1.5 var(--serif);letter-spacing:.025em}
+.result h2 em{color:var(--green);font:600 48px/.95 Georgia;vertical-align:-3px;margin:0 5px}
+.result .sub{font-size:14px;margin-top:6px}
+.ruler{position:relative;display:flex;align-items:center;gap:3.25px;justify-content:center;margin:20px 0 8px;height:24px}
+.ruler i{display:block;height:18px;width:6px;border-radius:2px;background:#d3ded8}.ruler i:nth-child(-n+10){background:#58968a}.ruler i:nth-child(11){margin-left:9px}
+.ruler i:nth-child(13){background:var(--green);height:30px;position:relative}.ruler i:nth-child(13):after{content:"";position:absolute;left:.5px;top:-9px;width:5px;height:5px;border-radius:4px;background:var(--green)}
+.legend{justify-content:space-between;font-size:12px;padding:0 11px 0 13px;color:#506760}.legend .you{color:var(--green);font-weight:650;margin-right:108px}
+.details{padding:13px 20px 16px}.details .spread{padding:4px 0}.details .spread b{font-weight:570;font-size:14px}
+.barcode{background:repeating-linear-gradient(90deg,#1c3b38 0 1px,transparent 1px 4px,#1c3b38 4px 6px,transparent 6px 9px,#1c3b38 9px 10px,transparent 10px 13px,#1c3b38 13px 16px,transparent 16px 18px,#1c3b38 18px 19px,transparent 19px 21px,#1c3b38 21px 24px,transparent 24px 28px);height:21px;opacity:.72;flex:1}
+.scanrow{margin-top:13px;gap:15px}.scanrow span{font-size:12px;color:var(--dim);letter-spacing:.12em}
+.shortcut{padding:22px 3px 0}.shortcut .pack{gap:10px}.shortcut .sub{font-size:13px;margin:4px 0 0 31px}
+.actions{position:absolute;bottom:30px;left:18px;right:18px;display:flex;align-items:center;gap:12px}
+.actions .primary{flex:1;min-height:50px}.actions .thin{padding:0 13px;color:var(--green);font-weight:600}
+.info{gap:13px;padding:21px 0 19px}.info .thumb{background:#143F86;width:46px;height:46px}.info .sub{margin-top:2px}
+.verdict{flex-direction:column;gap:6px;padding:21px 8px 17px;background:linear-gradient(172deg,#dcefe5,#ebf3ea);border-radius:16px;text-align:center;color:#075d56;position:relative;overflow:hidden}
+.verdict h2{font-size:21px;font-weight:670}.verdict p{font-size:13px;color:#395a4c}.seal{width:75px;height:75px;margin-bottom:6px}.partial .verdict{background:#efe8d8;color:#654b25}.partial .verdict p{color:#665438}.fail .verdict{background:#f6e2d9;color:var(--red)}.fail .verdict p,.fail .wrong{color:var(--red)}
+.section{margin:22px 0 7px}.vrow{min-height:55px;border-bottom:1px solid var(--rule);gap:11px}
+.vrow .stamp{color:var(--green)}.vrow .sub{font-size:12px}.vrow b{font-weight:600;font-size:15px}
+.vrow:last-child{border:0}.vrow .inactive{color:#687570}.vrow .tail{margin-left:auto;color:var(--dim)}
+.inactive{color:#62756d}.inlineaction{margin-top:15px;font-size:14px;color:var(--green);font-weight:590;justify-content:center;gap:5px}
+.twin{gap:4px}.spacer{height:12px}footer{margin:24px 4px 0;flex-wrap:wrap;gap:10px;color:#485d55;font-size:13px}
+footer .mono{font-size:12px;letter-spacing:.08em}
+.subhead{font-size:16px;line-height:1.5;font-weight:650}.status-line{padding:17px 2px;border-top:1px solid var(--rule)}.status-line b{font-size:16px}.status-line .sub{font-size:13px;margin-top:3px}
+.flat{padding:13px 14px;background:#e6eee6;color:#396156;font-size:13px;border-radius:12px}
+.lab{padding:13px 18px 0}.lab .section{margin:14px 0 0}.lab h2{font:800 25px/1.5 var(--serif);margin:9px 0 6px}
+.chart{margin-top:12px;padding:13px 16px 8px;background:#fffefa;border-radius:16px;border:1px solid #dfe4da}.key{gap:11px;font-size:12px;color:var(--dim);margin-bottom:13px}.key span:before{content:"";display:inline-block;width:9px;height:9px;background:#cad8d0;border-radius:2px;margin-right:6px}.key span+span:before{background:var(--green)}
+.metric{justify-content:space-between;gap:6px}.metric b{font-size:14px;min-width:94px}.metric .change{position:relative;display:block;width:76px;height:8px;background:#f5f5ef;border-radius:3px}.change:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#7a8d86}.change i{position:absolute;height:100%;left:50%;border-radius:2px;background:var(--green)}.change i.down{left:auto;right:50%;background:#ad652f}.metric .sub{font-variant-numeric:tabular-nums;min-width:97px;text-align:right}.series{margin:4px 0 9px;display:grid;grid-template-columns:1fr 56px;gap:3px 5px;align-items:center;text-align:right;font-size:13px}
+.series div{background:#f2f3ec;height:9px;border-radius:2px}.series i{display:block;height:100%;border-radius:2px;background:#cad8d0}.series div+span+div i{background:var(--green)}
+.lab .flat{margin-top:11px;padding:11px 14px}.lab .flat b{font-size:15px;display:block;margin-bottom:4px}
+@media(max-width:1160px){.wrap{width:96%;max-width:1092px}.boards{grid-template-columns:repeat(3,1fr);gap:16px}.panel{min-width:0}.page{transform-origin:0 0}.slot{position:relative}.caption small{display:none}}
+@media(max-width:840px){.wrap{width:min(96%,750px)}.boards{grid-template-columns:repeat(2,1fr);row-gap:24px}.panel:last-child{grid-column:1/-1;width:calc((100% - 16px)/2);margin:auto}.switch button{padding:8px 10px}.switch{gap:1px;justify-content:center}.switch button{min-width:28%}.brand{gap:10px}.label{font-size:14px}.brand h1{font-size:28px}header{justify-content:center}}
+@media(max-width:720px){.wrap{width:min(94%,386px);padding:20px 0}.boards{display:flex;flex-direction:column;align-items:center;gap:25px}.panel,.panel:last-child{width:min(100%,360px);margin:0}.caption small{display:block}.switch button{font-size:13px;padding:7px 8px}.brand small{font-size:11px}.label{padding-left:10px}header{gap:14px}.caption{padding-bottom:9px}}
+@media print{.switch{display:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><body>
+<div class="wrap">
+<header><div class="brand"><div id="big"></div><h1>签序</h1><div class="label">一张可以自己核对的票<small>视觉概念稿　/　签序 v2</small></div></div>
+<div class="switch" aria-label="切换设计场景"><button data-id="0" aria-pressed="true">开奖核验</button><button data-id="1" aria-pressed="false">截止封存</button><button data-id="2" aria-pressed="false">改动副本</button><button data-id="3" aria-pressed="false">加权比较</button><button data-id="4" aria-pressed="false">平台停机</button><button data-id="5" aria-pressed="false">缺少见证</button></div></header>
+<main class="boards" id="frames" aria-live="polite"></main>
+<footer><span>所有画面均为静态设计。报名、签名与核验状态仅作示意，未发生真实开奖。</span><span class="mono">QIANXU　/　STUDY 02　　2026.12</span></footer>
+</div>
+<script>
+const paths={
+nav:'M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6zM14 6v1m0 4v2m0 4v1',
+check:'m5 12 5 5L20 7',
+verify:'m12 2 8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5z M8 12l3 3 5-6',
+mine:'M3 18V8a3 3 0 0 1 3-3h11v3M3 9h17v11H5a2 2 0 0 1-2-2m18-6h-5a2 2 0 0 0 0 4h5z',
+back:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',plus:'M12 4v16M4 12h16',
+go:'M4 12h16m-6-6 6 6-6 6',down:'M12 4v12m-5-5 5 5 5-5M4 17v3h16v-3',
+time:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20v0M12 6v6l4 2',
+ok:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M7.5 12l3 3 6-6',
+bad:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 8.5l7 7m0-7-7 7',
+pause:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8 12h8',
+person:'M12 13a4.7 4.7 0 1 0 0-9.4 4.7 4.7 0 1 0 0 9.4M3 21a9.2 8.2 0 0 1 18 0',
+lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+dot:'M12 13a4.7 4.7 0 1 0 0-9.4 4.7 4.7 0 1 0 0 9.4'
+}
+function icon(n,s=20,c=''){return '<svg aria-hidden="true" class="'+c+'" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'}
+function mark(s){return '<svg class="mark" width="'+s+'" height="'+s+'" viewBox="0 0 48 48" fill="currentColor"><rect x="2" y="2" width="44" height="44" rx="13"/><g transform="rotate(-22 24 24)" stroke="#f8fbef" stroke-width="2.2" fill="none" stroke-linejoin="round"><path d="M10 15H38V20Q32 24 38 28V33H10V28Q16 24 10 20Z"/><path d="M29 17V20M29 22V26M29 28V31M17 24l3 3 5-6"/></g></svg>'}
+document.getElementById('big').innerHTML=mark(48)
+function status(t){return '<div class="status"><span>'+t+'</span><svg width="65" height="14" viewBox="0 0 65 14" fill="currentColor"><path d="M1 12v-3h3v3zm4 0V7h3v5zm4 0V5h3v7zm4 0V2h3v10Z"/><path d="M20 5q8-8 16 0l-2 2q-6-6-12 0zm3 3q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-2 4 0l-2 2Z"/><rect x="41" y="2" width="21" height="10" rx="2" stroke="currentColor" fill="none"/><rect x="43" y="4" width="17" height="6" rx="1"/><path d="M64 5h1v4h-1z"/></svg></div>'}
+const cap='<div class="cap"><svg width="20" height="5"><circle cx="3" cy="2.5" r="1.8"/><circle cx="10" cy="2.5" r="2.3"/><circle cx="17" cy="2.5" r="1.8"/></svg><b></b><svg width="17" height="17"><circle cx="8.5" cy="8.5" r="7" stroke="#172523" stroke-width="1.6" fill="none"/><circle cx="8.5" cy="8.5" r="3" fill="#172523"/></svg></div>'
+function topbar(t,n){return status(t)+'<div class="snav">'+icon('back',22)+'<span class="pTitle">'+n+'</span>'+cap+'</div>'}
+function nav(i){return '<div class="bottom"><div class="navigation">'+['签厅','验签','我的签'].map((name,j)=>'<div class="navItem '+(i==j?'active':'')+'">'+icon(['nav','verify','mine'][j],23)+name+'</div>').join('')+'</div></div>'}
+function fern(x,y,a,s,count,opa){
+ let d='<g opacity="'+opa+'" transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')" fill="#d8eded">'
+ d+='<path d="M-2 24Q6 -76 56 -185Q10 -76 1.4 24Z"/>'
+ for(let i=0;i<count;i++){
+ let t=i/count, u=t*.92+.03, py=-184*u,px=56*u*u+1.6*Math.sin(4*u),w=49*Math.pow(1-u,.53)*(1+.06*Math.cos(i*4));
+ for(const side of [-1,1]){
+ let size=w*(side==1?1.1:.9),alpha=0.76+0.22*Math.abs(Math.sin(i*3.67+side))
+ d+='<g transform="translate('+px+' '+(py+(side*1.5))+') rotate('+(14+u*23)+') scale('+(side*size/48)+' '+(size/48)+')"><path fill-opacity="'+alpha+'" d="M0 0Q3 -7 11 -9L10 -7L18 -12L18 -10Q22 -14 27 -14L26 -12L34 -17L34 -15Q43 -19 49 -18Q43 -13 35 -10L37 -10L28 -7L30 -6Q26 -4 19 -4L21 -3L10 -1L12 0Q7 2 0 0Z"/><path d="M1 0Q20 -5 45 -17M12 -3L15 -8M21 -7L24 -11M24 -8L30 -8M6 -2L8 -5" fill="none" stroke="#275e95" opacity=".62" stroke-width=".65"/></g>'
+ }}
+ return d+'</g>'
+}
+function blue(id,small=false){
+ let f=fern(173,179,21,1.33,24,.95)+fern(266,185,35,1.11,25,.62)+fern(106,198,-3,.66,21,.38)+fern(342,99,-7,.69,21,.9)
+ return '<svg viewBox="'+(small?'157 0 146 146':'0 0 324 151')+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="grain'+id+'"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch" seed="5"/><feColorMatrix type="saturate" values="0"/></filter><radialGradient id="ink'+id+'" cx=".74" cy=".53" r=".7"><stop stop-color="#2d73b0"/><stop offset=".62" stop-color="#124996"/><stop offset="1" stop-color="#0c3579"/></radialGradient></defs><path fill="url(#ink'+id+')" d="M0 0h324v151H0z"/><g transform="rotate(-18 245 76)" fill="none" stroke="#b8dfef" opacity=".43" stroke-width=".5">'+Array.from({length:12},(_,i)=>'<ellipse cx="233" cy="76" rx="'+(62+2.8*i)+'" ry="'+(60+5*i)+'"/>').join('')+'</g>'+f+'<path d="M0 0h324v151H0z" filter="url(#grain'+id+')" style="mix-blend-mode:soft-light" opacity=".82"/><path d="M9 8v8m-4-4h8m298 127h8m-4-4v8" stroke="#c2d7da" opacity=".8" stroke-width=".65"/></svg>'
+}
+function art(i){return '<div class="art">'+blue(i)+'<div class="print"><strong>Cyanotype</strong>BOTANICAL STUDY</div>'+(i===1?'<span class="serial">NO. 07　/　冬季</span>':'')+'</div>'}
+function flower(){return '<svg viewBox="0 0 54 54" aria-hidden="true"><path fill="#a7432c" d="M0 0h54v54H0z"/><g transform="translate(27,27)" fill="none" stroke="#ffdabb" stroke-width=".65">'+Array.from({length:24},(_,i)=>'<ellipse cy="-8" rx="7.5" ry="14" transform="rotate('+15*i+')"/>').join('')+'</g><circle cx="27" cy="27" r="4" fill="#ffe3bb"/></svg>'}
+function home(){return status('16:42')+'<div class="phonebar"><div class="row homebrand">'+mark(30)+'签序</div>'+cap+'</div>'+
+ '<div class="main"><div class="lead spread"><h2>近期开放</h2><div class="new row">'+icon('plus',17)+'发起</div></div>'+
+ '<div class="ticket">'+art(1)+'<div class="tbody"><div class="spread"><h2 class="tTitle">蓝晒工作坊</h2><span class="pill">报名中</span></div><div class="tfacts row">10 个席位<em>·</em>已报名 29 人<em>·</em>等权抽签</div></div><div class="tear"></div>'+
+ '<div class="joint"><div><span class="sub">报名截止</span><b>12 月 23 日 18:00</b></div><div class="primary">查看并报名 '+icon('go',18)+'</div></div></div>'+
+ '<div class="spread more"><h3>更多活动</h3><div class="sub twin">全部 '+icon('next',14)+'</div></div><div class="list"><div class="thumb">'+flower()+'</div><div><b>冬日木刻藏书票</b><p class="sub">12 月 26 日截止 · 12 席</p></div>'+icon('next',18,'chev')+'</div><div class="list"><div class="thumb"><svg viewBox="0 0 54 54"><rect width="54" height="54" fill="#285948"/><circle cx="35" cy="15" r="7" fill="#f6db94"/><g fill="none" stroke="#cdf3cd" stroke-width=".9">'+Array.from({length:22},(_,i)=>'<path d="M-5 '+(i*2+12)+'q14 -9 25 5t38 -3"/>').join('')+'</g></svg></div><div><b>海岸声音采集计划</b><p class="sub">12 月 28 日截止 · 16 席</p></div>'+icon('next',18,'chev')+'</div></div>'+nav(0)}
+function ticket(sealed,id){
+ return topbar(sealed?'18:06':'18:12','我的票根')+'<div class="main forResult"><div class="ticket">'+art(2)+
+ '<div class="tbody"><div class="spread"><h2 class="tTitle">蓝晒工作坊</h2><span class="mono idnum">QX-017</span></div><div class="sub" style="margin-top:4px">cy-1223　·　等权抽签　·　10 席</div></div><div class="tear"></div>'+
+ (sealed?'<div class="result">'+icon('lock',36,'guard')+'<h2>名单已封存</h2><p class="sub">30 人入池，已找到你的票号</p></div>':'<div class="result"><h2>候补第<em>3</em>位</h2><p class="sub">原始第 13 位，前 10 位中签</p><div class="ruler">'+'<i></i>'.repeat(30)+'</div><div class="row legend"><span>中签区</span><span class="you">你在这里</span></div></div>')+
+ '<div class="tear"></div><div class="details">'+(sealed?'<div class="spread"><span class="muted">外部签收</span><b>12 月 23 日 18:04</b></div><div class="spread"><span class="muted">预定信标</span><b>12 月 23 日 18:10</b></div>':'<div class="spread"><span class="muted">正在等待</span><b>你前面还有 2 人</b></div><div class="spread"><span class="muted">递补截止</span><b>12 月 24 日 12:00</b></div>')+
+ '<div class="row scanrow"><div class="barcode"></div><span>QX-017</span></div></div></div>'+
+ '<div class="shortcut"><div class="pack">'+icon('verify',21)+'<b>'+(sealed?'已有 3 位独立见证人签认':'查看验签')+'</b>'+icon('next',17,'chev')+'</div><p class="sub">'+(sealed?'18:05 前已在外部公告簿完整留档。':'按时见证 · 第 35,072,412 轮已核验。')+'</p></div></div>'+
+ '<div class="actions"><div class="thin">'+(sealed?'查看名单':'递补记录')+'</div><div class="primary">'+(sealed?'保存截止凭证':'查看完整顺位')+icon(sealed?'down':'go',18)+'</div></div>'}
+function stamp(fail){
+ let out='<svg class="seal" viewBox="-43 -43 86 86" fill="none" stroke="currentColor"><circle r="32.5" stroke-width="1.4"/><circle r="29" stroke-width=".65"/>'
+ for(let i=0;i<40;i++)out+='<ellipse cy="-35" rx="4.3" ry="5" stroke-width=".85" transform="rotate('+9*i+')"/>'
+ return out+'<path stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="'+(fail?'M-10-10 10 10M-10 10 10-10':'M-13 0-4 9 14-10')+'"/></svg>'
+}
+function info(){return '<div class="info"><div class="thumb">'+blue(3,true)+'</div><div><h3>蓝晒工作坊</h3><p class="sub">cy-1223　·　30 人争 10 席</p></div></div>'}
+function verify(fail,mode=0){
+ const offline=mode===4,lack=mode===5
+ const rows=[['唯一场次与见证',lack?'未取得独立渠道的信任依据':'3 人同稿签认 · 18:04 站外留档'],['名单与档位',fail?'副本的名单指纹与原件不同':lack?'30 张票 · 仅核对文件内容':'已核对全部 30 张票'],['随机信标与种子',fail?'未检查，先核对名单':offline?'原轮信标有效 · 种子未揭示':lack?'来源待确认':'第 35,072,412 轮 · 原文一致'],['中签与候补',fail?'未检查，先核对名单':offline?'已重建全序 · 无平台结果可比':lack?'仅能确认文件内顺序自洽':'10 名中签，20 名候补，顺位一致']]
+ return topbar('18:12',fail?'验签 · 实验副本':'验签')+'<div class="main '+(fail?'fail':offline||lack?'partial':'')+'">'+info()+
+ '<div class="verdict">'+(offline||lack?icon(offline?'nav':'time',50,'guard'):stamp(fail))+'<h2>'+(fail?'名单与见证记录不一致':offline?'已独立算出 30 人顺位':lack?'缺少外部见证依据':'见证与顺位一致')+'</h2><p>'+(fail?'副本有变动，原件已保留':offline?'平台失联 · 尚未核对平台公示':lack?'文件可复算，活动来源尚未核实':'已核对站外凭据与全部 30 个顺位')+'</p></div>'+
+ '<div class="section spread"><h3>核验过程</h3><span class="sub">'+(fail?'第 2 步未通过':offline?'原始排名可查':lack?'证据待补齐':'4 项通过')+'</span></div>'+
+ rows.map(([title,sub],i)=>{let bad=fail&&i===1, wait=(fail&&i>1)||lack||(offline&&i>1);return '<div class="vrow row '+(bad?'wrong':wait?'inactive':'')+'">'+icon(bad?'bad':wait?'pause':'ok',20,bad||wait?'':'stamp')+'<div><b>'+title+'</b><p class="sub">'+sub+'</p></div>'+icon('next',16,'tail')+'</div>'}).join('')+
+ '<div class="inlineaction row">'+icon(fail?'back':'down',17)+(fail?'返回原件':offline?'导出独立复算报告':lack?'查找外部公告':'换设备复算')+'</div></div>'+nav(1)}
+function receipt(){return topbar('18:06','截止凭证')+'<div class="main">'+info()+
+ '<div class="verdict">'+icon('lock',38)+'<h2>等待 18:10 的指定信标</h2><p>Quicknet　·　第 35,072,412 轮</p></div>'+
+ '<div class="section"><h3>这份凭证记录了什么</h3></div>'+
+ [['独立见证 · 3 / 4','18:04 已签收，见证于 18:05 截止'],['封存名单','30 张有效票，本场采用等权抽签'],['截止承诺与原件','含规则、种子摘要及公开签名']].map(([a,b])=>'<div class="spread status-line"><div><b>'+a+'</b><p class="sub">'+b+'</p></div>'+icon('next',16)+'</div>').join('')+
+ '<div class="flat">在独立公告簿保存原件。平台停机时也可用指定轮的签名和原件重算。</div></div><div class="actions"><div class="primary">保存截止凭证'+icon('down',18)+'</div></div>'}
+function lab(){
+ return topbar('18:14','加权实验室')+'<div class="lab"><span class="pill">理论推算 · 不影响真实活动</span><h2>谁的机会变多了？</h2><p class="sub">30 人争 10 席，每档 10 人。补偿力度 100%，最近获席者分担 8 个百分点。</p>'+
+ '<div class="chart"><div class="key row"><span>等权</span><span>未中补偿</span><div class="chev">中签率　0–100%</div></div>'+
+ [['首次参与',33.33,'0.00','up',0],['上次已获席',25.33,'−8.00','down',50],['连续未中 4 次',41.33,'+8.00','up',50]].map(([n,q,d,side,bar])=>'<div class="metric"><b>'+n+'</b><span aria-hidden="true" class="change"><i class="'+side+'" style="width:'+bar+'%"></i></span><span class="sub">'+d+' 个百分点</span></div><div class="series"><div><i style="width:33.333%"></i></div><span>33.33%</span><div><i style="width:'+q+'%"></i></div><span>'+q+'%</span></div>').join('')+
+ '<p class="tiny muted">差值条以 0 为中心，左右各 8 个百分点。</p></div>'+
+ '<div class="flat"><b>新人始终保留等权机会</b>本场每位新人仍有 33.33% 的机会。没有分担者时，全员保持等权。</div>'+
+ '<div class="spread section"><b>10,000 轮配对模拟</b><span class="sub">离线已完成</span></div></div>'+nav(1)}
+function frame(i,t,small,html){return '<section class="panel"><div class="caption"><span class="num">0'+i+'</span><span>'+t+'</span><small>'+small+'</small></div><div class="slot"><div class="page">'+html+'</div></div></section>'}
+function resize(){document.querySelectorAll('.slot').forEach(slot=>{let scale=Math.min(1,slot.clientWidth/360);slot.style.height=748*scale+'px';slot.firstElementChild.style.transform='scale('+scale+')';slot.firstElementChild.style.transformOrigin='0 0'})}
+function render(id){
+ const sealed=id===1||id>=4
+ document.getElementById('frames').innerHTML=frame(1,'签厅','报名前',home())+frame(2,sealed?'名单封存':'我的票根',sealed?'开奖前':'开奖后',ticket(sealed,id))+frame(3,['公开验签','独立留存','差异诊断','机会对照','平台停机','证据缺失'][id],['见证一致','等待指定轮','只改副本','理论值','外部重建','仅文件自洽'][id],[verify(false),receipt(),verify(true),lab(),verify(false,4),verify(false,5)][id])
+ document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.id===id)))
+ resize()
+}
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{render(+b.dataset.id);if(innerWidth<=840)document.querySelectorAll('.panel')[2].scrollIntoView({block:'start'})})
+window.addEventListener('resize',resize);render(0)
+</script></body></html>

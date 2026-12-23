@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'; img-src data:;base-uri 'none';form-action 'none'">
+<title>签序 · 摄影夜谈 | 微信小程序实拍演示</title>
+<style>
+:root{color-scheme:light; --ink:#0b3739;--pine:#075d56;--muted:#496863;--paper:#f8f6ef;--gutter:clamp(28px,5vw,120px)}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;outline-offset:5px;transition:background .18s,color .18s,transform .18s}button:focus-visible{outline:3px solid #ce9035}button:disabled{opacity:.32;cursor:default}button:not(:disabled):active{transform:translateY(2px)}[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);height:100vh;height:100svh;min-height:510px}
+.left{display:flex;flex-direction:column;justify-content:space-between;padding:4.2vh var(--gutter) 3.6vh;min-width:0}
+header, .identity,.ctl,.foot,.stamp,.footline{display:flex;align-items:center}
+header,.footline{justify-content:space-between;gap:8px}
+.identity{gap:12px;font-size:clamp(14px,1.24vw,25px);font-weight:600;letter-spacing:.025em}
+.identity img{width:clamp(31px,2.7vw,54px);border-radius:25%}
+.brand{font:900 clamp(24px,2.3vw,49px) SimSun,serif;letter-spacing:.06em;}
+.dash{height:1.08em;width:1px;background:#c2cdc7;margin:0 4px}
+.small{font-size:clamp(12px,1vw,21px);font-weight:500;color:var(--muted)}
+nav{display:flex;justify-content:space-between;gap:1.1vw}
+nav button{flex:1;font-size:clamp(14px,1.2vw,25px);white-space:nowrap;font-weight:500;color:#536c67;position:relative;border-bottom:2px solid #cdd8cd;padding:1vh 0 1.7vh}
+nav button[aria-current=true],nav button:hover{border-color:var(--pine);color:var(--pine);font-weight:700}
+.panel{display:flex;flex-direction:column;gap:1.85vh;align-items:flex-start}
+.stamp{color:var(--pine);gap:12px;font:600 clamp(14px,1.18vw,25px)/1.3 "Microsoft YaHei",sans-serif;letter-spacing:.09em}
+.stamp:before{content:"";display:block;width:2.5em;height:2px;background:#a4783f}
+h1,p{margin:0}
+h1{font-size:clamp(29px,min(3.4vw,6.1vh),78px);letter-spacing:-.035em;line-height:1.24;font-weight:800;text-wrap:balance}
+p{font-size:clamp(16px,min(1.68vw,2.9vh),40px);line-height:1.58;color:#294d4a;max-width:29em;text-wrap:pretty}
+.crop-area{height:25vh;display:flex;align-items:center;margin:1.1vh 0 0;width:100%}
+.crop{display:block;position:relative;overflow:hidden;border-radius:clamp(8px,1.1vw,23px);box-shadow:0 10px 42px #233c2e0a,0 2px 8px #635e3c08,inset 0 0 0 1px #204b4124;background:#fffefa;isolation:isolate}
+.crop img{display:block;position:absolute;max-width:none;user-select:none;pointer-events:none;z-index:-1}
+.foot{gap:1vw}
+.ctl{justify-content:center;gap:16px;padding:0 1.8em;height:clamp(46px,7.5vh,93px);font-weight:700;font-size:clamp(16px,1.34vw,31px);border-radius:12px}
+.next{background:var(--pine);color:white}
+.next:hover{background:#003f39}
+.back{border:1px solid #b7c5bd;color:#28574e;padding:0 1.2em}
+.back:hover:not(:disabled),.plain:hover{background:#e3ebe1}
+.plain{margin-left:auto;display:flex;align-items:center;gap:.4em;padding:10px 7px;border-radius:8px;font-size:clamp(14px,1.2vw,26px)}
+.arrow{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.progress{height:3px;background:#d5ddd4;margin:2.3vh 0 1.7vh}
+#meter{width:0;height:100%;background:var(--pine);transition:width .4s ease-out}
+#counter{font:700 clamp(14px,1.15vw,24px) Consolas,monospace;color:var(--pine)}
+aside{display:grid;place-items:center;background:#0a393b;isolation:isolate;position:relative;overflow:hidden}
+aside:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#032c3217,#032c3200 52%,#062c3080),url('__SEA__') 66% 50%/cover no-repeat;opacity:.96}
+.device{display:block;width:min(36vw,40.2vh);aspect-ratio:991/2144;border-radius:15% / 7%;position:relative;background:#121f21;box-shadow:0 42px 70px -20px #001f25b3,0 0 0 .48vh #12272a,0 0 0 .62vh #829089,0 0 0 .78vh #143235;overflow:hidden}
+#screen{display:block;width:100%;height:auto;user-select:none}
+#screen,#zoom{pointer-events:none}
+.device:focus-visible{outline-offset:12px;outline-color:#ffe1a0}
+.crossfade{animation:up .3s ease-out}
+@keyframes up{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-aspect-ratio:6/5) and (min-width:761px){main{grid-template-columns:53fr 47fr}.left{padding-inline:3.25vw}.device{width:41vw}.ctl{padding-inline:.75em}.small{font-size:12px}p{font-size:18px}nav{gap:.5vw}nav button{font-size:13px}.plain{font-size:13px}}
+@media(max-height:645px) and (min-width:761px){.left{padding-top:3vh;padding-bottom:2.6vh}.panel{gap:1.1vh}.crop-area{height:23vh}p{line-height:1.4}.ctl{height:42px}.stamp{font-size:13px}nav button{padding:6px 0 10px}}
+@media(max-width:760px){main{display:flex;flex-direction:column;min-height:100svh;height:auto}.left{display:contents}header{order:1;padding:12px 16px}.identity{gap:7px;font-size:13px}.identity img{width:25px}.brand{font-size:20px}header .small{font-size:11px}.dash{margin:0 1px}nav{padding:0 12px;order:2}nav button{font-size:clamp(11px,3.35vw,16px);padding:7px 0 10px}.panel{order:3;display:block;padding:14px 18px}.stamp{display:none}h1{font-size:clamp(20px,5.6vw,30px);line-height:1.3}p{font-size:clamp(14px,3.7vw,18px);margin-top:6px;line-height:1.5;max-width:none}.crop-area{display:none}aside{order:4;padding:2.6vh 0;flex:1;min-height:300px}.device{width:min(76vw,26vh);min-width:130px;max-width:345px}footer{order:5;padding:12px 16px 14px}.ctl{font-size:14px;padding:0 12px;gap:4px;height:43px;border-radius:10px}.foot{gap:7px}.plain{font-size:13px;gap:4px;padding:7px 4px}.progress{margin:11px 0}.help{display:none} .footline .small:before{content:"点画面翻页"}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="left" aria-label="摄影夜谈实拍演示">
+<header><div class="identity"><img src="__MARK__" alt=""><span class="brand">签序</span><span class="dash"></span>校园活动抽签</div><span class="small">微信开发者工具实拍</span></header>
+<nav aria-label="选择演示章节"></nav>
+<div class="panel" id="content">
+<div class="stamp" id="role"></div>
+<h1 aria-live="polite" id="title"></h1>
+<p id="body"></p>
+<div class="crop-area"><div class="crop" id="crop"><img alt="" id="zoom"></div></div>
+</div>
+<footer>
+<div class="foot">
+<button class="ctl back" id="back" title="返回上一步（←）"><svg class="arrow" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>上一步</button>
+<button class="ctl next" id="next"><span id="action"></span><svg class="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+<button class="plain" id="full"><svg class="arrow" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span id="fullLabel">全屏</span></button>
+</div>
+<div class="progress"><div id="meter"></div></div>
+<div class="footline"><span class="small"><span class="help">← → 翻页　·　空格继续　·　Home 回到开头</span></span><span id="counter"></span></div>
+</footer>
+</section>
+<aside aria-label="完整小程序画面"><button class="device" id="device"><img alt="" id="screen" draggable="false"></button></aside>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const {chapters,frames}=JSON.parse(el('data').textContent)
+const nav=document.querySelector('nav')
+let page=0
+const buttons=chapters.map((c,index)=>{
+ const b=document.createElement('button')
+ b.textContent=c
+ b.addEventListener('click',()=>go(frames.findIndex(f=>f.group===index)))
+ nav.appendChild(b)
+ return b
+})
+const digits=n=>String(n).padStart(2,'0')
+function go(value){
+ page=Math.max(0,Math.min(frames.length-1,value))
+ const f=frames[page]
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',String(f.group===i)))
+ el('role').textContent=['发起人','参与同学','参与同学','参与同学','现场展示'][f.group]+'　/　星光与海岸 · 摄影夜谈'
+ el('title').textContent=f.title
+ el('body').textContent=f.body
+ el('action').textContent=f.action
+ el('screen').src=f.image
+ el('screen').alt=f.title+'，微信开发者工具中的演示场次'
+ el('device').setAttribute('aria-label',f.action+'，点击进入下一张实拍画面')
+ el('zoom').src=f.image
+ const width=91
+ const ratio=991*width/(2144*(f.bottom-f.top))
+ el('crop').style.aspectRatio=String(ratio)
+ el('crop').style.width='min(100%, '+(ratio*(innerHeight<=645?23:25))+'vh, 79vh)'
+ el('zoom').style.width=(10000/width)+'%'
+ el('zoom').style.left=(-(100-width)*50/width)+'%'
+ el('zoom').style.top=(-100*f.top/(f.bottom-f.top))+'%'
+ el('meter').style.width=((page+1)/frames.length*100)+'%'
+ el('counter').textContent=digits(page+1)+' / '+digits(frames.length)
+ el('back').disabled=page===0
+ for(const id of ['content','screen']){el(id).classList.remove('crossfade');void el(id).offsetHeight;el(id).classList.add('crossfade')}
+}
+function next(){go((page+1)%frames.length)}
+function prev(){if(page>0)go(page-1)}
+el('back').onclick=prev
+el('device').onclick=el('next').onclick=next
+el('full').hidden=!document.fullscreenEnabled
+el('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{el('fullLabel').textContent='试试 F11'}
+}
+document.addEventListener('fullscreenchange',()=>el('fullLabel').textContent=document.fullscreenElement?'退出':'全屏')
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ switch(e.key){
+  case 'PageDown':case 'ArrowRight':case ' ': next();break
+  case 'PageUp':case 'ArrowLeft':prev();break
+  case 'Home':go(0);break
+  case 'End':go(frames.length-1);break
+  default:return
+ }
+ e.preventDefault()
+})
+let x=0,y=0
+document.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true})
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>58&&Math.abs(dx)>2*Math.abs(dy))dx>0?prev():next()},{passive:true})
+go(0)
+</script>
+</body>
+</html>

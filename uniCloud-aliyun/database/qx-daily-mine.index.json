@@ -1,0 +1,18 @@
+[
+  {
+    "IndexName": "qx_daily_mine",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        {
+          "Name": "actor",
+          "Direction": "1"
+        },
+        {
+          "Name": "_id",
+          "Direction": "1"
+        }
+      ],
+      "MgoIsUnique": false
+    }
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "bsonType": "object",
+  "required": [
+    "actor",
+    "rid",
+    "requestId",
+    "at",
+    "revision",
+    "digest",
+    "action"
+  ],
+  "permission": {
+    "read": false,
+    "count": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "actor": {
+      "bsonType": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rid": {
+      "bsonType": "string",
+      "minLength": 29,
+      "maxLength": 29,
+      "pattern": "^live-[a-f0-9]{24}$"
+    },
+    "requestId": {
+      "bsonType": "string",
+      "minLength": 12,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]{12,64}$"
+    },
+    "at": {
+      "bsonType": "long",
+      "minimum": 0,
+      "maximum": 8640000000000000
+    },
+    "revision": {
+      "bsonType": "int",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "digest": {
+      "bsonType": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "action": {
+      "bsonType": "string",
+      "enum": [
+        "publish",
+        "cancel",
+        "join",
+        "withdraw",
+        "release",
+        "leaveWaitlist",
+        "appeal"
+      ]
+    }
+  }
+}

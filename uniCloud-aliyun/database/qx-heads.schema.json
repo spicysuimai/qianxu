@@ -1,0 +1,49 @@
+{
+  "bsonType": "object",
+  "required": [
+    "revision",
+    "digest",
+    "at",
+    "seq",
+    "final"
+  ],
+  "permission": {
+    "read": false,
+    "count": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string",
+      "minLength": 29,
+      "maxLength": 29,
+      "pattern": "^live-[a-f0-9]{24}$"
+    },
+    "revision": {
+      "bsonType": "int",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "digest": {
+      "bsonType": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "at": {
+      "bsonType": "long",
+      "minimum": 0,
+      "maximum": 8640000000000000
+    },
+    "seq": {
+      "bsonType": "int",
+      "minimum": 0,
+      "maximum": 300
+    },
+    "final": {
+      "bsonType": "bool"
+    }
+  }
+}

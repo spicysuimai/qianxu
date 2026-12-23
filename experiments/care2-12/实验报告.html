@@ -1,0 +1,335 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>签序 · 万轮配对实验</title><style>
+:root{color-scheme:light;--ink:#123739;--teal:#00695d;--m:#496864;--line:#d9e3db;--iv:#faf9f4}
+*{box-sizing:border-box}
+body{background:var(--iv);color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+header{color:#fffdf6;background:#103f3d;border-bottom:5px solid #d5a563}
+.cap,main{width:min(100% - 64px,1040px);margin:auto}
+.cap{padding:34px 0 38px}
+.brand{display:flex;align-items:center;justify-content:space-between;color:#d1e5db;font:14px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.1em}
+.brand b{font-weight:600;color:#fff8e7}.brand small{font-size:13px;letter-spacing:.04em}
+h1,h2{font-family:"Noto Serif SC","SimSun",serif}h1{margin:25px 0 10px;font-size:clamp(29px,4.4vw,48px);line-height:1.35;letter-spacing:.035em}
+.cap p{color:#dbece5;margin:6px 0 0;max-width:60em;line-height:1.9}.cap strong{color:#ffdb9f}
+main{padding:30px 0 60px}a{color:var(--teal);text-underline-offset:4px}
+h2{font-size:clamp(24px,3.2vw,32px);margin:40px 0 14px;line-height:1.4;padding-top:23px;border-top:1px solid #cddbd0}
+h3{margin:25px 0 5px}p,li{max-width:62em}blockquote{margin:16px 0 22px;border-left:4px solid #96b6a8;padding:4px 16px;background:#e9f1ea;color:#3a5b56;font-size:14px}
+blockquote p{margin:5px 0;max-width:none}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.chart{background:white;border:1px solid var(--line);border-radius:15px;padding:16px 23px 19px}
+.chart h3{margin:0;font-size:19px}.hint{font-size:13px;color:var(--m);margin-top:1px}.group{margin-top:13px;font-size:14px;font-weight:bold;color:var(--ink)}
+.row{display:grid;grid-template-columns:60px 1fr 64px;align-items:center;gap:9px;font-size:14px;line-height:1.98}
+.row strong{text-align:right;font-family:Arial,sans-serif;font-size:15px}.track{background:#f0f3ef;border-radius:2px}
+.bar{display:block;height:10px;border-radius:2px}.row:nth-of-type(odd){color:#324c4a}
+section{scroll-margin:14px}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:white;margin:16px 0 20px}
+table{font-size:14px;width:100%;white-space:nowrap;border-collapse:collapse}th,td{text-align:right;padding:11px 13px;border-bottom:1px solid #e0e7e0}th{background:#e4eee6;font-weight:bold;color:#24544b}
+tr:last-child td{border-bottom:0}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(even){background:#f7f9f5}
+strong{color:#03574d}ul{padding-left:20px}li{margin:10px 0}
+@media(max-width:850px){.twins{grid-template-columns:1fr}.cap,main{width:calc(100% - 34px)}.cap{padding:22px 0}h1{font-size:clamp(24px,6.7vw,32px)}.brand small{font-size:10px}.brand{font-size:12px}.cap p{font-size:15px}.chart{padding:14px 16px}.row{grid-template-columns:56px 1fr 55px}th,td{padding:8px}.scroll{border-radius:6px}td:first-child,th:first-child{position:sticky;left:0;background:#edf3ec;max-width:135px;white-space:normal;min-width:95px}main{padding-top:20px}.hint{line-height:1.5}}
+@media print{*{print-color-adjust:exact}body{font-size:11pt}.cap,main{width:100%}.scroll{overflow:visible}table{font-size:9pt;white-space:normal}th,td{padding:6px}h2,h3{break-after:avoid}tr,.chart{break-inside:avoid}.twins{grid-template-columns:1fr 1fr}.chart{padding:10px}header{background:white;color:var(--ink)}.cap p,.cap strong,.brand,.brand b{color:var(--ink)}}
+</style><header><div class="cap"><div class="brand"><b>签序　/　公平性实验</b><small>2026.12.21　·　合成数据</small></div><h1>连续未中后，还要等几场？</h1>
+<p><strong>现行补偿照顾到了新人，但对连续落空的人帮助有限。</strong> 已连续未中 4 次后，固定组平均还要 2.75 场，流动组的持续参与者还要 2.74 场才中签。比等权少约四分之一场。把补偿集中到连续未中 5 次以上的人、只从上次已获席者调剂，8 个百分点上限的候选方案将等待缩短到 2.13 场和 1.99 场。</p>
+</div></header><main><div class="twins"><div class="chart"><h3>已连续未中 4 次，还需几场？</h3><div class="hint">延长至中签，含中签当场 · 横轴 0–3.5 场</div><div class="group">固定组</div><div class="row"><span>等权</span><div class="track"><span class="bar" style="width:85.6857%;background:#89a09d"></span></div><strong>3.00 场</strong></div><div class="row"><span>现行</span><div class="track"><span class="bar" style="width:78.6441%;background:#bb743c"></span></div><strong>2.75 场</strong></div><div class="row"><span>加强版</span><div class="track"><span class="bar" style="width:60.8761%;background:#007466"></span></div><strong>2.13 场</strong></div><div class="group">流动组 · 持续参加者</div><div class="row"><span>等权</span><div class="track"><span class="bar" style="width:86.1551%;background:#89a09d"></span></div><strong>3.02 场</strong></div><div class="row"><span>现行</span><div class="track"><span class="bar" style="width:78.2998%;background:#bb743c"></span></div><strong>2.74 场</strong></div><div class="row"><span>加强版</span><div class="track"><span class="bar" style="width:56.9381%;background:#007466"></span></div><strong>1.99 场</strong></div></div><div class="chart"><h3>前 6 场都没中的人占多少？</h3><div class="hint">仅统计能观察满 6 场的人 · 横轴 0–10%</div><div class="group">固定组</div><div class="row"><span>等权</span><div class="track"><span class="bar" style="width:87.1100%;background:#89a09d"></span></div><strong>8.71%</strong></div><div class="row"><span>现行</span><div class="track"><span class="bar" style="width:76.2267%;background:#bb743c"></span></div><strong>7.62%</strong></div><div class="row"><span>加强版</span><div class="track"><span class="bar" style="width:51.3633%;background:#007466"></span></div><strong>5.14%</strong></div><div class="group">流动组</div><div class="row"><span>等权</span><div class="track"><span class="bar" style="width:87.5159%;background:#89a09d"></span></div><strong>8.75%</strong></div><div class="row"><span>现行</span><div class="track"><span class="bar" style="width:77.1063%;background:#bb743c"></span></div><strong>7.71%</strong></div><div class="row"><span>加强版</span><div class="track"><span class="bar" style="width:46.7519%;background:#007466"></span></div><strong>4.68%</strong></div></div></div><div class="hint" style="margin-top:9px">现行为 care2，加强版为 focus8。图中数值越低，连续落空的影响越小。</div><blockquote>
+<p>实验日期为 2026 年 12 月 21 日。30 人争 10 席，每场无递补。固定、流动两组各 10,000 对路径，每条 12 场。另做同一历史重放和延长跟踪。均为离线合成数据。现行草案为 care2，候选均未写入正式规则。</p>
+</blockquote>
+<h2>01　连续未中到底有多常见</h2>
+<p>下表按个人计算。前 6 场从本人首次报名开始算。任意连续 6 场则包含中签后又连续落空的情况。同一个人多次出现只算一次。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察指标</th>
+<th style="text-align:right">等权</th>
+<th style="text-align:right">现行 care2</th>
+<th style="text-align:right">候选 focus8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定组 · 前 6 场全未中</td>
+<td style="text-align:right">8.71%</td>
+<td style="text-align:right">7.62%</td>
+<td style="text-align:right"><strong>5.14%</strong></td>
+</tr>
+<tr>
+<td>流动组 · 前 6 场全未中</td>
+<td style="text-align:right">8.75%</td>
+<td style="text-align:right">7.71%</td>
+<td style="text-align:right"><strong>4.68%</strong></td>
+</tr>
+<tr>
+<td>固定组 · 期间出现过连续 6 场未中</td>
+<td style="text-align:right">26.34%</td>
+<td style="text-align:right">23.41%</td>
+<td style="text-align:right"><strong>16.85%</strong></td>
+</tr>
+<tr>
+<td>流动组 · 期间出现过连续 6 场未中</td>
+<td style="text-align:right">17.63%</td>
+<td style="text-align:right">15.65%</td>
+<td style="text-align:right"><strong>9.72%</strong></td>
+</tr>
+<tr>
+<td>固定组 · 12 场全未中</td>
+<td style="text-align:right">0.780%</td>
+<td style="text-align:right">0.512%</td>
+<td style="text-align:right"><strong>0.047%</strong></td>
+</tr>
+<tr>
+<td>流动组 · 完整参加 12 场且全未中，占满 12 场者</td>
+<td style="text-align:right">0.797%</td>
+<td style="text-align:right">0.553%</td>
+<td style="text-align:right"><strong>0.017%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>固定组有 300,000 名模拟参与者。连续参加 12 场仍从未中签者，等权为 2,339 人，现行方案为 1,536 人，focus8 为 140 人。相比现行方案，focus8 把前六场全未中比例降低了 2.49 个百分点，配对近似 95% 区间为 2.38 至 2.60 个百分点。流动组降低 3.04 个百分点，区间为 2.90 至 3.17 个百分点。</p>
+<p>流动组共有 960,000 名模拟参与者。每条路径有 6 人持续参加，其余 24 个报名位置从第 2 场起每场随机换入 6 名新人。只有 202,409 人可观察满 6 场，574,702 人在满 6 场前离开，182,889 人因观察结束不足 6 场。连续参加 12 场的有 70,158 人。流动组每人的观察期长短不同，组间的“任意连续 6 场”不能直接比较。</p>
+<h2>02　同一个人已经连续未中，换规则能少等多久</h2>
+<p>先按等权抽到第 2、4 或 6 场结束。复制当时全场人员和完整历史，选出从第一场起一直参加且未中的人，再让同一批人在相同后续参场计划和随机输入下分别继续抽。如此可以排除“不同制度留下了不同难中人群”的比较偏差。三个切点的样本会重叠，不能加总。</p>
+<p><strong>延长跟踪</strong>从下一场起计数，包含中签当场。固定组跟踪全部符合条件者。流动组仅跟踪原本就始终参加的 6 个位置中符合条件的人，其他位置照常轮换。按原规则继续生成第 13 场及以后的实验输入，实际全部观察到中签。最长一次又等了 31 场，120 场安全上限未触发。以下是样本平均值，不能用来保证个人必在某场中签。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>已连续未中</th>
+<th style="text-align:right">跟踪人数</th>
+<th style="text-align:right">等权还需</th>
+<th style="text-align:right">现行还需</th>
+<th style="text-align:right">focus8 还需</th>
+<th style="text-align:right">现行比等权少等</th>
+<th style="text-align:right">focus8 比等权少等</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定 · 2 次</td>
+<td style="text-align:right">133,254</td>
+<td style="text-align:right">3.00</td>
+<td style="text-align:right">2.82</td>
+<td style="text-align:right">2.48</td>
+<td style="text-align:right">0.18</td>
+<td style="text-align:right"><strong>0.51</strong></td>
+</tr>
+<tr>
+<td>固定 · 4 次</td>
+<td style="text-align:right">59,045</td>
+<td style="text-align:right">3.00</td>
+<td style="text-align:right">2.75</td>
+<td style="text-align:right">2.13</td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right"><strong>0.87</strong></td>
+</tr>
+<tr>
+<td>固定 · 6 次</td>
+<td style="text-align:right">26,133</td>
+<td style="text-align:right">3.01</td>
+<td style="text-align:right">2.75</td>
+<td style="text-align:right">1.99</td>
+<td style="text-align:right">0.26</td>
+<td style="text-align:right"><strong>1.03</strong></td>
+</tr>
+<tr>
+<td>流动 · 2 次</td>
+<td style="text-align:right">26,912</td>
+<td style="text-align:right">2.99</td>
+<td style="text-align:right">2.84</td>
+<td style="text-align:right">2.44</td>
+<td style="text-align:right">0.15</td>
+<td style="text-align:right"><strong>0.55</strong></td>
+</tr>
+<tr>
+<td>流动 · 4 次</td>
+<td style="text-align:right">11,861</td>
+<td style="text-align:right">3.02</td>
+<td style="text-align:right">2.74</td>
+<td style="text-align:right">1.99</td>
+<td style="text-align:right">0.27</td>
+<td style="text-align:right"><strong>1.02</strong></td>
+</tr>
+<tr>
+<td>流动 · 6 次</td>
+<td style="text-align:right">5,263</td>
+<td style="text-align:right">3.05</td>
+<td style="text-align:right">2.72</td>
+<td style="text-align:right">1.74</td>
+<td style="text-align:right">0.32</td>
+<td style="text-align:right"><strong>1.31</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>已连续未中 4 次</strong>时，focus8 相比现行方案，固定组再少等 0.62 场，配对近似 95% 区间为 0.60 至 0.64 场，流动组再少等 0.75 场，区间为 0.71 至 0.79 场。两组现行方案都要到第 6 场才能让累计中签人数达到 90%，focus8 均在第 4 场达到。两组的中位数仍为 2 场，改善主要体现在等得最久的人。</p>
+<h3>把观察窗口限定在接下来 6 场</h3>
+<p>为了同时纳入流动组里后续有完整六场记录的非固定人员，另做六场观察。固定组仍是 59,045 人。流动组前四场连续落空的 31,933 人中，有 15,501 人继续参加满六场。以下“额外落空”从下一场即中记 0，一直到六场都未中记 6。它与上面的含中签场、追至中签口径不同。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>已连续未中 4 次</th>
+<th style="text-align:right">等权</th>
+<th style="text-align:right">现行 care2</th>
+<th style="text-align:right">候选 focus8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定 · 下一场就中</td>
+<td style="text-align:right">33.52%</td>
+<td style="text-align:right">36.19%</td>
+<td style="text-align:right">42.96%</td>
+</tr>
+<tr>
+<td>流动 · 下一场就中</td>
+<td style="text-align:right">33.73%</td>
+<td style="text-align:right">35.98%</td>
+<td style="text-align:right">44.59%</td>
+</tr>
+<tr>
+<td>固定 · 未来六场内平均额外落空</td>
+<td style="text-align:right">1.823 次</td>
+<td style="text-align:right">1.637 次</td>
+<td style="text-align:right">1.120 次</td>
+</tr>
+<tr>
+<td>流动 · 未来六场内平均额外落空</td>
+<td style="text-align:right">1.827 次</td>
+<td style="text-align:right">1.637 次</td>
+<td style="text-align:right">0.988 次</td>
+</tr>
+<tr>
+<td>固定 · 又连续 6 场未中</td>
+<td style="text-align:right">8.88%</td>
+<td style="text-align:right">6.51%</td>
+<td style="text-align:right"><strong>1.37%</strong></td>
+</tr>
+<tr>
+<td>流动 · 又连续 6 场未中</td>
+<td style="text-align:right">8.88%</td>
+<td style="text-align:right">6.52%</td>
+<td style="text-align:right"><strong>0.77%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>如果从首次参与算起、将所有观察满 6 场的人都算上，前六场首次中签前的平均落空次数为固定组 1.822、1.786、1.726 次，流动组 1.823、1.791、1.724 次，顺序同表。全体平均改善较小，不能把连续落空者的改善直接套给所有人。</p>
+<h2>03　新人的公平性损失</h2>
+<p>固定组第一场全是新人，所有规则均为 33.3333%。更有区分度的比较来自流动组第 2 至第 12 场共 660,000 名首次加入者。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>后加入的新人</th>
+<th style="text-align:right">等权</th>
+<th style="text-align:right">现行 care2</th>
+<th style="text-align:right">候选 focus8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抽取前按逐票概率求平均</td>
+<td style="text-align:right">33.33333%</td>
+<td style="text-align:right">33.33174%</td>
+<td style="text-align:right"><strong>33.33333%</strong></td>
+</tr>
+<tr>
+<td>规则导致的平均损失</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right"><strong>0.00160 个百分点</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
+</tr>
+<tr>
+<td>机会被调低</td>
+<td style="text-align:right">0 人</td>
+<td style="text-align:right">2,550 人，占 0.3864%</td>
+<td style="text-align:right">0 人</td>
+</tr>
+<tr>
+<td>降满 1 个百分点</td>
+<td style="text-align:right">0 人</td>
+<td style="text-align:right">198 人，占 0.0300%</td>
+<td style="text-align:right">0 人</td>
+</tr>
+<tr>
+<td>模拟实际中签人数</td>
+<td style="text-align:right">219,694</td>
+<td style="text-align:right">220,180</td>
+<td style="text-align:right">219,938</td>
+</tr>
+<tr>
+<td>模拟实际中签率</td>
+<td style="text-align:right">33.2870%</td>
+<td style="text-align:right">33.3606%</td>
+<td style="text-align:right">33.3239%</td>
+</tr>
+</tbody>
+</table></div>
+<p>现行规则合计让出 10.53 个期望席位，受影响的 2,550 人平均各让出约 0.413 个百分点。模拟中新人中签率反而高了 0.074 个百分点，配对近似 95% 区间为 −0.066 至 +0.213 个百分点。区间覆盖零，不能据此认为规则会给新人加分。focus8 在每一张新人票上都保留等权概率。名单和同伴的概率变动，仍可能改变某次具体得主。</p>
+<p><strong>压力情形。</strong> 另用没有上次获席者的固定名单做 10,000 对单场实验，新人、连续未中 2 次和 4 次者各 10 人，历史每轮清空。现行方案中新人理论机会从 33.3333% 降至 32.3333%，达到上限。抽样观测为 33.286% 和 32.081%，差 −1.205 个百分点，配对区间为 −1.551 至 −0.859 个百分点。有限样本可超出规则设定的理论差额。focus8 在这类场次回到等权，老参与者也拿不到补偿。</p>
+<h2>04　怎样进一步减少长时间落空</h2>
+<p>给定 10 席，提高部分人的机会必须相应减少其他人的机会。现行 care2 连续未中 4 次后最多增加 3 个百分点。继续未中也不再增加，限制了它能缩短的等待时间。实验另测四个候选参数，均不减少新人的机会。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">最近获席者最多让出</th>
+<th style="text-align:right">固定组前 6 场全未中</th>
+<th style="text-align:right">流动组前 6 场全未中</th>
+<th style="text-align:right">固定组最近获席者平均机会</th>
+<th style="text-align:right">流动组最近获席者平均机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等权</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8.71%</td>
+<td style="text-align:right">8.75%</td>
+<td style="text-align:right">33.33%</td>
+<td style="text-align:right">33.33%</td>
+</tr>
+<tr>
+<td>现行 care2</td>
+<td style="text-align:right">4 个百分点</td>
+<td style="text-align:right">7.62%</td>
+<td style="text-align:right">7.71%</td>
+<td style="text-align:right">31.05%</td>
+<td style="text-align:right">31.67%</td>
+</tr>
+<tr>
+<td>focus4</td>
+<td style="text-align:right">4 个百分点</td>
+<td style="text-align:right">6.62%</td>
+<td style="text-align:right">6.10%</td>
+<td style="text-align:right">29.82%</td>
+<td style="text-align:right">30.02%</td>
+</tr>
+<tr>
+<td>cap8 · 4 次封顶</td>
+<td style="text-align:right">8 个百分点</td>
+<td style="text-align:right">5.36%</td>
+<td style="text-align:right">4.90%</td>
+<td style="text-align:right">26.96%</td>
+<td style="text-align:right">28.46%</td>
+</tr>
+<tr>
+<td><strong>focus8</strong></td>
+<td style="text-align:right"><strong>8 个百分点</strong></td>
+<td style="text-align:right"><strong>5.14%</strong></td>
+<td style="text-align:right"><strong>4.68%</strong></td>
+<td style="text-align:right"><strong>26.94%</strong></td>
+<td style="text-align:right"><strong>28.39%</strong></td>
+</tr>
+<tr>
+<td>focus12</td>
+<td style="text-align:right">12 个百分点</td>
+<td style="text-align:right">4.32%</td>
+<td style="text-align:right">4.27%</td>
+<td style="text-align:right">25.44%</td>
+<td style="text-align:right">27.98%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议先评审 focus8。</strong> 受益最大的群体是已多次落空者。上次获席者再次参场时的理论下限由 29.33% 降至 25.33%，一次未中后恢复等权。若要严格保留原先的 88% 等权保护线，可选 focus4。继续加到 12 个百分点时，前六场全未中比例比 focus8 再降 0.82 和 0.41 个百分点，代价是上次获席者概率最少可到 21.33%。这些比较体现价值取舍，并未证明某组参数最优。</p>
+<p><strong>候选的计算方式仅针对本次 30 人争 10 席试验。</strong> 新人和只未中一次的人取 1/3。连续未中 2、3、4、5、6 次及以上，focus 系列依次申请 2、5、12、24、36 个百分点。cap8 则申请 2、5、16、16、16 个百分点。令总申请量为 W，上一次有效参与已获席人数为 r，分担上限为 b 个百分点。实际转移总量为 min(W,br)。获席者均摊，申请人按各自申请比例获得。无需求或无来源则全员等权。任何场次都只发 10 席。</p>
+<p>在这 30 人中，最近获席者的独立身份由上一次结果决定，两种规则下的具体人员可能不同。上表分担方数据是各规则自身历史下的逐票平均计算概率。focus8 还需把现行的 4 次及以上拆分为 4、5、6 次及以上，会暴露更多粗略历史。若不希望扩大公开范围，可以考虑 cap8。固定组在 cap8 下 12 场全未中率为 0.143%，高于 focus8 的 0.047%。</p>
+<p>这些候选不得原样用于其他供需比例。例如 100 人争 1 席时，8 个百分点超出基础机会。启用前必须按供需比例重新设限、评审公开档位与既有权利、更新版本并做独立复算。实验没有切换产品规则。</p>
+<h2>05　如何复核</h2>
+<ul>
+<li>现行草案遵循 care2 和 order3。固定组、流动组分别为 fixed-12、flow-12，路径从 0 到 9999，初始 30 人从零历史开始。票号与人员分离。每对共享人员流动和随机输入，每种规则按自身最简公分母独立取起点，按自身结果结算。真实名单、平台和正式开奖不参与。</li>
+<li>每种规则两组分别发出 1,200,000 个首轮席位。每轮验证 30 张不同票、10 人中签、20 人候补、概率和恰为 10。两个主组第一、二场各模式完全相同。独立分数算法另算 600 场的 1,200 份完整排列，人员、概率宽度、起点和顺位全部一致。另一种按人逐场记录的汇总方法重算 96 行指标，全部相符。</li>
+<li>以人或人次为单位合并分子、分母，以独立路径为聚类单位计算近似区间。同一路径两种规则先做差，保留场内、跨场和同一参与者之间的相关性。对各路径分子 a 和分母 b，先算全样本比率 μ=Σa/Σb，再取路径值 (a−μb)/平均分母。两政策的路径值差的样本标准差除以 √10000 为差值标准误，区间为点估计上下各 1.96 倍标准误。零合格人数路径保留。差值在舍入前计算。候选比较属于探索性分析，区间未作多重比较校正。</li>
+<li>未模拟递补、退签、组织方改变名额、策略性参场或现实中的身份冒用。固定组与流动组是两种设定，不能代表真实校园人群，也不能推断任何人必定在若干轮内中签。</li>
+<li><a href="estimates.csv">主实验完整统计表</a>　<a href="extended.csv">延长跟踪统计表</a>　<a href="README.md">复算说明与文件索引</a>　<a href="../../openspec/changes/build-verifiable-campus-draw/fairness-lab.md">现行 OpenSpec</a></li>
+</ul>
+</main></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/mark.png" />
+    <link rel="stylesheet" href="/site.css" />
+    <script defer src="/site.js"></script>
+    <title>签序 · 外部查验</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="/" class="logo"
+          ><img src="/mark.png" alt="" /><b>签序</b><i></i><span id="office">站外材料</span></a
+        >
+        <div class="row">
+          <span class="flag" id="env">核对来源</span><button class="plain" id="refresh">刷新</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="site">
+      <div role="alert" class="notice" id="error" hidden></div>
+      <div id="sync" class="notice" role="status" hidden>
+        自动同步暂时中断。保留上次核对的内容，正在重试原场次。
+      </div>
+      <div id="content">
+        <h1>正在读取原始记录</h1>
+        <p>请以你独立取得的官方地址与指纹为准。</p>
+      </div>
+      <footer><span>签序　/　凭证协议 2</span><span>所有时间均为北京时间</span></footer>
+    </main>
+    <dialog id="confirm">
+      <form id="accept">
+        <div class="kicker">本人再次确认</div>
+        <h2 id="action-title"></h2>
+        <p id="action-text"></p>
+        <div id="action-body"></div>
+        <div class="actions">
+          <button type="button" id="dismiss" class="plain">返回</button
+          ><button class="primary" id="yes">确认办理</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

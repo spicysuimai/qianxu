@@ -1,0 +1,14 @@
+[
+  {
+    "IndexName": "qx_nextAt",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        {
+          "Name": "nextAt",
+          "Direction": "1"
+        }
+      ],
+      "MgoIsUnique": false
+    }
+  }
+]

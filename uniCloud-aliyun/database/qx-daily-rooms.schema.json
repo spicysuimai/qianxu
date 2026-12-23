@@ -1,0 +1,29 @@
+{
+  "bsonType": "object",
+  "required": [
+    "due",
+    "data"
+  ],
+  "permission": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false,
+    "count": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string",
+      "pattern": "^D[A-F0-9]{16}$"
+    },
+    "due": {
+      "bsonType": "long",
+      "minimum": 0,
+      "maximum": 8640000000000000
+    },
+    "data": {
+      "bsonType": "string",
+      "maxLength": 700000
+    }
+  }
+}

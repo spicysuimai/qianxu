@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS qx_throttle (
+  actor TEXT PRIMARY KEY NOT NULL CHECK(length(actor) = 64),
+  slot INTEGER NOT NULL,
+  qty INTEGER NOT NULL
+);

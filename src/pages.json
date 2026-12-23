@@ -1,0 +1,48 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "签序",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/event/index",
+      "style": {
+        "navigationBarTitleText": "活动票根",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/create/index",
+      "style": {
+        "navigationBarTitleText": "发起活动",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/verify/index",
+      "style": {
+        "navigationBarTitleText": "公开验签",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/lab/index",
+      "style": {
+        "navigationBarTitleText": "公平实验室",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/quick/index",
+      "style": { "navigationBarTitleText": "公开见证", "navigationStyle": "custom" }
+    }
+  ],
+  "globalStyle": {
+    "backgroundColor": "#f7f5ef",
+    "navigationBarBackgroundColor": "#f7f5ef",
+    "navigationBarTextStyle": "black"
+  }
+}

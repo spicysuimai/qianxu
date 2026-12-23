@@ -1,0 +1,577 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>签序 · 不同供需比例下的补偿效果</title><style>
+:root{color-scheme:light;--ink:#123739;--teal:#00695d;--m:#496864;--line:#d9e3db;--iv:#faf9f4}
+*{box-sizing:border-box}
+body{background:var(--iv);color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+header{color:#fffdf6;background:#103f3d;border-bottom:5px solid #d5a563}
+.cap,main{width:min(100% - 64px,1040px);margin:auto}
+.cap{padding:34px 0 38px}
+.brand{display:flex;align-items:center;justify-content:space-between;color:#d1e5db;font:14px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.1em}
+.brand b{font-weight:600;color:#fff8e7}.brand small{font-size:13px;letter-spacing:.04em}
+h1,h2{font-family:"Noto Serif SC","SimSun",serif}h1{margin:25px 0 10px;font-size:clamp(29px,4.4vw,48px);line-height:1.35;letter-spacing:.035em}
+.cap p{color:#dbece5;margin:6px 0 0;max-width:60em;line-height:1.9}.cap strong{color:#ffdb9f}
+main{padding:30px 0 60px}a{color:var(--teal);text-underline-offset:4px}
+h2{font-size:clamp(24px,3.2vw,32px);margin:40px 0 14px;line-height:1.4;padding-top:23px;border-top:1px solid #cddbd0}
+h3{margin:25px 0 5px}p,li{max-width:62em}blockquote{margin:16px 0 22px;border-left:4px solid #96b6a8;padding:4px 16px;background:#e9f1ea;color:#3a5b56;font-size:14px}
+blockquote p{margin:5px 0;max-width:none}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.chart{background:white;border:1px solid var(--line);border-radius:15px;padding:16px 23px 19px}
+.chart h3{margin:0;font-size:19px}.hint{font-size:13px;color:var(--m);margin-top:1px}.group{margin-top:13px;font-size:14px;font-weight:bold;color:var(--ink)}
+.row{display:grid;grid-template-columns:60px 1fr 64px;align-items:center;gap:9px;font-size:14px;line-height:1.98}
+.row strong{text-align:right;font-family:Arial,sans-serif;font-size:15px}.track{background:#f0f3ef;border-radius:2px}
+.bar{display:block;height:10px;border-radius:2px}.row:nth-of-type(odd){color:#324c4a}
+section{scroll-margin:14px}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:white;margin:16px 0 20px}
+table{font-size:14px;width:100%;white-space:nowrap;border-collapse:collapse}th,td{text-align:right;padding:10px 10px;border-bottom:1px solid #e0e7e0}th{background:#e4eee6;font-weight:bold;color:#24544b}
+tr:last-child td{border-bottom:0}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(even){background:#f7f9f5}
+strong{color:#03574d}ul{padding-left:20px}li{margin:10px 0}
+@media(max-width:850px){.twins{grid-template-columns:1fr}.cap,main{width:calc(100% - 34px)}.cap{padding:22px 0}h1{font-size:clamp(24px,6.7vw,32px)}.brand small{font-size:10px}.brand{font-size:12px}.cap p{font-size:15px}.chart{padding:14px 16px}.row{grid-template-columns:56px 1fr 55px}th,td{padding:8px}.scroll{border-radius:6px}td:first-child,th:first-child{position:sticky;left:0;background:#edf3ec;max-width:135px;white-space:normal;min-width:95px}main{padding-top:20px}.hint{line-height:1.5}}
+@media print{*{print-color-adjust:exact}body{font-size:11pt}.cap,main{width:100%}.scroll{overflow:visible}table{font-size:9pt;white-space:normal}th,td{padding:6px}h2,h3{break-after:avoid}tr,.chart{break-inside:avoid}.twins{grid-template-columns:1fr 1fr}.chart{padding:10px}header{background:white;color:var(--ink)}.cap p,.cap strong,.brand,.brand b{color:var(--ink)}}
+
+.curve{display:block;margin:16px auto 0;width:100%;height:auto}.r2{grid-template-columns:100px 1fr 60px;font-size:14px;margin:10px 0;white-space:nowrap}
+tr:hover td{background:#e5f1ed}.scroll:focus{outline:3px solid #069880}.chart strong{font-size:14px}
+@media(max-width:480px){.r2{grid-template-columns:92px 1fr 50px;font-size:13px}.scroll{font-size:14px}th,td{font-size:13px}.chart h3{font-size:17px}}
+</style><header><div class="cap"><div class="brand"><b>签序　/　公平性实验</b><small>2026.12.21　·　合成数据</small></div><h1>名额变了，补偿该给多少？</h1>
+<p><strong>采用 focus8 加强版。新人始终保留等权机会。</strong> 每 3 人争 1 席时，维持已选的完整力度。名额更少时保护上次获席者，名额充裕时压低额外加成。30 人争 10 席的固定组，前六次全未中从 8.71% 降至 5.14%。100 人争 1 席时，固定组从 94.146% 变为 94.137%。</p>
+</div></header><main><div class="twins"><div class="chart"><h3>三人争一席时，调节力度最大</h3><div class="hint">横轴为等权机会，纵轴为补偿强度。</div><svg viewBox="0 0 414 218" class="curve" role="img" aria-label="等权机会从零至三分之一时，力度从零线性上升到百分之百。之后线性下降至零。">
+  <g stroke="#d6e4dc" stroke-width="1"><path d="M45 30H393 M45 105H393 M45 180H393"/><path d="M161 30V180" stroke-dasharray="5 4" stroke="#bc773c"/></g>
+  <path d="M45 180L161 30L393 180Z" fill="#dcefe9" opacity=".75"/>
+  <path d="M45 180L161 30L393 180" fill="none" stroke="#007466" stroke-width="3.5"/>
+  <g fill="#064e4a" stroke="white" stroke-width="2"><circle cx="79.8" cy="135" r="5"/><circle cx="161" cy="30" r="6" fill="#b87032"/><circle cx="219" cy="67.5" r="5"/><circle cx="323.4" cy="135" r="5"/></g>
+  <g font-size="13" text-anchor="end" fill="#496864"><text x="39" y="35">100%</text><text x="39" y="110">50%</text><text x="39" y="185">0</text></g>
+  <g font-size="13" text-anchor="middle" fill="#154846"><text x="46" y="202">0</text><text x="80" y="202">10%</text><text x="161" y="202">33⅓%</text><text x="219" y="202">50%</text><text x="323" y="202">80%</text><text x="393" y="202">100%</text><text x="161" y="16" fill="#99551d" font-weight="bold">完整力度</text><text x="225" y="149" font-size="14">新人始终等权</text></g></svg></div><div class="chart"><h3>前六场全未中，降了多少？</h3><div class="hint">固定组 · 相比等权下降的百分点，横轴 0–4。</div><div class="row r2"><span>100 人争 1 席</span><div class="track"><span class="bar" style="width:0.2150%;background:#00695d"></span></div><strong>0.009</strong></div><div class="row r2"><span>100 人争 5 席</span><div class="track"><span class="bar" style="width:5.9300%;background:#00695d"></span></div><strong>0.237</strong></div><div class="row r2"><span>50 人争 5 席</span><div class="track"><span class="bar" style="width:20.0400%;background:#00695d"></span></div><strong>0.802</strong></div><div class="row r2"><span>40 人争 8 席</span><div class="track"><span class="bar" style="width:56.8562%;background:#00695d"></span></div><strong>2.274</strong></div><div class="row r2"><span>30 人争 10 席</span><div class="track"><span class="bar" style="width:89.3667%;background:#b97132"></span></div><strong>3.575</strong></div><div class="row r2"><span>20 人争 10 席</span><div class="track"><span class="bar" style="width:20.5625%;background:#00695d"></span></div><strong>0.823</strong></div><div class="row r2"><span>30 人争 20 席</span><div class="track"><span class="bar" style="width:2.1333%;background:#00695d"></span></div><strong>0.085</strong></div></div></div><div class="hint" style="margin-top:9px">focus8-v1　·　0.009 个百分点为点估计，100 人争 1 席的降幅的区间覆盖零。</div><blockquote>
+<p>2026 年 12 月 21 日。每种设定 10,000 对路径，每条 12 场。14 种人数与名额组合及 1 组变额计划，分别按固定、流动人群运行。另有 10,000 对静态试验和 3 种稀缺场延长跟踪。模拟只覆盖首轮，无递补。</p>
+</blockquote>
+<h2>01　先看自动调节的边界</h2>
+<p>有效人数为 n，首轮可分配席位为 k，等权机会 p=k/n。零人返回空序，名额够用时全部获席。强度 α=min(3p,1.5×(1−p))。最近获席者每人最多减少 8α 个百分点，至少保留等权的 76%。连续未中 2、3、4、5、6 次及以上，分别申请 2α、5α、12α、24α、36α 个百分点。供给不足则按比例缩小加成，没人可分担则保持等权。只未中一次也保持等权。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>报名和名额</th>
+<th style="text-align:right">等权机会</th>
+<th style="text-align:right">强度</th>
+<th style="text-align:right">单人分担上限</th>
+<th style="text-align:right">固定组分担者平均机会</th>
+<th style="text-align:right">流动组分担者平均机会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 人 / 1 席</td>
+<td style="text-align:right">1.00%</td>
+<td style="text-align:right">3%</td>
+<td style="text-align:right">0.24 个百分点</td>
+<td style="text-align:right">0.782%</td>
+<td style="text-align:right">0.782%</td>
+</tr>
+<tr>
+<td>100 人 / 5 席</td>
+<td style="text-align:right">5.00%</td>
+<td style="text-align:right">15%</td>
+<td style="text-align:right">1.20 个百分点</td>
+<td style="text-align:right">3.909%</td>
+<td style="text-align:right">3.909%</td>
+</tr>
+<tr>
+<td>10 人 / 1 席</td>
+<td style="text-align:right">10.00%</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">2.40 个百分点</td>
+<td style="text-align:right">7.818%</td>
+<td style="text-align:right">7.816%</td>
+</tr>
+<tr>
+<td>50 人 / 5 席</td>
+<td style="text-align:right">10.00%</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">2.40 个百分点</td>
+<td style="text-align:right">7.818%</td>
+<td style="text-align:right">7.818%</td>
+</tr>
+<tr>
+<td>40 人 / 8 席</td>
+<td style="text-align:right">20.00%</td>
+<td style="text-align:right">60%</td>
+<td style="text-align:right">4.80 个百分点</td>
+<td style="text-align:right">15.724%</td>
+<td style="text-align:right">15.798%</td>
+</tr>
+<tr>
+<td>15 人 / 5 席</td>
+<td style="text-align:right">33.33%</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">8.00 个百分点</td>
+<td style="text-align:right">27.154%</td>
+<td style="text-align:right">28.745%</td>
+</tr>
+<tr>
+<td>30 人 / 10 席</td>
+<td style="text-align:right">33.33%</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">8.00 个百分点</td>
+<td style="text-align:right">26.942%</td>
+<td style="text-align:right">28.392%</td>
+</tr>
+<tr>
+<td>90 人 / 30 席</td>
+<td style="text-align:right">33.33%</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">8.00 个百分点</td>
+<td style="text-align:right">26.818%</td>
+<td style="text-align:right">28.082%</td>
+</tr>
+<tr>
+<td>20 人 / 10 席</td>
+<td style="text-align:right">50.00%</td>
+<td style="text-align:right">75%</td>
+<td style="text-align:right">6.00 个百分点</td>
+<td style="text-align:right">48.298%</td>
+<td style="text-align:right">48.842%</td>
+</tr>
+<tr>
+<td>30 人 / 20 席</td>
+<td style="text-align:right">66.67%</td>
+<td style="text-align:right">50%</td>
+<td style="text-align:right">4.00 个百分点</td>
+<td style="text-align:right">66.399%</td>
+<td style="text-align:right">66.472%</td>
+</tr>
+<tr>
+<td>20 人 / 16 席</td>
+<td style="text-align:right">80.00%</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">2.40 个百分点</td>
+<td style="text-align:right">79.963%</td>
+<td style="text-align:right">79.972%</td>
+</tr>
+<tr>
+<td>20 人 / 19 席</td>
+<td style="text-align:right">95.00%</td>
+<td style="text-align:right">7.5%</td>
+<td style="text-align:right">0.60 个百分点</td>
+<td style="text-align:right">95.000%</td>
+<td style="text-align:right">95.000%</td>
+</tr>
+<tr>
+<td>10 人 / 10 席</td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">0%</td>
+<td style="text-align:right">0.00 个百分点</td>
+<td style="text-align:right">100.000%</td>
+<td style="text-align:right">100.000%</td>
+</tr>
+<tr>
+<td>5 人 / 10 席</td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">0%</td>
+<td style="text-align:right">0.00 个百分点</td>
+<td style="text-align:right">100.000%</td>
+<td style="text-align:right">100.000%</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中最后两列是每次抽取前按实际在场分担者人数加权的平均理论概率。报名人群里没有需要补偿的人时，上次获席者也不会被扣减。以 20 人争 19 席为例，固定组第 3 至 12 场中仅约 4.97% 的场次发生调剂，平均机会约为 95%。</p>
+<h2>02　从首次参与起，前 6 场都没中</h2>
+<p>每组按同一参场计划分别执行等权和加强版。每个单元格按“等权 → 加强版”排列。差值是加强版减等权，单位为百分点，括号内为按配对路径估算的近似 95% 区间。负值表示连续未中的比例下降。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>报名和名额</th>
+<th style="text-align:right">固定组</th>
+<th style="text-align:right">流动组</th>
+<th style="text-align:right">固定组差值及区间</th>
+<th style="text-align:right">流动组差值及区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 人 / 1 席</td>
+<td style="text-align:right">94.146% → 94.137%</td>
+<td style="text-align:right">94.160% → 94.172%</td>
+<td style="text-align:right">-0.009 [-0.018, +0.001]</td>
+<td style="text-align:right">+0.012 [-0.036, +0.060]</td>
+</tr>
+<tr>
+<td>100 人 / 5 席</td>
+<td style="text-align:right">73.51% → 73.28%</td>
+<td style="text-align:right">73.56% → 73.20%</td>
+<td style="text-align:right">-0.24 [-0.28, -0.20]</td>
+<td style="text-align:right">-0.36 [-0.47, -0.25]</td>
+</tr>
+<tr>
+<td>10 人 / 1 席</td>
+<td style="text-align:right">53.10% → 52.34%</td>
+<td style="text-align:right">53.05% → 52.13%</td>
+<td style="text-align:right">-0.76 [-0.98, -0.54]</td>
+<td style="text-align:right">-0.92 [-1.30, -0.54]</td>
+</tr>
+<tr>
+<td>50 人 / 5 席</td>
+<td style="text-align:right">53.15% → 52.35%</td>
+<td style="text-align:right">53.12% → 52.26%</td>
+<td style="text-align:right">-0.80 [-0.90, -0.71]</td>
+<td style="text-align:right">-0.86 [-1.04, -0.68]</td>
+</tr>
+<tr>
+<td>40 人 / 8 席</td>
+<td style="text-align:right">26.15% → 23.88%</td>
+<td style="text-align:right">26.25% → 23.42%</td>
+<td style="text-align:right">-2.27 [-2.40, -2.15]</td>
+<td style="text-align:right">-2.83 [-3.03, -2.64]</td>
+</tr>
+<tr>
+<td>15 人 / 5 席</td>
+<td style="text-align:right">8.73% → 5.21%</td>
+<td style="text-align:right">8.82% → 4.98%</td>
+<td style="text-align:right">-3.53 [-3.69, -3.37]</td>
+<td style="text-align:right">-3.85 [-4.05, -3.64]</td>
+</tr>
+<tr>
+<td>30 人 / 10 席</td>
+<td style="text-align:right">8.71% → 5.14%</td>
+<td style="text-align:right">8.75% → 4.68%</td>
+<td style="text-align:right">-3.57 [-3.69, -3.46]</td>
+<td style="text-align:right">-4.08 [-4.22, -3.93]</td>
+</tr>
+<tr>
+<td>90 人 / 30 席</td>
+<td style="text-align:right">8.82% → 5.03%</td>
+<td style="text-align:right">8.76% → 4.27%</td>
+<td style="text-align:right">-3.79 [-3.85, -3.72]</td>
+<td style="text-align:right">-4.49 [-4.57, -4.41]</td>
+</tr>
+<tr>
+<td>20 人 / 10 席</td>
+<td style="text-align:right">1.59% → 0.77%</td>
+<td style="text-align:right">1.56% → 0.71%</td>
+<td style="text-align:right">-0.82 [-0.89, -0.76]</td>
+<td style="text-align:right">-0.85 [-0.93, -0.77]</td>
+</tr>
+<tr>
+<td>30 人 / 20 席</td>
+<td style="text-align:right">0.146% → 0.060%</td>
+<td style="text-align:right">0.132% → 0.062%</td>
+<td style="text-align:right">-0.085 [-0.101, -0.069]</td>
+<td style="text-align:right">-0.070 [-0.089, -0.051]</td>
+</tr>
+<tr>
+<td>20 人 / 16 席</td>
+<td style="text-align:right">0.0075% → 0.0020%</td>
+<td style="text-align:right">0.0045% → 0.0030%</td>
+<td style="text-align:right">-0.0055 [-0.0098, -0.0012]</td>
+<td style="text-align:right">-0.0015 [-0.0061, +0.0031]</td>
+</tr>
+<tr>
+<td>20 人 / 19 席</td>
+<td style="text-align:right">0.0000% → 0.0000%</td>
+<td style="text-align:right">0.0000% → 0.0000%</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>10 人 / 10 席</td>
+<td style="text-align:right">0.00% → 0.00%</td>
+<td style="text-align:right">0.00% → 0.00%</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>5 人 / 10 席</td>
+<td style="text-align:right">0.00% → 0.00%</td>
+<td style="text-align:right">0.00% → 0.00%</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>如何看这张表。</strong> 前六次全未中比例的绝对降幅在三人争一席附近比较明显。15 人争 5 席和 90 人争 30 席使用同一个强度，实际成效仍受各场是否有足够的近期获席者、申请档位构成和人员轮换影响。20 人争 19 席的样本中没有观察到六连未中，真实概率仍可大于零。名额充足时全部获席。</p>
+<p><strong>新人保护。</strong> 15 组流动计划里，第 2 至第 12 场共有 12,540,000 次新增参与。每张新人票在抽取前的机会都等于当场 p，规则扣减为零。各计划中，新人实际中签率与等权的差值区间均包含零。某一张票的结果可能改变。以 30 人争 10 席为例，66 万名后加入者的样本差值为 +0.037 个百分点，区间为 −0.103 至 +0.177。</p>
+<p><strong>可比较的人数。</strong> 固定组从第一场开始全部参与。流动组固定五分之一的报名者，其他位置每场随机换入全体人数的五分之一。按人员编号追踪，仅将连续观察满 6 场者纳入上表。中途退出、实验结束时观察不足的人数单独记录。12 场全未中的分母仅为连续观察满 12 场者。</p>
+<h2>03　已经四次未中，再抽六场能少落空几次</h2>
+<p>在每条等权路径第 4 场结束时复制参场人员和历史，追踪从开场一直未中、之后又参加满 6 场的同一批人。首个后续场次即中记 0 次，再落空 6 次记 6。下表为平均额外落空次数，六场之外的等待没有计入。样本不足 500 人时只保留原始结果，不据此判断效果。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>报名和名额</th>
+<th style="text-align:right">固定组人数</th>
+<th style="text-align:right">固定组等权 → 加强</th>
+<th style="text-align:right">平均少落空</th>
+<th style="text-align:right">流动组人数</th>
+<th style="text-align:right">流动组等权 → 加强</th>
+<th style="text-align:right">平均少落空</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 人 / 1 席</td>
+<td style="text-align:right">960,576</td>
+<td style="text-align:right">5.793 → 5.792</td>
+<td style="text-align:right">+0.001</td>
+<td style="text-align:right">249,910</td>
+<td style="text-align:right">5.793 → 5.795</td>
+<td style="text-align:right">-0.002</td>
+</tr>
+<tr>
+<td>100 人 / 5 席</td>
+<td style="text-align:right">814,499</td>
+<td style="text-align:right">5.032 → 5.019</td>
+<td style="text-align:right">+0.013</td>
+<td style="text-align:right">211,677</td>
+<td style="text-align:right">5.035 → 5.008</td>
+<td style="text-align:right">+0.027</td>
+</tr>
+<tr>
+<td>50 人 / 5 席</td>
+<td style="text-align:right">327,889</td>
+<td style="text-align:right">4.220 → 4.158</td>
+<td style="text-align:right">+0.061</td>
+<td style="text-align:right">85,289</td>
+<td style="text-align:right">4.228 → 4.116</td>
+<td style="text-align:right">+0.111</td>
+</tr>
+<tr>
+<td>40 人 / 8 席</td>
+<td style="text-align:right">163,967</td>
+<td style="text-align:right">2.945 → 2.707</td>
+<td style="text-align:right">+0.238</td>
+<td style="text-align:right">42,374</td>
+<td style="text-align:right">2.954 → 2.547</td>
+<td style="text-align:right">+0.408</td>
+</tr>
+<tr>
+<td>15 人 / 5 席</td>
+<td style="text-align:right">29,704</td>
+<td style="text-align:right">1.802 → 1.165</td>
+<td style="text-align:right">+0.637</td>
+<td style="text-align:right">7,544</td>
+<td style="text-align:right">1.831 → 1.093</td>
+<td style="text-align:right">+0.738</td>
+</tr>
+<tr>
+<td>30 人 / 10 席</td>
+<td style="text-align:right">59,045</td>
+<td style="text-align:right">1.823 → 1.120</td>
+<td style="text-align:right">+0.703</td>
+<td style="text-align:right">15,501</td>
+<td style="text-align:right">1.827 → 0.988</td>
+<td style="text-align:right">+0.839</td>
+</tr>
+<tr>
+<td>90 人 / 30 席</td>
+<td style="text-align:right">178,268</td>
+<td style="text-align:right">1.824 → 1.092</td>
+<td style="text-align:right">+0.732</td>
+<td style="text-align:right">46,084</td>
+<td style="text-align:right">1.819 → 0.926</td>
+<td style="text-align:right">+0.893</td>
+</tr>
+<tr>
+<td>20 人 / 10 席</td>
+<td style="text-align:right">12,598</td>
+<td style="text-align:right">0.984 → 0.585</td>
+<td style="text-align:right">+0.399</td>
+<td style="text-align:right">3,214</td>
+<td style="text-align:right">0.990 → 0.583</td>
+<td style="text-align:right">+0.407</td>
+</tr>
+<tr>
+<td>30 人 / 20 席</td>
+<td style="text-align:right">3,751</td>
+<td style="text-align:right">0.511 → 0.328</td>
+<td style="text-align:right">+0.183</td>
+<td style="text-align:right">902</td>
+<td style="text-align:right">0.509 → 0.369</td>
+<td style="text-align:right">+0.140</td>
+</tr>
+<tr>
+<td>20 人 / 16 席</td>
+<td style="text-align:right">323</td>
+<td style="text-align:right">样本少</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">样本少</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>20 人 / 19 席</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">样本少</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">样本少</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>以 30 人争 10 席为例，固定组平均少落空 0.70 次，流动组少 0.84 次。在 100 人争 1 席的流动组中，差值约为反向的 0.002 次，区间覆盖零。前一轮实验另将同一基准中的持续参场者追至实际中签，结果见<a href="../care2-12/extended.csv">原始延长跟踪</a>。这两类等待统计的截止点不同。</p>
+<h2>04　100 人争 1 席，为什么还是常常抽不中</h2>
+<p>固定 100 人、每轮只有 1 个席位，前 6 场最多让 6 个不同的人中签，至少 94 人仍未中。只向上场刚获席的人调剂时，最多只有 1 人能让出 0.24 个百分点，全场每次仅能转移 0.0024 个期望席位。若剩下 99 人同处最高档，每人增加约 0.00242 个百分点。把单票理论上限当作每个人实际可以得到的加成会夸大效果。</p>
+<p>另把稀缺场延长到等权平均首次中签场数的 1 倍和 2 倍。固定组追踪全体，流动组只追踪始终参场的五分之一。每个场景仍为 10,000 对路径，前 12 场获席顺序已和主实验逐位比对。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>人数与名额</th>
+<th style="text-align:right">累计场次</th>
+<th style="text-align:right">固定组一直未中</th>
+<th style="text-align:right">流动组持续参与者一直未中</th>
+<th style="text-align:right">固定组差值及区间</th>
+<th style="text-align:right">流动组差值及区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 人 / 1 席</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">36.598% → 36.508%</td>
+<td style="text-align:right">36.594% → 36.597%</td>
+<td style="text-align:right">-0.090 [-0.176, -0.003]</td>
+<td style="text-align:right">+0.003 [-0.261, +0.266]</td>
+</tr>
+<tr>
+<td>100 人 / 1 席</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">13.358% → 13.353%</td>
+<td style="text-align:right">13.274% → 13.245%</td>
+<td style="text-align:right">-0.005 [-0.084, +0.074]</td>
+<td style="text-align:right">-0.029 [-0.227, +0.168]</td>
+</tr>
+<tr>
+<td>100 人 / 5 席</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">35.782% → 35.298%</td>
+<td style="text-align:right">35.891% → 34.963%</td>
+<td style="text-align:right">-0.484 [-0.570, -0.399]</td>
+<td style="text-align:right">-0.927 [-1.199, -0.656]</td>
+</tr>
+<tr>
+<td>100 人 / 5 席</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">12.815% → 12.443%</td>
+<td style="text-align:right">12.874% → 12.015%</td>
+<td style="text-align:right">-0.372 [-0.449, -0.294]</td>
+<td style="text-align:right">-0.859 [-1.056, -0.662]</td>
+</tr>
+<tr>
+<td>50 人 / 5 席</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">34.866% → 33.670%</td>
+<td style="text-align:right">34.890% → 32.878%</td>
+<td style="text-align:right">-1.195 [-1.313, -1.078]</td>
+<td style="text-align:right">-2.012 [-2.383, -1.641]</td>
+</tr>
+<tr>
+<td>50 人 / 5 席</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">12.179% → 11.259%</td>
+<td style="text-align:right">12.198% → 10.491%</td>
+<td style="text-align:right">-0.920 [-1.025, -0.815]</td>
+<td style="text-align:right">-1.707 [-1.974, -1.440]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>极稀缺场不能承诺明显缩短等待。</strong> 100 人争 1 席时，固定组在 200 场时的差值区间仍覆盖零。若希望每个人都很快轮到，需要更多名额或改变分配原则。当前版本始终采用已选规则，不会暗中切换成排队或必中奖。</p>
+<h2>05　同一系列名额变化</h2>
+<p>假设同系列、同一类权益，每场各自的名额在开放前锁定。模拟 30 人从 10 席到 3 席、1 席，再到 15、24 席，最后回到 10 席。每种名额连续两场。保留历史，每轮按本轮的已锁名额、有效人数与档位重算。下表最后两列是每场实际转移的平均期望席位，抽取仍发放整数席。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>场次</th>
+<th style="text-align:right">名额</th>
+<th style="text-align:right">强度</th>
+<th style="text-align:right">固定组调剂量</th>
+<th style="text-align:right">流动组调剂量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">0.0799</td>
+<td style="text-align:right">0.0519</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">0.0720</td>
+<td style="text-align:right">0.0574</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">0.0240</td>
+<td style="text-align:right">0.0192</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">0.0080</td>
+<td style="text-align:right">0.0064</td>
+</tr>
+<tr>
+<td>7</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">75%</td>
+<td style="text-align:right">0.0600</td>
+<td style="text-align:right">0.0480</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">75%</td>
+<td style="text-align:right">0.9000</td>
+<td style="text-align:right">0.7098</td>
+</tr>
+<tr>
+<td>9</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">0.3540</td>
+<td style="text-align:right">0.1978</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">0.1001</td>
+<td style="text-align:right">0.0401</td>
+</tr>
+<tr>
+<td>11</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">0.0627</td>
+<td style="text-align:right">0.0342</td>
+</tr>
+<tr>
+<td>12</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">0.1228</td>
+<td style="text-align:right">0.0752</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 7、8 场强度同为 75%。固定组第 7 场的上期只有 1 名获席者，最多能调剂 0.06 个期望席位。第 8 场有 15 名上次获席者，实际平均调剂 0.90 个期望席位。因而只看强度无法知道每个人的最终加成。</p>
+<h2>06　复算与证据</h2>
+<ul>
+<li>共 300,000 对逐场路径，等权和加强版合计 7,200,000 次主实验抽取。另有静态名单 10,000 对、共同历史重放和延长跟踪，未重复计入这一总数。每对共用参场计划和随机输入，两种规则按自己的结果推进。</li>
+<li>静态名单由新人、最近获席者、连续四次未中者各 10 人组成。30 人争 10 席的三档理论中签率为 33.33%、25.33%、41.33%，新版模拟频率为 33.324%、25.041%、41.635%。</li>
+<li>固定与流动组 30 人争 10 席完整复现原 focus8 基准。独立计算另抽查 2,166 份主实验与 540 份重放排名，核对 495 组人员轮换。按人员记录独立复核全部 906 行主统计，均一致。</li>
+<li>各指标按人员或参与人次合并，95% 区间按路径聚类、在路径内作差。多情景探索未做多重比较校正。罕见事件和极少样本不宜过度解读。所有数据为合成样本，不涉及真实用户、身份审核、递补或产品运行。</li>
+<li><a href="summary.csv">汇总数据</a>　<a href="scarce.csv">稀缺场跟踪</a>　<a href="README.md">复算说明</a>　<a href="audit.txt">排名抽查</a>　<a href="verify_metrics.txt">独立统计复核</a>　<a href="../../openspec/changes/build-verifiable-campus-draw/fairness-lab.md">OpenSpec 算法设计</a></li>
+</ul>
+</main></html>

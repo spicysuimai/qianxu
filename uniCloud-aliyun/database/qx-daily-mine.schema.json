@@ -1,0 +1,28 @@
+{
+  "bsonType": "object",
+  "required": [
+    "actor",
+    "room"
+  ],
+  "permission": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false,
+    "count": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string",
+      "pattern": "^[0-9]{16}[0-9a-f]{32}$"
+    },
+    "actor": {
+      "bsonType": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "room": {
+      "bsonType": "string",
+      "pattern": "^D[A-F0-9]{16}$"
+    }
+  }
+}

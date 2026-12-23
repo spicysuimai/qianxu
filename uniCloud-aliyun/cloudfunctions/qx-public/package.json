@@ -1,0 +1,7 @@
+{
+  "name": "qx-public",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "index.obj.js"
+}

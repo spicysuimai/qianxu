@@ -1,0 +1,125 @@
+{
+  "bsonType": "object",
+  "required": [
+    "demo",
+    "snapshot",
+    "title",
+    "location",
+    "cover",
+    "mode",
+    "seats",
+    "count",
+    "phase",
+    "close",
+    "targetAt",
+    "settle",
+    "start",
+    "commitment",
+    "sealHash",
+    "witnesses",
+    "round"
+  ],
+  "permission": {
+    "read": false,
+    "count": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string",
+      "pattern": "^[A-Z0-9]{6}$"
+    },
+    "demo": {
+      "bsonType": "bool",
+      "enum": [
+        true
+      ]
+    },
+    "snapshot": {
+      "bsonType": "long"
+    },
+    "title": {
+      "bsonType": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "location": {
+      "bsonType": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "cover": {
+      "bsonType": "string",
+      "enum": [
+        "fern",
+        "print",
+        "sea"
+      ]
+    },
+    "mode": {
+      "bsonType": "string",
+      "enum": [
+        "equal",
+        "care"
+      ]
+    },
+    "seats": {
+      "bsonType": "int",
+      "minimum": 1,
+      "maximum": 300
+    },
+    "count": {
+      "bsonType": "int",
+      "minimum": 0,
+      "maximum": 300
+    },
+    "phase": {
+      "bsonType": "string",
+      "enum": [
+        "open",
+        "review",
+        "sealed",
+        "drawn",
+        "closed",
+        "cancelled",
+        "failed"
+      ]
+    },
+    "close": {
+      "bsonType": "long"
+    },
+    "targetAt": {
+      "bsonType": "long"
+    },
+    "settle": {
+      "bsonType": "long"
+    },
+    "start": {
+      "bsonType": "long"
+    },
+    "commitment": {
+      "bsonType": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sealHash": {
+      "bsonType": [
+        "string",
+        "null"
+      ]
+    },
+    "witnesses": {
+      "bsonType": "int",
+      "enum": [
+        0,
+        3,
+        4
+      ]
+    },
+    "round": {
+      "bsonType": "int",
+      "minimum": 1
+    }
+  }
+}
