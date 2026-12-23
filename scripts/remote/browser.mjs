@@ -1,3 +1,4 @@
+import { scanInvite } from './scan.mjs'
 import QRCode from 'qrcode-terminal/vendor/QRCode/index.js'
 import level from 'qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel.js'
 const key = 'qx-web:browser:v1'
@@ -227,6 +228,7 @@ try {
       )
     return qrURL
   }
+  window.qxScan = scanInvite
   window.__qxReady = true
 } catch {
   blocked()

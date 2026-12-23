@@ -56,6 +56,7 @@
     "test:web": "node scripts/remote/check-db.mjs && node scripts/remote/check-course.mjs",
     "test:web:identity": "node scripts/remote/check-identity.mjs && node scripts/remote/check-auth.mjs",
     "test:web:account": "node scripts/remote/check-account-ui.mjs",
+    "test:web:scan": "node scripts/remote/check-scan.mjs",
     "test:web:gate": "node scripts/remote/check-gate-ui.mjs",
     "test:web:browser": "node scripts/remote/check-web.mjs"
   },
@@ -69,6 +70,7 @@
     "@noble/hashes": "1.8.0",
     "drand-client": "1.4.2",
     "jose": "6.3.1",
+    "jsqr": "1.4.0",
     "vue": "3.4.21",
     "vue-i18n": "9.14.5"
   },

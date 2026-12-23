@@ -1,0 +1,185 @@
+.qx-scanner {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #f0fcf5;
+  background: radial-gradient(ellipse at top, #124844, #062b2c 72%);
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Microsoft YaHei',
+    sans-serif;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.qx-scanner .qx-lens {
+  box-sizing: border-box;
+  width: min(100%, 438px);
+  padding: calc(env(safe-area-inset-top) + 16px) 24px calc(env(safe-area-inset-bottom) + 22px);
+  margin: auto;
+}
+.qx-scanner header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(15px, 4vh, 38px);
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.qx-scanner button,
+.qx-scanner .sq-photo {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 16px;
+  cursor: pointer;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  position: relative;
+}
+.qx-scanner button[hidden] {
+  display: none;
+}
+.qx-scanner .sq-close {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font: 30px/1 Arial;
+  background: #ffffff18;
+  border-radius: 50%;
+}
+.qx-scanner .sq-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 auto 24px;
+  width: min(100%, 40vh, 326px);
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: #001c20;
+  box-shadow: 0 24px 52px #00191d77;
+  color: #94ded2;
+}
+.qx-scanner video,
+.qx-scanner .sq-idle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+}
+.qx-scanner.sq-running .sq-idle {
+  display: none;
+}
+.qx-scanner .sq-corners {
+  position: absolute;
+  inset: 16px;
+  border: 3px solid #7bf0c7;
+  border-radius: 14px;
+  clip-path: polygon(
+    0 0,
+    20% 0,
+    20% 20%,
+    80% 20%,
+    80% 0,
+    100% 0,
+    100% 20%,
+    80% 20%,
+    80% 80%,
+    100% 80%,
+    100% 100%,
+    80% 100%,
+    80% 80%,
+    20% 80%,
+    20% 100%,
+    0 100%,
+    0 80%,
+    20% 80%,
+    20% 20%,
+    0 20%
+  );
+}
+.qx-scanner.sq-running i {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7ff9d2, transparent);
+  box-shadow: 0 0 12px #29e8b988;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qx-scanner.sq-running i {
+    animation: qx-read-qr 2.4s ease-in-out alternate infinite;
+  }
+  @keyframes qx-read-qr {
+    from {
+      top: 13%;
+    }
+    to {
+      top: 87%;
+    }
+  }
+}
+.qx-scanner strong {
+  display: block;
+  position: relative;
+  font-weight: 650;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.qx-scanner p {
+  margin: 8px auto 18px;
+  color: #c3e0db;
+  font-size: 14px;
+  max-width: 24em;
+}
+.qx-scanner .sq-photo {
+  background: #cbf5dd;
+  color: #063f38;
+  font-weight: 650;
+  overflow: hidden;
+}
+.qx-scanner .sq-photo:focus-within {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.qx-scanner .sq-photo input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.qx-scanner .sq-again {
+  border: 1px solid #a4dec766;
+  margin: 0 0 12px;
+}
+.qx-scanner .sq-number {
+  margin: 3px 0 6px;
+  color: #b3f7de;
+}
+.qx-scanner small {
+  font-size: 12px;
+  color: #adc9c6;
+}
+.qx-scanner button:hover {
+  background: #ffffff19;
+}
+.qx-scanner button:active,
+.qx-scanner label:active {
+  transform: scale(0.98);
+}

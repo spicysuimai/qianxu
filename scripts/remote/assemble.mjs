@@ -11,14 +11,16 @@ import {webEngineSources} from '../build-file-engine.mjs'
 const root=fileURLToPath(new URL('../../',import.meta.url))
 const read=path=>readFileSync(join(root,path),'utf8').replace(/\r\n/g,'\n')
 const web='scripts/remote/'
-const {js,css}=await buildFileUI('.local/web-cloud/unbound/h5','webCloud')
+const {js,css:coreStyles}=await buildFileUI('.local/web-cloud/unbound/h5','webCloud')
+const css=coreStyles+'\n'+read(web+'scan.css')
 const boot=await build({entryPoints:[join(root,web+'browser.mjs')],bundle:true,minify:true,write:false,platform:'browser',format:'iife',target:'es2020',charset:'utf8',legalComments:'inline'})
 const app=boot.outputFiles[0].text+'\n;if(window.__qxReady){\n'+js.replaceAll('uni_id_token','qx_web_active')+'\n}'
+assert(app.includes('qx-scanner') && boot.outputFiles[0].text.includes('qxScan') && js.includes('qxScan'), 'The scanner must be present in both the browser adapter and the compiled page')
 assert(app.includes('webCloud')&&app.includes('qx_web_active')&&app.includes('/api/draw'))
 assert(!/fixtureCloud|fileDemo|127\.0\.0\.1:4318|wx[0-9a-f]{16}|QX_CAMPUS_APPID|-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(app))
 const rev=createHash('sha256').update(app).update(css).digest('hex').slice(0,12)
 const html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><meta name="theme-color" content="#075c56"><meta name="description" content="签序在线抽签。发起活动，分享邀请链接或二维码，报名后可核对公开结果和递补次序。"><title>签序 · 在线抽签</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/app-'+rev+'.css"><script defer src="/app-'+rev+'.js"></script></head><body><div id="app"></div><noscript>请使用启用 JavaScript 的浏览器。</noscript></body></html>'
-const notices=['vue','@vue/runtime-dom','@vue/runtime-core','@vue/shared','@vue/reactivity','vue-router','vue-i18n','@dcloudio/uni-h5','@dcloudio/uni-app','@dcloudio/uni-components','@dcloudio/uni-cloud','@noble/curves','@noble/hashes','qrcode-terminal'].map(dep=>{
+const notices=['vue','@vue/runtime-dom','@vue/runtime-core','@vue/shared','@vue/reactivity','vue-router','vue-i18n','@dcloudio/uni-h5','@dcloudio/uni-app','@dcloudio/uni-components','@dcloudio/uni-cloud','@noble/curves','@noble/hashes','qrcode-terminal','jsqr'].map(dep=>{
 const file=['LICENSE','license.md','LICENSE.txt'].map(name=>'node_modules/'+dep+'/'+name).find(name=>existsSync(join(root,name)))
 return file?dep+'\n'+read(file):dep}).join('\n\n')+'\n\n'+read('src/static/LUCIDE-LICENSE.txt')+'\nQR Code for JavaScript, copyright 2009 Kazuhiko Arase (MIT).\n'
 const checkSource=(await mobileVerifier()).replace('export function proofReader','function proofReader')

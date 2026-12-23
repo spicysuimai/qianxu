@@ -5,7 +5,10 @@
       <view v-if="prefs.tab === 0" class="fade">
         <view class="row spread heading">
           <text class="h1">签厅</text>
-          <button class="link" @tap="enter(false)"><QIcon name="hash" :size="17" />输入活动编号</button>
+          <view class="row wraprow" style="justify-content:flex-end;gap:20rpx">
+            <button class="link" @tap="enter(false)"><QIcon name="hash" :size="17" />输入活动编号</button>
+            <button class="link" style="background:#d8efe5;padding:0 20rpx;border-radius:24rpx;min-height:42px" @tap="scanActivity"><QIcon name="scan-line" :size="19" />扫一扫</button>
+          </view>
         </view>
         <button class="ticket feature" @tap="nav('create')">
           <Plate cover="fern" />
@@ -382,6 +385,39 @@ async function logout() {
   } finally {
     await update()
   }
+}
+function scanActivity() {
+  // #ifdef H5
+  const scan = (window as any).qxScan
+  if (scan) return scan((id: string) => reach(id, false), () => enter(false))
+  // #endif
+  // #ifdef MP-WEIXIN
+  uni.scanCode({
+    onlyFromCamera: false,
+    scanType: ['qrCode'],
+    success({ result }) {
+      const raw = (result || '').trim()
+      if (/^D[A-F0-9]{16}$/i.test(raw)) return reach(raw, false)
+      const found = raw.match(/^https:\/\/(?:spicysuimai\.github\.io\/qianxu|qianxu-draw\.satinyfjord\.chatgpt\.site)\/#\/pages\/event\/index\?id=(D[A-F0-9]{16})$/i)
+      if (found) {
+        const link = 'https://spicysuimai.github.io/qianxu/#/pages/event/index?id=' + found[1].toUpperCase()
+        uni.showModal({
+          title: '这是签序网页版活动',
+          content: '网页与微信版分开登记。请复制链接到浏览器打开，用原网页身份报名或查看票根。',
+          confirmText: '复制链接',
+          success: (r) => { if (r.confirm) uni.setClipboardData({ data: link }) },
+        })
+      } else uni.showToast({ title: '未识别到签序活动', icon: 'none' })
+    },
+    fail(e) {
+      if (!/cancel/i.test(e.errMsg || '')) enter(false)
+    },
+  })
+  return
+  // #endif
+  // #ifndef MP-WEIXIN
+  enter(false)
+  // #endif
 }
 function enter(_verify: boolean) {
   number.value = ''

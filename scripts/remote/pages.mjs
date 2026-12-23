@@ -86,7 +86,7 @@ export function prepareWeb(dir) {
       '<text v-if="signed && !prefs.project && prefs.tab !== 1" class="caption web-footnote">{{ webAccount ? "公共电脑用后请退出登录。" : "游客换机前请备份个人恢复码，切勿发给他人。" }}</text>\n      <text v-if="issue" class="alert">{{ issue }}</text>\n    </view>\n    <view class="mobile-nav nav"',
     ],
     ['import { campusLogout, sessionToken }', 'import { sessionToken }'],
-    [/async function logout\(\)[\s\S]*?\nfunction enter\(/, 'function enter('],
+    [/async function logout\(\)[\s\S]*?\n\}\n/, ''],
     ['useRefresh(refresh, 35000)', 'useRefresh(refresh, 15000)'],
   ])
   patch('create', [
