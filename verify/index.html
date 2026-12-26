@@ -23,10 +23,14 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:.4em 1em;margin-bottom
 #trial{border-top:1px dashed #c3d6cb;padding-top:16px;margin-top:18px}#reply{color:#98431b;font-weight:600;overflow-wrap:anywhere}
 footer{margin:22px 6px}a{color:#00645a;text-underline-offset:3px}.row.start{justify-content:flex-start;margin-top:12px}#message{overflow-wrap:anywhere}
 @media(max-width:600px){.grid{grid-template-columns:1fr}body{font-size:15px}header small{font-size:12px}main{padding-top:17px}.hero{padding-block:24px}dl{grid-template-columns:1fr;gap:1px}dd{margin-bottom:8px}}
+.example{padding-block:18px}.example button{flex:1;white-space:nowrap;min-width:155px;padding-inline:9px}.example .row{gap:8px}dl{grid-template-columns:max-content minmax(0,1fr)}.grid label,input{max-width:100%}#source{display:block;margin-bottom:8px}#out{scroll-margin-top:20px}
 </style></head>
 <body><main>
 <header><strong>签序　/　独立复算台</strong><small>本机运行　·　文件不上传</small></header>
 <div class="hero"><h1>用你留存的名单，核对开奖。</h1><p>选择从活动导出的 JSON 文件。此页内置复算算法和信标公钥，载入后可以断网使用。</p></div>
+<section class="example"><h2>先试一场已结束的抽签</h2>
+<p class="note">三组公开测试档案已随页面加载。选择后在本机核对原件，也可改动副本查看结果。</p>
+<div class="row start" id="examples"></div></section>
 <section><h2>选取公开材料</h2>
 <div class="grid">
 <label><b>01　开奖前的封存名单</b><small>可选。用于对照事前承诺。</small><input id="prior" type="file" accept=".json,application/json"></label>
@@ -35,7 +39,7 @@ footer{margin:22px 6px}a{color:#00645a;text-underline-offset:3px}.row.start{just
 <div class="row"><button class="primary" id="verify">在本机复算</button><button id="clear">清除材料</button></div>
 </section>
 <section id="out" hidden aria-live="polite">
-<h2 id="status"></h2><p id="message"></p><dl id="details"></dl>
+<small id="source"></small><h2 id="status"></h2><p id="message"></p><dl id="details"></dl>
 <div id="trial" hidden><h2>看看篡改会怎样</h2><p class="note">只改动内存中的副本，不会改写原文件和线上数据。</p>
 <div class="row start"><button id="roster">改动名单再验证</button><button id="seed">改动种子再验证</button></div>
 <p id="reply" role="status"></p></div>
@@ -47,6 +51,7 @@ var ReadOnly=(()=>{var Ce=Object.defineProperty;var Ur=Object.getOwnPropertyDesc
 
 engine=ReadOnly}return engine}
 </script><script>/* global proofReader */
+const examples = [{"name":"按序递补","caption":"3 人争 1 席","question":"首位放弃后，谁能递补？","before":{"kind":"daily","certified":false,"chain":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","protocol":"daily-v2","id":"DF9690558067B8A11","series":"DF9690558067B8A11","prev":"","title":"签序联调 · 1 席","location":"","note":"","cover":"fern","seats":1,"mode":"equal","open":1797993667801,"close":1797993725473,"target":1797993846000,"settle":1797997446000,"round":35063494,"rules":"7e155217c9720bc3be872f45fbb479aaed89c0224d06540f64c72dcce249a160","updated":1797993676681,"roster":[["QX-001","E"],["QX-002","E"],["QX-003","E"]],"seal":"96e90724772b3cc70b33a8b77b753a9fecce3186c809ce6101be31df1f018ac2","gate":0,"plannedSettle":1797997446000,"seedCommit":"db58e4a76806c5790b267c6f46d1948c2ba495317cbbdf64794c875419a1408e","rosterHash":"229b45de9bbc7032086c0617a1ea49584da1b8fc3ba37e198e5b1e50024c8d96","sealedAt":1797993726006},"after":{"kind":"daily","certified":false,"chain":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","protocol":"daily-v2","id":"DF9690558067B8A11","series":"DF9690558067B8A11","prev":"","title":"签序联调 · 1 席","location":"","note":"","cover":"fern","seats":1,"mode":"equal","open":1797993667801,"close":1797993725473,"target":1797993846000,"settle":1797997446929,"round":35063494,"rules":"7e155217c9720bc3be872f45fbb479aaed89c0224d06540f64c72dcce249a160","updated":1797993676681,"roster":[["QX-001","E"],["QX-002","E"],["QX-003","E"]],"seal":"96e90724772b3cc70b33a8b77b753a9fecce3186c809ce6101be31df1f018ac2","gate":0,"plannedSettle":1797997446000,"seedCommit":"db58e4a76806c5790b267c6f46d1948c2ba495317cbbdf64794c875419a1408e","rosterHash":"229b45de9bbc7032086c0617a1ea49584da1b8fc3ba37e198e5b1e50024c8d96","sealedAt":1797993726006,"seed":"bc3712efd49368762daeb81ced53be8967714c35b7016d086360b6f8ed1d4827","drawnAt":1797993846929,"beacon":{"version":2,"chainHash":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","scheme":"bls-unchained-g1-rfc9380","round":35063494,"signature":"b8bc85a1abff1df0df4f030ab46ced9497b7da3e52b3b22cbc39c157a015508b0978ec299290198af5970e0c852d509a"},"order":["QX-002","QX-001","QX-003"],"orderHash":"49718bd91a71813a3a7e928854ba3b2777f10cbcf27a60b066a57314ca86b81d","changes":[{"at":1797993853519,"ticketId":"QX-002","action":"release","promoted":"QX-001"}],"holders":["QX-001"],"waiting":["QX-003"]}},{"name":"超额报名","caption":"30 人争 10 席","question":"余下 20 张票怎样排列？","before":{"kind":"daily","certified":false,"chain":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","protocol":"daily-v2","id":"D13DA49E56506A8BA","series":"D13DA49E56506A8BA","prev":"","title":"课程验收 · 三十人十席","location":"","note":"","cover":"sea","seats":10,"mode":"equal","open":1797994021401,"close":1797994124260,"target":1797994245000,"settle":1797994545000,"round":35063627,"rules":"8094898da5ed73a2749d458402c684615b8951312418726f61ed8d33c2b44da9","updated":1797994033159,"roster":[["QX-001","E"],["QX-002","E"],["QX-003","E"],["QX-004","E"],["QX-005","E"],["QX-006","E"],["QX-007","E"],["QX-008","E"],["QX-009","E"],["QX-010","E"],["QX-011","E"],["QX-012","E"],["QX-013","E"],["QX-014","E"],["QX-015","E"],["QX-016","E"],["QX-017","E"],["QX-018","E"],["QX-019","E"],["QX-020","E"],["QX-021","E"],["QX-022","E"],["QX-023","E"],["QX-024","E"],["QX-025","E"],["QX-026","E"],["QX-027","E"],["QX-028","E"],["QX-029","E"],["QX-030","E"]],"seal":"bcec7e7ec29b79e776a28fe6ec3b3a63edb66e78534ef11c7b1fe88068dd315d","gate":0,"plannedSettle":1797994545000,"seedCommit":"3f4f4cc893dd57d69f23b5e54ce361e6d8eb5f7a383765e58c1387dc80f5a34b","rosterHash":"c5d2bb249ace68cacb6ec8f29725940924c33c242f94d635cbc9315eb0b8a403","sealedAt":1797994126853},"after":{"kind":"daily","certified":false,"chain":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","protocol":"daily-v2","id":"D13DA49E56506A8BA","series":"D13DA49E56506A8BA","prev":"","title":"课程验收 · 三十人十席","location":"","note":"","cover":"sea","seats":10,"mode":"equal","open":1797994021401,"close":1797994124260,"target":1797994245000,"settle":1797994565714,"round":35063627,"rules":"8094898da5ed73a2749d458402c684615b8951312418726f61ed8d33c2b44da9","updated":1797994033159,"roster":[["QX-001","E"],["QX-002","E"],["QX-003","E"],["QX-004","E"],["QX-005","E"],["QX-006","E"],["QX-007","E"],["QX-008","E"],["QX-009","E"],["QX-010","E"],["QX-011","E"],["QX-012","E"],["QX-013","E"],["QX-014","E"],["QX-015","E"],["QX-016","E"],["QX-017","E"],["QX-018","E"],["QX-019","E"],["QX-020","E"],["QX-021","E"],["QX-022","E"],["QX-023","E"],["QX-024","E"],["QX-025","E"],["QX-026","E"],["QX-027","E"],["QX-028","E"],["QX-029","E"],["QX-030","E"]],"seal":"bcec7e7ec29b79e776a28fe6ec3b3a63edb66e78534ef11c7b1fe88068dd315d","gate":0,"plannedSettle":1797994545000,"seedCommit":"3f4f4cc893dd57d69f23b5e54ce361e6d8eb5f7a383765e58c1387dc80f5a34b","rosterHash":"c5d2bb249ace68cacb6ec8f29725940924c33c242f94d635cbc9315eb0b8a403","sealedAt":1797994126853,"seed":"a710eb8e052da323ff256663ad54ee369c84a20e2ccdc87ed202977740a5bd3a","drawnAt":1797994265714,"beacon":{"version":2,"chainHash":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","scheme":"bls-unchained-g1-rfc9380","round":35063627,"signature":"a11b3c4fd4a87d0b3363453d855de116f726758bf2002745e6467c3f6009b07a245cc2b2d8a699c8fad0f77f42b827be"},"order":["QX-020","QX-001","QX-004","QX-025","QX-005","QX-022","QX-011","QX-009","QX-002","QX-008","QX-007","QX-006","QX-012","QX-003","QX-016","QX-030","QX-029","QX-013","QX-027","QX-015","QX-014","QX-018","QX-028","QX-021","QX-026","QX-024","QX-023","QX-019","QX-017","QX-010"],"orderHash":"f70f5cc412018ed3c1c537c508f9b60d2b912687c404b557c93a8849ca1b4ee8","changes":[],"holders":["QX-020","QX-001","QX-004","QX-025","QX-005","QX-022","QX-011","QX-009","QX-002","QX-008"],"waiting":["QX-007","QX-006","QX-012","QX-003","QX-016","QX-030","QX-029","QX-013","QX-027","QX-015","QX-014","QX-018","QX-028","QX-021","QX-026","QX-024","QX-023","QX-019","QX-017","QX-010"]}},{"name":"名额充足","caption":"5 人争 10 席","question":"人数不足时还需要淘汰吗？","before":{"kind":"daily","certified":false,"chain":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","protocol":"daily-v2","id":"DDF3A4C6D3305454B","series":"DDF3A4C6D3305454B","prev":"","title":"课程验收 · 五人十席","location":"","note":"","cover":"sea","seats":10,"mode":"equal","open":1797994021906,"close":1797994124260,"target":1797994245000,"settle":1797994545000,"round":35063627,"rules":"867fe26d56af591a71405b68526b1fdaa38492b84cb1c05be9b63fe9e13b5ba3","updated":1797994032005,"roster":[["QX-001","E"],["QX-002","E"],["QX-003","E"],["QX-004","E"],["QX-005","E"]],"seal":"8d18b169db0a05e428f2051635a031b6fa0f2a0dc8441e088182ecc35583f14b","gate":0,"plannedSettle":1797994545000,"seedCommit":"568f62d1604157f4c38e08b12a0ad035261836ef602a350142e2d8d10dca5a80","rosterHash":"f76c3ab3b24ff5d11ccf507049f8d38aaee64c4e9b72f6763c5d8e9afaf4fc91","sealedAt":1797994127364},"after":{"kind":"daily","certified":false,"chain":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","protocol":"daily-v2","id":"DDF3A4C6D3305454B","series":"DDF3A4C6D3305454B","prev":"","title":"课程验收 · 五人十席","location":"","note":"","cover":"sea","seats":10,"mode":"equal","open":1797994021906,"close":1797994124260,"target":1797994245000,"settle":1797994565710,"round":35063627,"rules":"867fe26d56af591a71405b68526b1fdaa38492b84cb1c05be9b63fe9e13b5ba3","updated":1797994032005,"roster":[["QX-001","E"],["QX-002","E"],["QX-003","E"],["QX-004","E"],["QX-005","E"]],"seal":"8d18b169db0a05e428f2051635a031b6fa0f2a0dc8441e088182ecc35583f14b","gate":0,"plannedSettle":1797994545000,"seedCommit":"568f62d1604157f4c38e08b12a0ad035261836ef602a350142e2d8d10dca5a80","rosterHash":"f76c3ab3b24ff5d11ccf507049f8d38aaee64c4e9b72f6763c5d8e9afaf4fc91","sealedAt":1797994127364,"seed":"ceedb14a5a636bf057c59b3ff5199de01d6ec73e4b9011ecb152adfd5d002092","drawnAt":1797994265710,"beacon":{"version":2,"chainHash":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","scheme":"bls-unchained-g1-rfc9380","round":35063627,"signature":"a11b3c4fd4a87d0b3363453d855de116f726758bf2002745e6467c3f6009b07a245cc2b2d8a699c8fad0f77f42b827be"},"order":["QX-001","QX-004","QX-002","QX-005","QX-003"],"orderHash":"ea0c9a307c7a77ef64cfaf74c134dd4fa5df7293ede87015727627e737d777c2","changes":[],"holders":["QX-001","QX-004","QX-002","QX-005","QX-003"],"waiting":[]}}]
 const ui = (id) => document.getElementById(id)
 let material = null,
   earlier = null,
@@ -63,6 +68,7 @@ function clearResult() {
   earlier = null
   ui('details').replaceChildren()
   ui('out').hidden = true
+  ui('source').textContent = ''
   ui('trial').hidden = true
   ui('reply').textContent = ''
   ui('verify').disabled = false
@@ -82,16 +88,17 @@ async function read(file) {
   if (obj.kind !== 'daily' || obj.certified !== false) throw Error('此工具只接受日常抽签导出的材料。')
   return obj
 }
-ui('verify').onclick = async () => {
+async function verify(example = null) {
   clearResult()
   const n = generation
   const a = ui('prior').files[0],
     b = ui('result').files[0]
-  if (!b) return statusLine('还缺一份材料', '请在第二栏选择开奖后导出的公开结果。', true)
+  ui('source').textContent = example ? '公开样例 · ' + example.caption + ' · ' + example.name : '所选文件'
+  if (!b && !example) return statusLine('还缺一份材料', '请在第二栏选择开奖后导出的公开结果。', true)
   ui('verify').disabled = true
   statusLine('正在核对…', '正在验证公开信标和排名。')
   try {
-    const [original, record] = await Promise.all([a ? read(a) : null, read(b)])
+    const [original, record] = example ? [example.before, example.after] : await Promise.all([a ? read(a) : null, read(b)])
     if (n !== generation) return
     if (original?.beacon) throw Error('第一栏要选择开奖前留存的名单。')
     if (!record.beacon) throw Error('第二栏需要已开奖的公开结果。')
@@ -110,8 +117,10 @@ ui('verify').onclick = async () => {
       '核验协议',
       record.protocol === 'daily-v2' ? '种子揭示与预定信标双重核验' : '历史场 · 名单摘要与预定信标'
     )
+    if (record.sealedAt && record.sealedAt >= record.target) add('时间提示', '封存不早于预定信标，不能证明名单在开奖前已公开。')
     add('信标轮次', 'Quicknet ' + proof.round)
     add('原中签者', proof.order.slice(0, record.seats).join('、') || '无')
+    if (record.changes?.length) add('变更记录', record.changes.map(c=> c.ticketId+(c.action==='release'?' 放弃':' 退出候补')+(c.promoted?'，'+c.promoted+' 递补':'')).join('。'))
     add('当前持席', proof.holders.join('、') || '无')
     add('当前候补', proof.waiting.join('、') || '无')
     add('封存承诺', proof.seal)
@@ -126,6 +135,17 @@ ui('verify').onclick = async () => {
       ui('out').scrollIntoView({ block: 'nearest' })
     }
   }
+}
+ui('verify').onclick = () => verify()
+for (const item of examples) {
+  const button = document.createElement('button')
+  button.textContent = item.caption + ' · ' + item.name
+  button.onclick = () => {
+    ui('prior').value = ''
+    ui('result').value = ''
+    verify(item)
+  }
+  ui('examples').append(button)
 }
 function trial(field) {
   if (!material) return
